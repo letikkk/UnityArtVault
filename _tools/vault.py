@@ -53,7 +53,7 @@ LIHFOLK_ALLOWED_DIRS = (
     "47 Game Feel and Juice",
 )
 
-SKIP_NATIVE_ROOT_FILES = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md"}
+SKIP_NATIVE_ROOT_FILES = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md", "AGENTS.md"}
 SKIP_NATIVE_DIRS = {"_upstream", "_tools", "skills", "agents", "rules"}
 TLDR_START = "<!-- tldr:start -->"
 TLDR_END = "<!-- tldr:end -->"

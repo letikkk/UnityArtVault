@@ -44,3 +44,9 @@ Apply to the requested scope and stage. These are local design rules, separate f
 - Use `unity-narrative-design` for playable revelations, secrets and consequences, `unity-horror-design` for space, tension and sound, and `unity-art-direction` for coherent visual decisions and UI review. Check character attention, secondary motion and sound against world state. Let players learn by doing. Tie hints to observed difficulty. Keep origin, local adaptation and observed playtest results distinct.
 - For ongoing game projects, use `unity-project-memory`. Resume from current project documents, verify against the working tree and after implementation update affected facts, decisions, evidence and next action in place. If no equivalent exists, start small under GameDocumentation in the target project. No documentation writes for read-only reviews or unrelated tasks.
 - Entries marked `local-guidance` are local adaptations. The 17 new guides draw on selected material from an expanded 174-transcript pool. The original 151 figure above applies to the earlier research set. The UI preferences are project direction, not claims attributed to XKoster.
+
+## GitHub Sync
+
+- This vault is tracked in the public GitHub repository `https://github.com/letikkk/UnityArtVault` (default branch `main`). Root instructions for Codex and other agents live in `AGENTS.md`.
+- After modifying vault notes, skills, agents, rules, or `_tools/` scripts, run `python3 _tools/build_index.py` and `python3 -m unittest discover -s _tools/tests -v`, keep `_upstream/`, `.obsidian/`, `_tools/.cache/`, and `__pycache__/` untracked, avoid Unicode dashes and secrets, then show the diff and ask before committing and pushing to `origin/main` (unless the user already asked to push).
+- Plain `git push` requires local GitHub auth on the machine (SSH key, system `gh auth login`, or credential helper); never store tokens in the repo.

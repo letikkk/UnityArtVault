@@ -92,3 +92,20 @@ Symlinked into `/home/letikgg/.gemini/config/plugins/unity-art-vault/` with:
 - `_upstream/cc-plugin-unity-gamedev` - MIT License (see `_upstream/cc-plugin-unity-gamedev/LICENSE`).
 - `_upstream/scenario-unity-skills` - MIT License (see `_upstream/scenario-unity-skills/LICENSE`).
 - Official Unity plugin references and any local LihFolk Vault V2 files are never copied or redistributed here; the router indexes them read-only at their original install locations.
+
+## GitHub Repository and Sync
+
+- Remote repository: https://github.com/letikkk/UnityArtVault (public, default branch `main`).
+- Agent entry point: `AGENTS.md` (points to `rules/AGENTS.md` and documents the validation and push workflow for Codex and other AI agents).
+- Clone and restore optional upstream packs (excluded from Git via `.gitignore`):
+  ```bash
+  git clone https://github.com/letikkk/UnityArtVault.git
+  # Optional: clone the 5 pinned MIT/Apache 2.0 packs listed in _tools/upstream_sources.txt into _upstream/
+  ```
+- Before committing and pushing updates to `origin/main`:
+  ```bash
+  python3 _tools/build_index.py
+  python3 -m unittest discover -s _tools/tests -v
+  git status
+  ```
+  Plain `git push` requires local GitHub auth (SSH key, system `gh auth login`, or credential helper). Never commit secrets, `_upstream/`, `.obsidian/`, `_tools/.cache/`, or `__pycache__/`.

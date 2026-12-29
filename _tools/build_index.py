@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vault as v  # noqa: E402
 
 UNICODE_DASHES = ("\u2012", "\u2013", "\u2014", "\u2015", "\u2212")
-ROOT_EXEMPT_TLDR = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md"}
+ROOT_EXEMPT_TLDR = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md", "AGENTS.md"}
 SKIP_ROOT_DIRS = {"_upstream"}
 SKIP_ANY_DIRS = {"__pycache__"}
 
@@ -142,7 +142,7 @@ def validate_vault(vault_root: Path = v.DEFAULT_VAULT_ROOT) -> list[str]:
     for path in note_paths:
         rel = str(path.relative_to(vault_root))
         text = path.read_text(encoding="utf-8", errors="replace")
-        if path.name != "README.md":
+        if path.name not in {"README.md", "AGENTS.md"}:
             meta, body = v.parse_frontmatter(text)
             if not meta.get("title"):
                 issues.append(f"missing-frontmatter-title: {rel}")
