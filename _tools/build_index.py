@@ -54,6 +54,9 @@ def _iter_extra_wikilink_files(vault_root: Path) -> list[Path]:
     rules_agents = vault_root / "rules" / "AGENTS.md"
     if rules_agents.is_file():
         out.append(rules_agents)
+    playbooks_dir = vault_root / "playbooks"
+    if playbooks_dir.is_dir():
+        out.extend(sorted(playbooks_dir.glob("*.md")))
     return out
 
 

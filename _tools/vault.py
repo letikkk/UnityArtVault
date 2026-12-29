@@ -54,7 +54,7 @@ LIHFOLK_ALLOWED_DIRS = (
 )
 
 SKIP_NATIVE_ROOT_FILES = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md", "AGENTS.md"}
-SKIP_NATIVE_DIRS = {"_upstream", "_tools", "skills", "agents", "rules"}
+SKIP_NATIVE_DIRS = {"_upstream", "_tools", "skills", "agents", "rules", "playbooks"}
 TLDR_START = "<!-- tldr:start -->"
 TLDR_END = "<!-- tldr:end -->"
 

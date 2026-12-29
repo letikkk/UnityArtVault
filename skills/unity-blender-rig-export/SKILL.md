@@ -9,13 +9,13 @@ Follow `04 Blender to Unity Pipeline/` and `05 Characters Rigging and Animation/
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/playbooks/02-blender-modeling-and-scenes.md` (and `rules/AGENTS.md` router) before substantive work. Apply its creative production rules, 6-Style-ID matrix, Asset Harmonization Pass, and spatial QA checks at the requested stage.
 
 First check existing project assets and free packs on itch.io or other sources for textured models, rigs and clips. Follow `Asset sourcing` in [[From Blockout to Production-Ready Assets]]. Check licensing, material maps, bone mapping and deformation. Prefer adaptation and retargeting. Only create what cannot be reused or adapted.
 
 For new production models inspect images, make or reuse a visual asset sheet with silhouettes, scale, construction, materials and variants. Add aligned views, pivots and moving parts for hero props. A text inventory is only a brief. Model inside Blender via the configured MCP on this workstation. Sculta may handle simple shapes. Never generate meshes outside the editor or improvise models from Unity primitives. Replace placeholders, test movement and compare the result in Play Mode with the sheet.
 
-Relevant guides: [[Visual Research and Reference Gathering]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[From Blockout to Production-Ready Assets]], [[Visual Fidelity and Reference Comparison]].
+Relevant guides: [[Blender Scene Assembly Style Harmonization and Spatial QA]], [[Visual Research and Reference Gathering]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[From Blockout to Production-Ready Assets]], [[Visual Fidelity and Reference Comparison]].
 
 Plan gaze limits, anchors, weight transfer and secondary motion with the intended camera. Test interrupted and looping actions after import.
 
@@ -24,7 +24,7 @@ Plan gaze limits, anchors, weight transfer and secondary motion with the intende
 ## Workflow
 
 1. Query relevant notes and upstream Blender craft skills:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" -k 5 "<rig, topology, foliage, or export task>"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" -k 5 "<rig, topology, foliage, or export task>"`
 2. Static, hard-surface, and foliage export rules:
    - Metric units, Scale `1.0`, front faces `-Y` in Blender (`+Z` in Unity), zero negative scale, pure blue Face Orientation, `Ctrl+A -> Apply Rotation & Scale`.
    - Deliberate pivots (bottom-center prop, hinge line door, grid corner modular wall, floor between feet character). Use `COL_` collision proxies (Unity does NOT auto-convert Unreal `UCX_`).

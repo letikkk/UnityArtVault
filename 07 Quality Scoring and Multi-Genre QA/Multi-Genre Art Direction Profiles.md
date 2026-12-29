@@ -5,14 +5,14 @@ status: verified
 ---
 
 <!-- tldr:start -->
-- Treat these 6 genre profiles as starting reference archetypes rather than rigid mutually exclusive buckets; hybrid indies (Cozy Horror, PSX Dark Fantasy, Stylized Tactical) intentionally fuse columns inside a 1-page visual target sheet.
+- Treat these 6 genre profiles as starting reference archetypes rather than rigid mutually exclusive buckets; hybrid indies (Cozy Horror, PSX Dark Fantasy, Stylized Tactical) are allowed ONLY when intentionally approved by the user upfront in the GDD/Art Bible (never improvised mid-scene while sourcing assets).
 - Keep comfortable 1P/3P metrics in Pillar 09 (`1.2-1.5 m W x 2.4 m H` doors, `2.5-3.5 m` corridors, `3.0-3.5 m` ceilings) as your navigation baseline, and treat narrow horror/realistic dimensions below (`1.0-1.2 m W x 2.1 m H`, `1.8-2.4 m` halls) strictly as deliberate genre overrides.
 - Ground style choices in Steam readability and market data: visual coding teaches genre in a screenshot, restrained PSX beats unreadable crunch, and pixel art sits near `0/50` Top 50 wishlists unless paired with standout craft or hooks.
 <!-- tldr:end -->
 
 # Multi-Genre Art Direction Profiles
 
-The same Blender-to-Unity engineering discipline produces completely different worlds depending on silhouette rules, value keys, texture density, and shader setup. Start from one primary archetype below and document any deliberate hybrid blends on a lightweight 1-page visual target sheet (or full Style Bible for multi-person teams) so every asset reads as part of one world.
+The same Blender-to-Unity engineering discipline produces completely different worlds depending on silhouette rules, value keys, texture density, and shader setup. Start from one primary archetype below and document any user-approved upfront hybrid blends on a 1-page visual target sheet / Art Bible (with dedicated folder and same-camera + same-light comparison) so every asset reads as part of one world. Never mix columns ad hoc during scene assembly.
 
 ## 6-Genre Production Matrix (Starting Reference Archetypes)
 
@@ -27,7 +27,7 @@ The same Blender-to-Unity engineering discipline produces completely different w
 | Audio Density | Minimal wind/rain bed, crisp 3D creaks & footsteps | Layered urban/foliage realism, distance LP filters | Punchy transient SFX, musical leitmotifs | Warm foley, birdsong, gentle acoustic beds | Servo hums, airlock pressure, crisp metal impacts | Heavy stone reverb, wind gusts, resonant horn/chant |
 | Key Reference Check | [[Worked Build - PSX Rainy Urban Block]] | [[Worked Build - Semi-Realistic Urban Prop and Facade]] | [[Texel Density Trim Sheets and Modular Kits]] | [[Asset Budgets by Genre and Platform]] | [[Unity 6 URP PBR Channel Packing and Mask Maps]] | [[LODs Lightmaps and Reflection Probes in URP]] |
 
-*Hybridization examples*: Cozy Horror fuses Cozy lighting/proportions with PSX tension cues; PSX Dark Fantasy pairs low-res vertex-snapped textures with gothic vertical silhouettes; Stylized Tactical blends Realistic cover/sightline rules with mid-high-key chunky readability.
+*Upfront-approved hybridization examples (never improvise mid-scene)*: Cozy Horror fuses Cozy lighting/proportions with PSX tension cues; PSX Dark Fantasy pairs low-res vertex-snapped textures with gothic vertical silhouettes; Stylized Tactical blends Realistic cover/sightline rules with mid-high-key chunky readability. See [[Blender Scene Assembly Style Harmonization and Spatial QA]].
 
 ## Camera UI and Level-Metrics Alignment by Genre
 

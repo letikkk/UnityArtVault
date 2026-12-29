@@ -1,6 +1,6 @@
 ---
 name: unity-art-vault
-description: "Search UnityArtVault across 83 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (82 guides across 12 pillars plus Start Here), 199 indexed open-source Unity/Blender skills (5 MIT/Apache 2.0 packs), 33 official Unity plugin references, and 351 optional read-only local LihFolk notes (666 total indexed docs). Supports bilingual RU/EN queries for Unity gameplay, UI, design, profiling, shaders, audio, QA, Blender assets, indie production, Steam marketing, playtesting, and AI craft. Use for player agency, cutscenes, travel compression, asset sheets, diegetic devices and reference-driven UI. Includes art direction, psychological horror, narrative and cross-chat project memory."
+description: "Search UnityArtVault across 88 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (87 guides across 12 pillars plus Start Here), 199 indexed open-source Unity/Blender skills (5 MIT/Apache 2.0 packs), 33 official Unity plugin references, and 351 optional read-only local LihFolk notes (671 total indexed docs). Supports bilingual RU/EN queries for Unity gameplay, 2D, multiplayer, localization, UI, design, profiling, shaders, audio, QA, Blender assets, Steamworks SDK, indie production, Steam marketing, playtesting, and AI craft. Use for player agency, cutscenes, travel compression, asset sheets, diegetic devices and reference-driven UI. Includes art direction, psychological horror, narrative and cross-chat project memory."
 ---
 
 # UnityArtVault Router
@@ -9,7 +9,7 @@ Query the local bilingual RU/EN hybrid BM25F vault in one call before authoring 
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
 
 For substantial creative work route by the player's actual task, even if the request only names a place or object.
 - Elevator, button or device: preserve interesting inputs, feedback, refusal and return. Look up `player agency`, `interaction depth` or `diegetic computer`.
@@ -19,7 +19,7 @@ For substantial creative work route by the player's actual task, even if the req
 - Compare alternatives before committing. Never silently trade requested quality for token savings. Fix and retest, then run the applicable nine checks with the command below.
 
 ```bash
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py --read "AI Agent Execution Discipline and Creative Quality Standards" "Final review"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py --read "AI Agent Execution Discipline and Creative Quality Standards" "Final review"
 ```
 
 Relevant guides: [[AI Agent Execution Discipline and Creative Quality Standards]], [[Visual Research and Reference Gathering]], [[Visual Fidelity and Reference Comparison]].
@@ -40,9 +40,9 @@ Before new game production, run the detailed GDD interview in [[Living Game Desi
 
 1. Run the router in English or Russian:
    ```bash
-   python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" "<plain words task or bug>"
-   python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" "баланс луп рогалик"
-   python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" "steam capsule wishlist"
+   python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" "<plain words task or bug>"
+   python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" "баланс луп рогалик"
+   python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" "steam capsule wishlist"
    ```
    Useful flags:
    - `-k 6` to widen candidate coverage across sources.

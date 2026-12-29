@@ -9,7 +9,7 @@ Use Pillar 08 guides in UnityArtVault before designing or refactoring Unity 6 ru
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
 
 For world devices model commands, state, feedback, refusal, cancellation and re-entry. Keep state outside transient UI. For cinematic handoff test skip and full playback through one completion path. Restore camera, focus and input without duplicate rewards or input leaking to gameplay.
 
@@ -22,7 +22,7 @@ Model guarded transitions from the gameplay matrix. Verify interruption, alterna
 ## Workflow
 
 1. Query relevant guides:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --source native "<topic>"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --source native "<topic>"`
    Core notes:
    - `Unity 6 CSharp Architecture Assembly Definitions ScriptableObjects DI and Awaitable`
    - `Unity 6 Input System Action Maps Rebinding Prompts and Buffering`

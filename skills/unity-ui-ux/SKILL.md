@@ -9,7 +9,7 @@ Use Pillar 10 guides in UnityArtVault before authoring menus, HUDs, settings scr
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
 
 For a named look, inspect supplied images and proactively find and open multiple relevant screenshots when needed. Record sources and extract layout, typography, palette, density, borders, shapes, icons, motion, states, display effects and navigation. Mark unknowns. Avoid unsupported generic cards, glass, neon or oversized spacing. Build one original working screen and compare its normal, focused and error states from the player camera before scaling out. Fix and recapture.
 For in-world devices implement the task in the device. Let the player open an app, choose a file and act. Preserve progress outside the window. Verify cancellation, error recovery, world consequences, save/load, input focus and exit.
@@ -25,7 +25,7 @@ Read the Surface audit section of [[UI Art Direction, Reference Analysis and Vis
 ## Workflow
 
 1. Query relevant guides:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --source native "<ui or accessibility topic>"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --source native "<ui or accessibility topic>"`
    Core notes:
    - `Unity 6 UI Toolkit Runtime Architecture Panel Renderer and Data Binding`
    - `UI Toolkit vs uGUI Decision Matrix and Gamepad Focus Navigation`

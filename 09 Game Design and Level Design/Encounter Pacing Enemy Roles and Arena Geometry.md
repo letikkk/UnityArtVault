@@ -59,7 +59,7 @@ From the *REPLACED* interview citing Batman Arkham / Insomniac *Spider-Man* GDC 
 
 ## 4. Arena Geometry Rules (3D Action-Shooter / Brawler Pattern)
 
-For **3D action-shooters and brawlers**, apply these *Level Design Book* layouts during ProBuilder greyboxing (see [[Level Design Metrics ProBuilder Greyboxing and Spatial Flow]]). **Do NOT force these rules onto cramped horror corridors, stealth rooms, boss set-pieces, or turn-based grids**:
+For **3D action-shooters and brawlers**, apply these *Level Design Book* layouts during greyboxing (workstation override: author blockouts in Blender, or Sculta for simple solids, instead of ProBuilder; see [[Level Design Metrics ProBuilder Greyboxing and Spatial Flow]]). **Do NOT force these rules onto cramped horror corridors, stealth rooms, boss set-pieces, or turn-based grids**:
 1. **Entry Observation Perch (Safe Preview)**: Let players scan silhouettes, patrols, and high-ground threats for `2-4 s` from a doorway or balcony before triggering aggro.
 2. **Circulation Loops (No Dead-End Boxes)**: Build ring or figure-8 loops with `3.5 - 5.0 m` flanking lanes so players and `NavMesh` agents kite and flank without corner-trapping.
 3. **Flankable Cover (`4 - 8 m` spacing)**: Place cover one sprint/dodge interval apart, always leaving at least one vulnerable flank angle to punish camping.

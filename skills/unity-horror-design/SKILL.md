@@ -5,10 +5,10 @@ description: "Design psychological horror, liminal spaces, suspense, silence, so
 
 # Unity Horror Design
 
-Start with `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` and the project-specific constraints. Use the actual Unity and package versions. For API details consult unity-official through the router.
+Start with `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` and the project-specific constraints. Use the actual Unity and package versions. For API details consult unity-official through the router.
 
 ```bash
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py --source native "<specific task in Russian or English>"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py --source native "<specific task in Russian or English>"
 ```
 
 Read relevant sections using `--read "Title" "heading"`. Use the following guides as needed.

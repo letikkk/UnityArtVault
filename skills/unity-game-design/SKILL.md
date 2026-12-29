@@ -9,7 +9,7 @@ Use Pillar 09 guides (and cross-reference Pillar 12 via `unity-indie-production`
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
 
 Before scripting each significant beat compare player control, short animation, cinematic staging and omission. Keep meaningful choices, movement, curiosity and deliberate horror tension. Let the player call, enter, select a floor and exit. Give visible affordances a response. Design cancellation, failure, repeat and world state. Compare first and repeat travel. Compress empty stretches while preserving landmarks and discoveries. Test full and skipped playback, input handoff and arrival. Never cut interaction for implementation convenience alone.
 
@@ -26,12 +26,12 @@ Before new game production, run the detailed GDD interview in [[Living Game Desi
 ## Workflow
 
 1. Query relevant guides:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --source native "<design topic>"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --source native "<design topic>"`
    Core notes:
    - `Core Loops Systems and Risk-Reward Tuning`
    - `Game Feel Juice Camera Shake and Audio-Visual Feedback`
    - `Combat and Movement Tuning Frame Data and Jump Curves`
-   - `Level Design Metrics ProBuilder Greyboxing and Spatial Flow`
+   - `Level Design Metrics ProBuilder Greyboxing and Spatial Flow` (workstation override: author blockouts in Blender, or Sculta for simple solids, instead of ProBuilder)
    - `Encounter Pacing Enemy Roles and Arena Geometry`
    - Cross-reference Pillar 12: `Idea Validation Hooks and Rapid Prototyping`, `Playtesting Critique and 18-Games Failure Taxonomy`, `Xkoster Game Design Vocabulary and Mental Models`
 2. Build real systemic loops, not cargo-cult upgrades:

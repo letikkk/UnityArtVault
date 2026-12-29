@@ -9,7 +9,7 @@ Evaluate actual Unity Play Mode captures (never only Blender renders) against st
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
 
 Review blind first, then compare actual matched Play Mode views with the intended reference or sheet. Record each visible discrepancy, fix in scope and recapture, or report fixes when review-only. Check interaction, loss of control and pacing with input or a recorded run. A still cannot verify behavior. Mark missing evidence unverified. Keep placeholders distinct from finished assets. Apply the nine-question final review to the requested stage.
 
@@ -24,7 +24,7 @@ Flag actual affected areas and distinguish style choices from defects. Without i
 ## Workflow
 
 1. Load the rubric:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --read "Asset Quality Rubric and Blind Critique" "10-Point"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --read "Asset Quality Rubric and Blind Critique" "10-Point"`
 2. Verify all 6 hard fail gates first:
    - Zero pink/magenta error shaders.
    - Zero visible inverted backface normals.

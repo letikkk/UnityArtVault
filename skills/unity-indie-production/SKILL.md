@@ -9,7 +9,7 @@ Use Pillar 12 guides in UnityArtVault when validating game ideas, scoping timeli
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
 
 For each substantial creative choice compare viable options for player value and constraints. Preserve requested mechanics and completion stage. Keep prototypes explicit. Never silently lower the quality bar to save tokens. During playtests record lost control, dead travel, false affordances, placeholders and style mismatches. Verify fixes with another run. Apply the nine-question final review. The local execution policy is independent of the seven transcript-based guides.
 
@@ -22,7 +22,7 @@ For ongoing game projects, use `unity-project-memory`. Resume from current proje
 ## Workflow
 
 1. Query Pillar 12 in English or Russian:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --source native "<topic in English or Russian>"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --source native "<topic in English or Russian>"`
    All 11 Pillar 12 notes:
    - `Persistent Project Memory` (local guidance)
    - `Living Game Design Documents` (local guidance)

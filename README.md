@@ -4,19 +4,19 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 
 ## What Is Inside
 
-1. Native curated vault (82 guides across 12 pillars plus `00 Start Here.md`, 83 searchable native notes):
+1. Native curated vault (87 guides across 12 pillars plus `00 Start Here.md`, 88 searchable native notes):
    - 01 Foundations and Budgets (6)
    - 02 PSX and Retro Low-Poly (4)
    - 03 PBR Realistic and Semi-Realistic (5)
-   - 04 Blender to Unity Pipeline (8)
+   - 04 Blender to Unity Pipeline (9)
    - 05 Characters Rigging and Animation (5)
    - 06 Shaders Lighting VFX and Audio (7)
    - 07 Quality Scoring and Multi-Genre QA (5)
-   - 08 Gameplay and CSharp Architecture (6)
+   - 08 Gameplay and CSharp Architecture (8)
    - 09 Game Design and Level Design (14)
-   - 10 UI and UX (8)
+   - 10 UI and UX (9)
    - 11 Profiling Optimization and Build QA (3)
-   - 12 Indie Production Marketing and Steam Shipping (11)
+   - 12 Indie Production Marketing and Steam Shipping (12)
 2. Cloned open-source reference packs under `_upstream/` (199 indexed skills; read-only untrusted reference data, zero scripts executed):
    - `gamedev-skills/awesome-gamedev-agent-skills` (Apache 2.0, 41 Unity and engine-agnostic skills indexed; 42 non-Unity engine skills excluded)
    - `arjun988/blender-skills` (MIT, 95 unique skills under `.claude/skills`)
@@ -26,36 +26,36 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 3. In-place read-only integration with the official installed Unity Antigravity plugin (`using-unity`, 33 reference skills with nested non-SECURITY headings folded into search).
 4. Optional in-place read-only lookup into engine-agnostic folders of a local LihFolk Vault V2 installation (351 notes; zero files copied; strictly respects LihFolk's license; pass `--no-lihfolk` to disable).
 
-Total indexed documents across all four sources: **666**.
+Total indexed documents across all four sources: **671**.
 
 Seven Pillar 12 research guides are grounded in 151 harvested Russian transcripts (497,395 words: 7/7 main Videos, 22/25 curated Streams, and 122/448 newest Shorts; 326 older Shorts stopped on YouTube HTTP 429/bot check without bypassing; 3 Streams lacked captions).
 
 ## Open in Obsidian
 
-Open `/home/letikgg/Documents/UnityArtVault` as a vault in Obsidian. Start at `000 Home.md` or `00 Start Here.md`.
+Open `~/Documents/UnityArtVault` as a vault in Obsidian. Start at `000 Home.md` or `00 Start Here.md`.
 
 ## CLI Search Router
 
 ```bash
 # Search in English or Russian across native notes, upstream packs, official Unity refs, and optional local LihFolk
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py "cinemachine 3 camera rig"
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py "геймдизайн баланс каргокульт"
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py "стим капсула вишлисты нейрообложка"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py "cinemachine 3 camera rig"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py "геймдизайн баланс каргокульт"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py "стим капсула вишлисты нейрообложка"
 
 # Paths only, widened to 6 results
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py --paths -k 6 "ui toolkit data binding"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py --paths -k 6 "ui toolkit data binding"
 
 # Native notes only
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py --source native "high to low cage baking"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py --source native "high to low cage baking"
 
 # Read one H2 section
-python3 /home/letikgg/Documents/UnityArtVault/_tools/vault.py --read "Real Recorded Audio Pipeline and Licensing" "Loudness"
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py --read "Real Recorded Audio Pipeline and Licensing" "Loudness"
 
 # Rebuild INDEX_SLIM.md and run integrity validator
-python3 /home/letikgg/Documents/UnityArtVault/_tools/build_index.py
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/build_index.py
 
 # Run router and validator unit tests
-python3 -m unittest discover -s /home/letikgg/Documents/UnityArtVault/_tools/tests -v
+python3 -m unittest discover -s ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/tests -v
 ```
 
 ## Codex 2.2.0 | Immersion, Storytelling & Living Worlds
@@ -77,9 +77,10 @@ python3 _tools/vault.py "лист ассетов для школьного ка�
 
 ## Antigravity Plugin Wiring
 
-Symlinked into `/home/letikgg/.gemini/config/plugins/unity-art-vault/` with:
+Symlinked into `~/.gemini/config/plugins/unity-art-vault/` with:
 - `plugin.json` (v3.0.0, symlinked)
-- `rules/AGENTS.md` (broadened to full Unity 6, Blender, and indie production/Steam/AI craft, symlinked)
+- `rules/AGENTS.md` (pure task-routing index `< 2,600` chars; `AGENTS.md` inside `rules/` is symlinked)
+- `playbooks/` (6 focused domain rulebooks loaded on demand per task; NOT auto-injected into every chat)
 - `skills/` (15 focused skills, including `unity-indie-production`)
 - `agents/` (2 read-only specialist agents: `unity-art-lookup` and `asset-critic`)
 

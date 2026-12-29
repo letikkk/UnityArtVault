@@ -18,7 +18,7 @@ Authentic recorded audio delivers half the immersion of a horror, action, or rea
 ## 1. Real-Recording Policy (Strict No-Synthesis Option)
 
 For projects that mandate authentic recorded audio:
-- Forbidden APIs: `AudioClip.Create`, hand-filled PCM float arrays, runtime sine/square/white-noise wave generators.
+- Forbidden APIs (when project policy bans procedural synthesis): `AudioClip.Create`, hand-filled PCM float arrays, runtime sine/square/white-noise wave generators.
 - Allowed sources: verified real recordings cleared for commercial use (`CC0 1.0`, `CC BY 4.0`, Sonniss GDC, Pro Sound Effects, or custom field recordings).
 - Missing clip fallback: stay silent (never synthesize a placeholder beep), log one concise warning stating the expected clip path, and continue safely.
 - Pre-commit audit check:

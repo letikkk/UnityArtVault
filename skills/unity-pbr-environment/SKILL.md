@@ -9,11 +9,11 @@ Follow `03 PBR Realistic and Semi-Realistic/` for accurate URP channel packing, 
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/playbooks/02-blender-modeling-and-scenes.md` (and `rules/AGENTS.md` router) before substantive work. Apply its creative production rules, Asset Harmonization Pass, and Style ID cohesion checks at the requested stage.
 
 Check existing project assets, then free textured kits on itch.io and other sources. Follow `Asset sourcing` in [[From Blockout to Production-Ready Assets]]. Inspect references, group the set on a visual asset sheet and test one representative prop before extending the set. Only model missing parts in Blender when no licensed option fits even with adaptation. Replace blockouts within the requested finish scope. Check edge highlights, construction, roughness, texel scale and contacts under gameplay lighting. Compare against the sheet in Play Mode, fix and recapture.
 
-Relevant guides: [[Visual Research and Reference Gathering]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[From Blockout to Production-Ready Assets]], [[Visual Fidelity and Reference Comparison]].
+Relevant guides: [[Blender Scene Assembly Style Harmonization and Spatial QA]], [[Visual Research and Reference Gathering]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[From Blockout to Production-Ready Assets]], [[Visual Fidelity and Reference Comparison]].
 
 Check light and material responses with a neutral reference and match moving props to the surrounding light.
 
@@ -22,7 +22,7 @@ Check light and material responses with a neutral reference and match moving pro
 ## Workflow
 
 1. Search targeted notes:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --source native "pbr mask map trim sheet lod"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --source native "pbr mask map trim sheet lod"`
 2. Enforce URP PBR technical rules:
    - Invert Roughness into Smoothness (`1 - Roughness`) packed in Alpha alongside Metallic in Red (`_MS.png`, `sRGB OFF`). Optionally pack AO into Green (`R=Metallic, G=AO, A=Smoothness`) so one shared non-sRGB texture drives both stock URP Lit `Metallic Map` and `Occlusion Map` (`LitInput.hlsl` reads `.g` natively with zero custom shader). Never drop raw `ORM` directly into URP Lit `MetallicMap`.
    - Confirm tangent normal maps are OpenGL (+Y) with `Texture Type = Normal map`, `sRGB OFF` (maps to BC5 desktop / ASTC mobile automatically).

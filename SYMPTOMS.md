@@ -140,3 +140,10 @@ Map everyday visual, import, rigging, shader, audio, gameplay, design, UI, acces
 - Библиотека стилей, не смешивать ассеты, Scawy Game, Gamble With Your Friends, Fears to Fathom / style library | [[Visual Identity and Aesthetic Boards]]
 - Как вести живой диздок и журнал решений / living GDD design decisions | [[Living Game Design Documents]]
 - Нужна матрица механик, событий и параметров / systemic content mechanics matrix | [[Systemic Content and Mechanics Matrices]]
+
+## 2D, Multiplayer, Localization and Steamworks SDK
+- Размытый или дрожащий пиксель-арт, конфликтуют PixelPerfectCamera в URP, SpriteAtlas V2 или две системы 2D физики / pixel art blurry tilemap ruletile physics2d | [[Unity 6 2D Pipeline Sprites Tilemaps and Physics]]
+- Рассинхрон мультиплеера, конфликт порта 7979, выбор между NGO и Unity Netcode ghosts, лаги и prediction / multiplayer desync authority rollback mppm | [[Unity 6 Multiplayer Netcode Authority and Replication]]
+- Текст вылезает в локализации, видны сообщения No translation found, нет кириллицы или CJK глифов, RTL верстка / localization overflow missing translation tmp font cjk | [[Unity 6 Localization TextMeshPro Fonts and RTL Pipelines]]
+- Как настроить SteamPipe депоты, vdf скрипты, Steam Auto-Cloud против ISteamRemoteStorage, ачивки офлайн или Steam Deck Verified / steamworks depot vdf cloud save deck verified | [[Steamworks SDK Integration Builds Depots and Cloud Saves]]
+- Мешанина стилей в Blender, чужие паки с itch.io не сочетаются, неон казино и вывески LUCKY CLUB в подвале, левитируют предметы на столе, пересечения чемодана/коробок, простые лестница трубы дверь, белые блоки коллайдеров / blender scene harmonization floating clipping stairs pipes neon | [[Blender Scene Assembly Style Harmonization and Spatial QA]]

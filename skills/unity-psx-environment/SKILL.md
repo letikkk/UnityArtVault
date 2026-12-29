@@ -9,11 +9,11 @@ Follow the concrete budgets and recipes stored in `02 PSX and Retro Low-Poly/`.
 
 ## Creative decisions
 
-Read `/home/letikgg/Documents/UnityArtVault/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/playbooks/02-blender-modeling-and-scenes.md` (and `rules/AGENTS.md` router) before substantive work. Apply its creative production rules, Asset Harmonization Pass, and Style ID cohesion checks at the requested stage.
 
 Check existing project assets, then free textured kits on itch.io and other sources. Follow `Asset sourcing` in [[From Blockout to Production-Ready Assets]]. Inspect references, group the set on a visual asset sheet and test one representative prop before extending the set. Only model missing parts in Blender when no licensed option fits even with adaptation. Replace blockouts within the requested finish scope. Check silhouettes, recognizable joints, palette and texture readability at the target low resolution. Low-poly still requires intentional shape design. Compare against the sheet in Play Mode, fix and recapture.
 
-Relevant guides: [[Visual Research and Reference Gathering]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[From Blockout to Production-Ready Assets]], [[Visual Fidelity and Reference Comparison]].
+Relevant guides: [[Blender Scene Assembly Style Harmonization and Spatial QA]], [[Visual Research and Reference Gathering]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[From Blockout to Production-Ready Assets]], [[Visual Fidelity and Reference Comparison]].
 
 Keep the reference-driven palette distinct from a generic warm tint. Treat the street lighting example as a scene-specific option.
 
@@ -22,7 +22,7 @@ Keep the reference-driven palette distinct from a generic warm tint. Treat the s
 ## Workflow
 
 1. Pull the core worked build:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --read "Worked Build - PSX Rainy Urban Block" "Stage"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --read "Worked Build - PSX Rainy Urban Block" "Stage"`
 2. Enforce non-negotiable PSX quality gates:
    - 1:1 metric scale (`1 BU = 1 m`); hero buildings `400-1,800 tris`, shells `40-250 tris`, street props `30-300 tris`. Use `COL_` collision proxies (never Unreal `UCX_`).
    - Subdivide long flat walls, retaining walls, and road strips every `3.0-4.0 m`.

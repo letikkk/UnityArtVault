@@ -10,7 +10,7 @@ Use Pillar 11 guides in UnityArtVault whenever triaging frame spikes, memory gro
 ## Workflow
 
 1. Query relevant guides:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" --source native "<profiling or qa topic>"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --source native "<profiling or qa topic>"`
    Core notes:
    - `Unity 6 CPU GPU Profiling Frame Debugger and RenderDoc Triage`
    - `Unity 6 Memory Management GC Elimination and Addressables Budgets`

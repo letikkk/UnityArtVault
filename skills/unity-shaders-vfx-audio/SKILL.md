@@ -14,7 +14,7 @@ Map ambience and silence to actual world state. Test listening paths with music 
 ## Workflow
 
 1. Pull exact guidance:
-   `python3 "/home/letikgg/Documents/UnityArtVault/_tools/vault.py" -k 5 "<shader, lighting, vfx, or audio query>"`
+   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" -k 5 "<shader, lighting, vfx, or audio query>"`
 2. Shaders and Render Graph:
    - Keep `CBUFFER_START(UnityPerMaterial)` identical across every pass so SRP Batcher stays compatible (avoid `MaterialPropertyBlock`, which breaks SRP Batcher and GPU Resident Drawer).
    - Prefer `shader_feature_local` over global `multi_compile`.

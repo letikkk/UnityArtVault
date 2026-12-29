@@ -876,6 +876,64 @@ class TestBilingualAndHardening(unittest.TestCase):
         self.assertTrue(any("count-mismatch" in i and "plugin.json" in i for i in issues), msg=str(issues))
         self.assertTrue(any("count-mismatch" in i and "README.md" in i for i in issues), msg=str(issues))
 
+    def test_live_vault_portability_and_new_pillar_guides(self):
+        import vault as v
+
+        # No personal absolute home directory leaked into authored public repo files.
+        import re
+
+        home_re = re.compile(r"/home/[A-Za-z0-9._-]+/")
+        leaked = []
+        for dirpath, dirnames, filenames in os.walk(VAULT_ROOT):
+            dirnames[:] = sorted(
+                d for d in dirnames
+                if d not in {"_upstream", ".git", ".cache", "__pycache__", ".obsidian"}
+            )
+            for fname in sorted(filenames):
+                if not fname.endswith((".md", ".py", ".json")):
+                    continue
+                p = Path(dirpath) / fname
+                rel = str(p.relative_to(VAULT_ROOT))
+                if home_re.search(p.read_text(encoding="utf-8", errors="ignore")):
+                    leaked.append(rel)
+        self.assertEqual(leaked, [], msg=f"hardcoded home path in: {leaked}")
+
+        idx = v.build_search_index(
+            vault_root=VAULT_ROOT,
+            unity_refs_root=None,
+            lihfolk_root=None,
+            include_lihfolk=False,
+        )
+        checks = {
+            "spriteatlas v2 ruletile pixel perfect 2d physics": "Unity 6 2D Pipeline Sprites Tilemaps and Physics",
+            "ngo vs unity netcode ghosts authority mppm": "Unity 6 Multiplayer Netcode Authority and Replication",
+            "localization selectedlocale smart strings cjk fallback": "Unity 6 Localization TextMeshPro Fonts and RTL Pipelines",
+            "steampipe depot vdf auto-cloud steam deck verified": "Steamworks SDK Integration Builds Depots and Cloud Saves",
+            "blender scene harmonization floating clipping stairs pipes": "Blender Scene Assembly Style Harmonization and Spatial QA",
+            "мешанина стилей блендер левитируют пересечения лестница трубы неон": "Blender Scene Assembly Style Harmonization and Spatial QA",
+        }
+        for query, expected_title in checks.items():
+            hits = v.search(idx, query, k=3)
+            self.assertGreaterEqual(len(hits), 1, msg=f"no hits for {query}")
+            self.assertEqual(hits[0]["title"], expected_title, msg=f"{query} -> {hits[0]['title']}")
+
+        # Pure-router rules/AGENTS.md + modular playbooks/ checks.
+        rules_text = (VAULT_ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertLess(len(rules_text), 2600, msg=f"rules/AGENTS.md too large: {len(rules_text)} chars")
+        expected_playbooks = [
+            "01-kickoff-and-memory.md",
+            "02-blender-modeling-and-scenes.md",
+            "03-art-direction-and-styles.md",
+            "04-ui-and-ux.md",
+            "05-gameplay-and-architecture.md",
+            "06-qa-profiling-and-shipping.md",
+        ]
+        playbooks_dir = VAULT_ROOT / "playbooks"
+        for fname in expected_playbooks:
+            self.assertIn(f"playbooks/{fname}", rules_text)
+            self.assertTrue((playbooks_dir / fname).is_file(), msg=f"missing playbook {fname}")
+        self.assertFalse(any("playbooks/" in d["rel"] for d in idx["docs"]), msg="playbooks must not be indexed as native notes")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -33,7 +33,7 @@ status: local-guidance
 Инструмент `_tools/project_memory.py` принимает корень Unity-проекта. По умолчанию он показывает состояние шаблонов. Пример создания только отсутствующей страницы при работе над игрой:
 
 ```bash
-python3 /home/letikgg/Documents/UnityArtVault/_tools/project_memory.py "/path/to/game" --create DevelopmentStatus
+python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/project_memory.py "/path/to/game" --create DevelopmentStatus
 ```
 
 Заполни созданную страницу конкретными фактами в том же сеансе. Список шаблонов не заменяет проверку других папок с документацией. Не добавляй секреты, личные данные, содержимое переписки и абсолютные пути с другой машины.

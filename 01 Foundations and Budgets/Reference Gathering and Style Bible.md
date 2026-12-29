@@ -21,7 +21,7 @@ Great assets rarely come from guessing out of thin air. Separate your references
 
 | Bucket | Examples | What It Controls | What It Must Not Override |
 | --- | --- | --- | --- |
-| Geometry Truth | Floor plans, CAD/OSM footprints, elevation tables, real dimensions | Proportions, door heights (2.0-2.1 m), stair riser/tread (0.17 / 0.28 m), curb height (0.15 m) | Lighting mood or weathered grime |
+| Geometry Truth | Floor plans, CAD/OSM footprints, elevation tables, real dimensions | Proportions, door heights (`2.4 m` comfortable 1P baseline; `2.0-2.1 m` horror/1:1 override per [[Level Design Metrics ProBuilder Greyboxing and Spatial Flow]]), stair riser/tread (0.17 / 0.28 m), curb height (0.15 m) | Lighting mood or weathered grime |
 | Surface Truth | Orthogonal overcast photos, PBR scans, close-up material shots | Brick rhythm, mortar thickness, rust streaks, paint peeling, moss height above ground | Camera perspective or street layout |
 | Mood Truth | Concept art, film stills, graded screenshots | Fog density, color key, warm-vs-cool contrast, window glow ratio, wet reflection intensity | Exact prop placement or building footprint |
 
@@ -39,9 +39,9 @@ Copy this into every new game project or biome folder:
 ```markdown
 # Style Bible - <Biome / Project>
 - Art mode: PSX retro / Stylized / Semi-realistic PBR / Realistic
-- Scale standard: 1 Unity unit = 1 meter (doorway 2.1 m tall x 0.9-1.0 m wide)
-- Value key: Low-key night (10-35% base, 80-100% emissive accents) | Mid-key daylight
-- Color scheme: Cold shadow fill (#090e18 - #1e2d4a) vs Warm sodium key (#ff9633)
+- Scale standard: 1 Unity unit = 1 meter (comfortable 1P baseline: doorway 2.4 m H x 1.2-1.5 m W; tight 1P horror / 1:1 override only: 2.1 m H x 1.0-1.2 m W)
+- Value key: <Low-key night | Mid-key daylight | High-key stylized - match locked Style ID>
+- Color scheme: <Neutral base + motivated key/fill from locked Style ID; urban-night-only example: #090e18 fog vs 2200K #ff9633 sodium - do NOT copy sodium by habit into interiors or UI>
 - Surface finish: Wet asphalt roughness 0.15 in puddles / 0.62 damp; stucco 0.85-0.92
 - Edge treatment: Faceted hard edges + baked AO vertex colors | Chamfered 2-4 cm bevels
 - Forbidden items: Pure #000000 albedo, pure #ffffff diffuse (plus optional project-specific rules, e.g., for grounded horror: neon fog, procedural audio synth; keep neon fog for synthwave/sci-fi and synth audio for chiptune/retro if project allows)
@@ -75,7 +75,7 @@ Indie field data from Xkoster's curated Russian game-dev synthesis (151 harveste
 - [ ] Dirty photos flagged `CROP_REQUIRED` or `SILHOUETTE_ONLY`.
 - [ ] Third-party asset/photo licenses verified and logged.
 - [ ] 3-value palette, light temperature contrast, and project-scoped forbidden list recorded.
-- [ ] Real-world human scale metrics (1.7-1.8 m eye height, 2.0-2.1 m doorway) locked.
+- [ ] Real-world human scale metrics locked (1.7-1.8 m eye height; 2.4 m comfortable 1P doorway baseline or documented 2.1 m tight horror/1:1 override).
 - [ ] Key screenshots pass a 3-second focal-point check with unified palette/detail tier and zero raw AI-slop tells.
 
 ## Verified Primary References
