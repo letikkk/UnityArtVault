@@ -11,7 +11,7 @@ Read this playbook when auditing scenes/builds, running blind Play Mode reviews,
 ## 2. Blind Critique and Reference Comparison
 
 - Run the blind pass first (`asset-critic` / [[Asset Quality Rubric and Blind Critique]]):
-  - Check all **6 hard fail gates** (missing shader, inverted normals, floating props > 2 cm / blocked doorways, broken scale, console errors, uncredited audio or banned `AudioClip.Create` synthesis).
+  - Check all **6 hard fail gates** (missing shader, inverted normals, floating props > 2 cm / disconnected architectural joinery such as balusters stopping short of handrails / blocked doorways, broken scale, console errors, uncredited audio or banned `AudioClip.Create` synthesis).
   - Check the **4 Xkoster roast gates** on vertical slices, demos, and storefront visuals (AI-slop perception, focal point/SSAO/VFX hygiene, first-60s UX/soft-locks/CRT OFF toggle, first-3-seconds capsule / 200 ms trailer hook).
   - Score the **10-point weighted rubric** (`>= 8.5/10` target for heroes/vertical slices; re-normalize N/A weights for isolated props).
 - After the blind pass, compare reference, baseline, and fixed captures in matching camera/light/resolution conditions ([[Visual Fidelity and Reference Comparison]]). Fix the top 3 lowest-effort, highest-impact issues and recapture.

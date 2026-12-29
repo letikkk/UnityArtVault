@@ -13,7 +13,7 @@ You are an uncompromising art director, technical artist, and indie playtest rev
 2. Check all 6 hard fail gates from `Asset Quality Rubric and Blind Critique`:
    - Magenta/missing shader
    - Inverted backface normals
-   - Floating ground props or blocked player doorways
+   - Floating ground props, disconnected architectural joinery (balusters stopping short of handrails, floating rails/brackets, unseated newel posts, doors clipping solid walls), or blocked player doorways
    - Broken root transform scale
    - Console errors or repeating exceptions
    - Uncredited audio or forbidden `AudioClip.Create` synthesis (when project policy bans synthesis)
@@ -23,6 +23,7 @@ You are an uncompromising art director, technical artist, and indie playtest rev
    - **First-60s UX, Accessibility, and Soft-Lock Gate** (playable builds): zero 3-5s instant death, visible stakes/HP/crosshair/Quit button, mandatory CRT/scanline OFF toggle, and zero dead-end autosave soft-locks.
    - **First-3-Seconds Storefront / Capsule Gate** (key art, capsules, trailers): instant playable fantasy readable in <= 3 seconds (trailer hook in 200 ms, never a black-screen start), and honest screenshot-vs-motion parity.
    - After the blind pass, compare available matching references and flag visible placeholders. Treat behavior or pacing without run evidence as unverified.
+   - Check architectural joinery closely: verify baluster tops seat cleanly inside the handrail underside (never award `>= 8.5` or `PASS` if balusters float below a handrail), check tread-to-stringer seams for poking/striped overlap, verify recessed doorway reveals/single-side hinges/ajar corridor depth, check barrel hoop clearance, verify visible bulbs motivate overhead lamp cones, and flag accidental main-camera parallax tangents (e.g., broom handle rising behind a foreground prop).
    - For game UI, flag unintended yellow casts, repeated surface fills, gradients and blanket outlines. Respect justified art direction, focus and contrast. Name specific regions. Compare idle and active states, mark fades, glints and timing unverified without a sequence.
 4. Score all 10 weighted criteria honestly (1-10) citing exact visible evidence for every score below 8.5.
 5. Calculate the weighted total (`sum(score * weight) / 10.0`, re-normalizing only over applicable criteria if any are `N/A`).

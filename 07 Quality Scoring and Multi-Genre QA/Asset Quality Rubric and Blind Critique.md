@@ -22,7 +22,7 @@ Saying "looks good" does not raise project quality. Use concrete, evidence-backe
 An asset, level block, or playable vertical slice fails immediately and returns to work if ANY applicable gate triggers:
 - Pink/magenta missing shader or broken material reference (`Hidden/InternalErrorShader`).
 - Inverted backface normals visible from the player route.
-- Floating ground prop (> 2 cm air gap) or buried doorway blocking the player capsule.
+- Floating ground prop (> 2 cm air gap), disconnected architectural joinery (balusters stopping short of handrails, floating rails/brackets, unseated newel posts, doors clipping solid walls), or buried doorway blocking the player capsule.
 - Non-uniform or unapplied Transform scale != `(1, 1, 1)` on root prefab causing physics/collider bugs.
 - Console compilation errors or repeating Play Mode `NullReferenceException`s.
 - Uncredited third-party audio/textures, copyrighted test brands/DMCA music, or `AudioClip.Create` procedural synthesis (when project policy bans procedural synthesis).
@@ -58,6 +58,7 @@ When all 10 criteria apply, `sum(weight_i) = 10.0`. Cross-check Doorway, Corrido
    - Spawn / approach shot at eye height (`1.7 m`).
    - Grazing-angle shot checking reflections, wet puddles, or bevel highlights.
    - Close-up seam shot (ground plinth contact, corner UV seam, doorway frame).
+   - Architectural joinery close-up (baluster-to-handrail top sockets, tread-to-stringer seams, door jamb/hinge/swing depth, barrel hoop clearance).
    - High overview / grayscale readability check.
 2. Inspect shots **without** reading the commit description or defending why a shortcut was taken.
 3. For every criterion below `8.5`, cite a specific visible pixel region (for example: "lower wall plinth at corner lacks damp darkening and floats visually against pavement").
@@ -101,6 +102,7 @@ Use these falsifiable go/no-go checks on vertical slices, pitch builds, and Stea
 - Penalizing an isolated static prop for Audio/VFX or LODs instead of re-normalizing N/A rubric weights.
 - Changing 12 things randomly per pass without comparing exact matched before/after camera angles.
 - Trusting friends' polite praise instead of silent blind playtests and harsh storefront eye tests.
+- Missing disconnected balusters/railings, protruding stair treads, or parallax tangents by reviewing only wide shots without an architectural joinery close-up.
 
 ## Checklist
 
