@@ -58,9 +58,21 @@ python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/build_index.py
 python3 -m unittest discover -s ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/tests -v
 ```
 
-## Codex 2.2.0 | Immersion, Storytelling & Living Worlds
+## Benchmarks
 
-The Codex package `unity-art-vault@local-vaults` has its own version in `~/.codex/local-marketplace/plugins/unity-art-vault/.codex-plugin/plugin.json`. Its 15 skills use this vault in place. The root manifest is for Antigravity, whose version is independent. Update the Codex marketplace copy of the skills when publishing changes, install via `codex plugin add unity-art-vault@local-vaults` and verify with `codex plugin list --marketplace local-vaults --json`.
+- [Controlled 36-Scene A/B Benchmark (Full HD EEVEE)](benchmarks/AB_BLENDER_36_SCENES.md) - Honest blind-scored comparison of 18 standalone Blender runs vs 18 UnityArtVault runs across cellar, field-by-barn, and abandoned workshop scenes in all 6 styles.
+
+## Codex Standalone Installation (3.0.0)
+
+The Codex plugin package `unity-art-vault@local-vaults` uses `.codex-plugin/plugin.json` and the 15 portable skills under `skills/` with zero personal absolute paths. Install or refresh it anywhere with:
+
+```bash
+git clone https://github.com/letikkk/UnityArtVault.git
+python3 UnityArtVault/_tools/install_codex.py --sync-cache --verify
+codex plugin add unity-art-vault@local-vaults
+```
+
+If you clone the vault outside `~/Documents/UnityArtVault`, export `UNITY_ART_VAULT=/path/to/UnityArtVault` in your shell profile. Run `python3 _tools/install_codex.py --verify` after updates to confirm versions, skills, and zero `/home/<user>/` leaks.
 
 The 17 new guides extend the 11 local creative guides from 2.1.0. Four new skills cover narrative, psychological horror, art direction and project memory. See `00 Start Here.md` for links. The original seven Pillar 12 research guides retain their 151-transcript scope. For 2.2.0, 19 further Shorts, three streams and one xk vods clip supplemented that archive. The resulting 174 transcripts were available for selective review with sampled frames, not a complete viewing of every recording. Each new note links the relevant observations. Prescriptions and examples are local design guidance.
 
@@ -86,12 +98,8 @@ Symlinked into `~/.gemini/config/plugins/unity-art-vault/` with:
 
 ## Attribution and Licenses
 
-- Original notes, scripts, skills, agents, and rules in this vault belong to the local workspace author (MIT-friendly personal tooling).
-- `_upstream/awesome-gamedev-agent-skills` - Apache License 2.0 (see `_upstream/awesome-gamedev-agent-skills/LICENSE`).
-- `_upstream/blender-skills` - MIT License (see `_upstream/blender-skills/LICENSE`).
-- `_upstream/el4cteo-blender-skills` - MIT License (see `_upstream/el4cteo-blender-skills/LICENSE`).
-- `_upstream/cc-plugin-unity-gamedev` - MIT License (see `_upstream/cc-plugin-unity-gamedev/LICENSE`).
-- `_upstream/scenario-unity-skills` - MIT License (see `_upstream/scenario-unity-skills/LICENSE`).
+- Original notes, scripts, skills, agents, rules, and playbooks authored in this vault are licensed under the **MIT License** (see `LICENSE`).
+- Third-party packs (`_upstream/`, excluded from Git) and optional in-place read-only sources remain under their own licenses (see `THIRD_PARTY_NOTICES.md`).
 - Official Unity plugin references and any local LihFolk Vault V2 files are never copied or redistributed here; the router indexes them read-only at their original install locations.
 
 ## GitHub Repository and Sync

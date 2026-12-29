@@ -16,7 +16,10 @@ When you modify any note, skill, agent, rule, or script inside this repository:
    python3 _tools/build_index.py
    python3 -m unittest discover -s _tools/tests -v
    ```
-4. If you update files under `skills/`, remember the local Codex marketplace copy documented in `README.md` (`~/.codex/local-marketplace/plugins/unity-art-vault`) if installed on that machine.
+4. If you update files under `skills/` or `.codex-plugin/plugin.json`, refresh the local Codex marketplace install with:
+   ```bash
+   python3 _tools/install_codex.py --sync-cache --verify
+   ```
 5. Check `git status` and `git diff`, show the changes, and after user confirmation (or when explicitly asked to sync/push) commit and push to `origin/main`:
    ```bash
    git add -A

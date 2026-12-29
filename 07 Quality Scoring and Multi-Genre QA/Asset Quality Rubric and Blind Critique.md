@@ -22,7 +22,7 @@ Saying "looks good" does not raise project quality. Use concrete, evidence-backe
 An asset, level block, or playable vertical slice fails immediately and returns to work if ANY applicable gate triggers:
 - Pink/magenta missing shader or broken material reference (`Hidden/InternalErrorShader`).
 - Inverted backface normals visible from the player route.
-- Floating ground prop (> 2 cm air gap), disconnected architectural joinery (balusters stopping short of handrails, floating rails/brackets, unseated newel posts, doors clipping solid walls), or buried doorway blocking the player capsule.
+- Floating ground prop (> 2 cm air gap), disconnected architectural joinery (balusters stopping short of handrails, floating rails/brackets, detached hanging lamp rods lacking roof attachment, unseated newel/fence posts, workbenches buried half inside walls, doors clipping solid walls), or buried doorway blocking the player capsule.
 - Non-uniform or unapplied Transform scale != `(1, 1, 1)` on root prefab causing physics/collider bugs.
 - Console compilation errors or repeating Play Mode `NullReferenceException`s.
 - Uncredited third-party audio/textures, copyrighted test brands/DMCA music, or `AudioClip.Create` procedural synthesis (when project policy bans procedural synthesis).
@@ -102,7 +102,8 @@ Use these falsifiable go/no-go checks on vertical slices, pitch builds, and Stea
 - Penalizing an isolated static prop for Audio/VFX or LODs instead of re-normalizing N/A rubric weights.
 - Changing 12 things randomly per pass without comparing exact matched before/after camera angles.
 - Trusting friends' polite praise instead of silent blind playtests and harsh storefront eye tests.
-- Missing disconnected balusters/railings, protruding stair treads, or parallax tangents by reviewing only wide shots without an architectural joinery close-up.
+- Missing disconnected balusters/railings, detached hanging lamp rods, protruding stair treads, 2-leg wall-buried workbenches, or parallax tangents by reviewing only wide shots without an architectural joinery close-up.
+- Accepting glossy plastic toon furniture, blown-out over-lit tabletops, mixed stepped-voxel barrels beside plain smooth slabs/empty stands, or un-fogged floating black PSX doorway cutouts.
 
 ## Checklist
 

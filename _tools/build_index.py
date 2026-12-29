@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vault as v  # noqa: E402
 
 UNICODE_DASHES = ("\u2012", "\u2013", "\u2014", "\u2015", "\u2212")
-ROOT_EXEMPT_TLDR = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md", "AGENTS.md"}
+ROOT_EXEMPT_TLDR = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md", "AGENTS.md", "THIRD_PARTY_NOTICES.md"}
 SKIP_ROOT_DIRS = {"_upstream"}
 SKIP_ANY_DIRS = {"__pycache__"}
 
@@ -101,6 +101,26 @@ def _check_root_counts(vault_root: Path, note_paths: list[Path], issues: list[st
         ):
             if expected not in plugin_text:
                 issues.append(f"count-mismatch: plugin.json missing '{expected}'")
+        if '"license": "MIT"' not in plugin_text:
+            issues.append("license-missing: plugin.json missing '\"license\": \"MIT\"'")
+
+    codex_manifest_path = vault_root / ".codex-plugin" / "plugin.json"
+    if codex_manifest_path.is_file():
+        cm_text = codex_manifest_path.read_text(encoding="utf-8", errors="replace")
+        for dash in UNICODE_DASHES:
+            if dash in cm_text:
+                issues.append(f"unicode-dash: .codex-plugin/plugin.json contains U+{ord(dash):04X}")
+                break
+        if re.search(r"/home/[A-Za-z0-9._-]+/", cm_text):
+            issues.append("hardcoded-home-path: .codex-plugin/plugin.json")
+        for expected in (
+            f"{actual_guides} curated guides across {actual_pillars} pillars",
+            f"{actual_native} searchable native notes",
+        ):
+            if expected not in cm_text:
+                issues.append(f"count-mismatch: .codex-plugin/plugin.json missing '{expected}'")
+        if '"license": "MIT"' not in cm_text:
+            issues.append("license-missing: .codex-plugin/plugin.json missing '\"license\": \"MIT\"'")
 
     readme_path = vault_root / "README.md"
     if readme_path.is_file():
@@ -145,7 +165,7 @@ def validate_vault(vault_root: Path = v.DEFAULT_VAULT_ROOT) -> list[str]:
     for path in note_paths:
         rel = str(path.relative_to(vault_root))
         text = path.read_text(encoding="utf-8", errors="replace")
-        if path.name not in {"README.md", "AGENTS.md"}:
+        if path.name not in {"README.md", "AGENTS.md", "THIRD_PARTY_NOTICES.md"}:
             meta, body = v.parse_frontmatter(text)
             if not meta.get("title"):
                 issues.append(f"missing-frontmatter-title: {rel}")
@@ -164,6 +184,8 @@ def validate_vault(vault_root: Path = v.DEFAULT_VAULT_ROOT) -> list[str]:
         _check_wikilinks(path, vault_root, known_titles, issues)
 
     _check_root_counts(vault_root, note_paths, issues)
+    if (vault_root / "plugin.json").is_file() and not (vault_root / "LICENSE").is_file():
+        issues.append("missing-license: LICENSE file required at repo root")
 
     return issues
 

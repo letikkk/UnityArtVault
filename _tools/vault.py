@@ -53,8 +53,8 @@ LIHFOLK_ALLOWED_DIRS = (
     "47 Game Feel and Juice",
 )
 
-SKIP_NATIVE_ROOT_FILES = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md", "AGENTS.md"}
-SKIP_NATIVE_DIRS = {"_upstream", "_tools", "skills", "agents", "rules", "playbooks"}
+SKIP_NATIVE_ROOT_FILES = {"000 Home.md", "INDEX_SLIM.md", "SYMPTOMS.md", "README.md", "AGENTS.md", "THIRD_PARTY_NOTICES.md"}
+SKIP_NATIVE_DIRS = {"_upstream", "_tools", "skills", "agents", "rules", "playbooks", "benchmarks"}
 TLDR_START = "<!-- tldr:start -->"
 TLDR_END = "<!-- tldr:end -->"
 
@@ -76,7 +76,9 @@ B = 0.75
 EN_STOPWORDS = set(
     "a an and are as at be but by can do does for from get got how i if in into is it its "
     "make me my not of on or our so some that the then there this to too up use using very "
-    "want way we what when where which while who why will with without you your".split()
+    "want way we what when where which while who why will with without you your "
+    "looks looked looking seems seemed turned turning gets getting nobody trying "
+    "doesnt dont cant isnt arent wont please really just actually thing things stuff".split()
 )
 RU_STOPWORDS = set(
     "и в во не что он на я с со как а то все она так его но да ты к у же вы за бы по только "
@@ -86,7 +88,10 @@ RU_STOPWORDS = set(
     "тогда кто этот того потому этого какой совсем ним здесь этом один почти мой тем чтобы нее "
     "сейчас были куда зачем всех никогда можно при наконец два об другой хоть после над больше "
     "тот через эти нас про всего них какая много разве три эту моя впрочем хорошо свою этой "
-    "перед иногда лучше чуть том нельзя такой им более всегда конечно всю между это".split()
+    "перед иногда лучше чуть том нельзя такой им более всегда конечно всю между это "
+    "почему сделать делать быстро проверить выглядит выглядят выглядеть стала стал стало стали "
+    "моей мое игре игры игру игра просто очень сильно слишком вообще нормально правильно хочу "
+    "нужно помоги подскажи какие".split()
 )
 STOPWORDS = EN_STOPWORDS | RU_STOPWORDS
 
@@ -103,10 +108,14 @@ CAMEL_SPLIT_RE = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 DIGIT_ALPHA_RE = re.compile(r"^(\d+)([A-Za-z]+)$")
 
 RU_SUFFIXES = (
-    "ами", "ями", "ого", "его", "ому", "ему", "ими", "ыми", "ость", "ение", "ание",
+    "ается", "яется", "иться", "аться", "яться", "ится", "ятся",
+    "ного", "ами", "ями", "ого", "его", "ому", "ему", "ими", "ыми",
+    "ость", "ение", "ание", "ский", "ская", "ское", "ские", "ских",
+    "ает", "яет", "ует", "юет", "ите", "ете", "ала", "ила", "ало", "ило", "али", "или",
+    "ить", "ать", "ять", "еть", "ной", "ную", "ных", "ным", "ными",
     "ов", "ев", "ей", "ам", "ям", "ах", "ях", "ом", "ем", "ой", "ий", "ый", "ая",
-    "яя", "ое", "ее", "ые", "ие", "ую", "юю", "ть", "а", "я", "у", "ю", "е", "и",
-    "ы", "о", "ь",
+    "яя", "ое", "ее", "ые", "ие", "ую", "юю", "ть", "ут", "ют", "ат", "ят",
+    "а", "я", "у", "ю", "е", "и", "ы", "о", "ь",
 )
 
 NON_UNITY_ENGINE_DIRS = {
@@ -194,6 +203,41 @@ STEM_OVERRIDES = {
     "atlases": "atlas",
     "canvases": "canvas",
     "прогрев": "прогрев",
+    "грокать": "грока",
+    "моделька": "модель",
+    "модели": "модель",
+    "розовой": "розов",
+    "розовая": "розов",
+    "розовый": "розов",
+    "юай": "ui",
+    "уи": "ui",
+    "кози": "cozy",
+    "лоуполи": "lowpoly",
+    "скримеров": "скример",
+    "скримеры": "скример",
+    "проваливается": "провалива",
+    "дергается": "дерга",
+    "тормозит": "тормоз",
+    "фризит": "фриз",
+    "лагает": "лага",
+    "блестит": "блест",
+    "сгореть": "сгор",
+    "доделать": "додел",
+    "мыльная": "мыльн",
+    "мыльные": "мыльн",
+    "мыльный": "мыльн",
+    "лестница": "лестниц",
+    "лестницы": "лестниц",
+    "двери": "двер",
+    "дверь": "двер",
+    "лениво": "ленив",
+    "ленивые": "ленив",
+    "криво": "крив",
+    "травы": "трав",
+    "трава": "трав",
+    "горами": "гор",
+    "горы": "гор",
+    "пусто": "пуст",
 }
 
 SYNONYMS = {
@@ -440,7 +484,105 @@ SYNONYMS = {
     "цена": ["pricing", "business", "steam", "regional", "revenue"],
     "костер": ["xkoster", "vocabulary", "mental", "models", "indie"],
     "икскостер": ["xkoster", "vocabulary", "mental", "models", "indie"],
+    # Colloquial RU/EN troubleshooting and environment-building synonyms.
+    "розовый": ["pink", "magenta", "urp", "shader"],
+    "маджента": ["magenta", "pink", "urp", "shader"],
+    "юнити": ["unity", "urp"],
+    "блендер": ["blender"],
+    "модель": ["mesh", "model", "material"],
+    "пластик": ["plastic", "smoothness", "roughness", "pbr", "mask"],
+    "блест": ["glossy", "shiny", "smoothness", "roughness", "pbr"],
+    "глянцевый": ["glossy", "shiny", "smoothness", "roughness", "pbr"],
+    "мыльн": ["blurry", "texel", "density", "mipmap", "resolution"],
+    "мыло": ["blurry", "texel", "mipmap"],
+    "blurry": ["texel", "mipmap", "resolution", "density"],
+    "plastic": ["smoothness", "roughness", "pbr", "mask"],
+    "провалива": ["fall", "floor", "tunneling", "physics", "collision"],
+    "сквозь": ["tunneling", "sweep", "collision", "physics"],
+    "пол": ["floor", "ground", "collision"],
+    "дерга": ["jitter", "interpolation", "rigidbody", "physics"],
+    "ходьба": ["walk", "movement", "charactercontroller", "physics"],
+    "fall": ["tunneling", "floor", "collision", "physics"],
+    "floor": ["ground", "collision", "sweep", "physics"],
+    "jitter": ["interpolation", "rigidbody", "charactercontroller", "physics"],
+    "walk": ["movement", "charactercontroller", "physics"],
+    "тормоз": ["lag", "performance", "fps", "profiling", "profiler"],
+    "фриз": ["freeze", "stutter", "spike", "gc", "profiler"],
+    "лага": ["lag", "performance", "fps", "profiling"],
+    "просадка": ["drop", "fps", "performance", "overdraw"],
+    "stutter": ["gc", "spike", "memory", "profiler", "frame"],
+    "freeze": ["stutter", "spike", "profiler", "gc"],
+    "spike": ["gc", "allocation", "memory", "profiler"],
+    "частицы": ["particle", "vfx", "overdraw", "budget"],
+    "партиклы": ["particle", "vfx", "overdraw", "budget"],
+    "сгор": ["burnout", "scope", "finishing", "discipline", "production"],
+    "выгорание": ["burnout", "scope", "finishing", "discipline"],
+    "додел": ["finishing", "scope", "discipline", "warmup", "production"],
+    "релиз": ["ship", "shipping", "finishing", "steam"],
+    "burnout": ["finishing", "scope", "discipline", "production"],
+    "impressions": ["capsule", "ctr", "wishlist", "steam", "conversion"],
+    "показы": ["capsule", "ctr", "wishlist", "steam", "conversion"],
+    "лестниц": ["stairs", "stringer", "baluster", "handrail", "blender"],
+    "ступеньки": ["stairs", "tread", "riser", "stringer"],
+    "перила": ["handrail", "baluster", "stairs"],
+    "двер": ["door", "cutout", "jamb", "hinge", "blender"],
+    "ленив": ["lazy", "detail", "parity", "harmonization"],
+    "крив": ["crooked", "clipping", "float", "harmonization"],
+    "floaty": ["floating", "grounding", "pivot", "clipping"],
+    "lazy": ["detail", "parity", "harmonization", "blender"],
+    "unfinished": ["harmonization", "parity", "blockout", "production"],
+    "трав": ["grass", "foliage", "vegetation", "density"],
+    "деревья": ["tree", "trees", "foliage", "woodland"],
+    "кусты": ["bush", "shrub", "foliage"],
+    "гор": ["hills", "ridge", "mountain", "horizon"],
+    "горизонт": ["horizon", "ridge", "hills", "depth"],
+    "пуст": ["empty", "horizon", "void", "sparse"],
+    "sparse": ["dense", "foliage", "grass", "horizon"],
+    "hills": ["ridge", "horizon", "depth", "terrain"],
+    "oversaturated": ["saturation", "palette", "color"],
+    "уродливый": ["ugly", "clutter", "uistroke"],
+    "коридор": ["corridor", "liminal", "horror", "tension"],
+    "cozy": ["lowpoly", "harmonization", "blender"],
+    "lowpoly": ["cozy", "blockout", "harmonization"],
 }
+
+CONCEPT_RULES: tuple[tuple[tuple[frozenset[str], ...], tuple[str, ...], float], ...] = (
+    (
+        (frozenset({"розов", "pink", "маджент", "magenta"}), frozenset({"модель", "model", "mesh", "юнити", "unity", "urp", "материал", "material"})),
+        ("magenta", "pink", "urp", "channel", "mask", "shader", "material"),
+        1.0,
+    ),
+    (
+        (frozenset({"провалива", "fall", "tunnel", "дерга", "jitter"}), frozenset({"пол", "floor", "ground", "ходьб", "walk", "персонаж", "character"})),
+        ("charactercontroller", "rigidbody", "interpolation", "sweep", "physics", "3d", "gameplay"),
+        1.2,
+    ),
+    (
+        (frozenset({"тормоз", "фриз", "лага", "lag", "stutter", "freeze", "spike"}),),
+        ("profiler", "profiling", "cpu", "gpu", "frame", "debugger", "gc", "memory"),
+        1.0,
+    ),
+    (
+        (frozenset({"сгор", "выгор", "burnout", "додел", "finish"}), frozenset({"инди", "indie", "релиз", "стим", "steam", "скоуп", "scope"})),
+        ("discipline", "warmup", "finishing", "scope", "production", "indie"),
+        1.4,
+    ),
+    (
+        (frozenset({"лестниц", "stair", "двер", "door"}), frozenset({"ленив", "lazy", "крив", "crooked", "float", "floaty", "левитир"})),
+        ("blender", "scene", "assembly", "harmonization", "spatial", "baluster", "stringer", "cutout"),
+        1.2,
+    ),
+    (
+        (frozenset({"трав", "grass", "дерев", "tree", "куст", "foliage", "sparse"}), frozenset({"гор", "hills", "mountain", "горизонт", "horizon", "пуст", "empty", "мал", "sparse"})),
+        ("blender", "scene", "assembly", "harmonization", "spatial", "foliage", "horizon", "ridge"),
+        1.3,
+    ),
+    (
+        (frozenset({"particle", "частиц", "партикл"}), frozenset({"lag", "тормоз", "drop", "fps", "frame", "stutter", "фриз"})),
+        ("vfx", "particle", "budget", "overdraw", "diegetic"),
+        1.1,
+    ),
+)
 
 
 def stem(word: str) -> str:
@@ -531,17 +673,43 @@ def _expand_query_weighted(query: str) -> list[tuple[str, float]]:
     seen = set(base)
     weighted: list[tuple[str, float]] = [(tok, 1.0) for tok in base]
     suppress_rig = any(t in base_set for t in ("camera", "cinemachine", "камер", "камера"))
+    physics_complaint = bool(base_set.intersection({"провалива", "fall", "tunnel", "дерга", "jitter"})) and bool(
+        base_set.intersection({"пол", "floor", "ground", "ходьб", "walk"})
+    )
+    burnout_finishing = bool(base_set.intersection({"сгор", "выгор", "burnout", "додел"}))
     # In a concrete production complaint, broad AI disclosure terms bury the task.
     specific_task = base_set.intersection({"катсцен", "cutscene", "упрощает", "упрощ", "прощ", "халтур"})
     visual_style = base_set.intersection({
         "желт", "желтит", "желтизн", "цвет", "палитр", "обводк", "заливк", "градиент",
         "фейд", "блик", "fade", "glint", "uistroke", "outline", "плашк", "оттенок", "заливает", "фоном",
+        "yellow", "ui", "юай",
     })
     if {"звук", "окружени"} <= base_set:
         for extra in ("soundscape", "ambience"):
             if extra not in seen:
                 weighted.append((extra, 0.5))
                 seen.add(extra)
+    if base_set.intersection({"мыльн", "blurry", "пластик", "plastic", "блест", "глянц", "glossy", "shiny"}) and not visual_style:
+        for extra in ("pbr", "smoothness", "roughness", "mask", "channel", "texel", "density"):
+            st = stem(extra)
+            if st not in seen:
+                weighted.append((st, 1.1))
+                seen.add(st)
+    if base_set.intersection({"cozy", "кози", "уютн"}) and base_set.intersection({"low", "lowpoly", "лоуполи", "poly"}) and base_set.intersection({"unfinished", "недодел", "ленив", "lazy", "missing"}):
+        for extra in ("blender", "scene", "assembly", "harmonization", "blockout", "production", "assets"):
+            st = stem(extra)
+            if st not in seen:
+                weighted.append((st, 1.25))
+                seen.add(st)
+    for groups, extras, boost in CONCEPT_RULES:
+        if all(base_set & grp for grp in groups):
+            if "gc" in base_set and "cpu" in extras:
+                continue
+            for extra in extras:
+                st = stem(extra)
+                if st not in seen:
+                    weighted.append((st, boost))
+                    seen.add(st)
     for tok in base:
         if tok == "интерфейс" and visual_style:
             # Broad toolkit/onboarding synonyms drown out the specific visual request.
@@ -551,6 +719,10 @@ def _expand_query_weighted(query: str) -> list[tuple[str, float]]:
         if tok == "ии" and (specific_task or visual_style):
             continue
         if tok == "rig" and suppress_rig:
+            continue
+        if tok == "стим" and burnout_finishing:
+            continue
+        if tok in ("character", "персонаж") and physics_complaint:
             continue
         for alt in SYNONYMS_BY_STEM.get(tok, ()):
             st = stem(alt)
@@ -639,6 +811,48 @@ def parse_symptoms(vault_root: Path) -> tuple[dict[str, list[str]], list[tuple[s
     return by_note, entries
 
 
+FENCE_OPEN_RE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+\s*)?$")
+
+
+def _extract_markdown_sections(text: str, min_level: int = 1, max_level: int = 6) -> list[dict[str, Any]]:
+    raw_headings: list[dict[str, Any]] = []
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+    offset = 0
+    for line in text.splitlines(keepends=True):
+        stripped = line.rstrip("\r\n")
+        if in_fence:
+            close_m = re.match(rf"^[ ]{{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$", stripped)
+            if close_m:
+                in_fence = False
+                fence_char = ""
+                fence_len = 0
+        else:
+            open_m = FENCE_OPEN_RE.match(stripped)
+            if open_m:
+                in_fence = True
+                fence_char = open_m.group(1)[0]
+                fence_len = len(open_m.group(1))
+            else:
+                hm = HEADING_RE.match(stripped)
+                if hm:
+                    raw_headings.append({
+                        "level": len(hm.group(1)),
+                        "title": hm.group(2).strip(),
+                        "start": offset,
+                        "end": len(text),
+                    })
+        offset += len(line)
+    for i, item in enumerate(raw_headings):
+        for nxt in raw_headings[i + 1 :]:
+            if nxt["level"] <= item["level"]:
+                item["end"] = nxt["start"]
+                break
+    return [h for h in raw_headings if min_level <= h["level"] <= max_level]
+
+
 def parse_doc(path: Path, source: str, root: Path, title_override: str | None = None,
               sym_map: dict[str, list[str]] | None = None) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8", errors="replace")
@@ -646,7 +860,7 @@ def parse_doc(path: Path, source: str, root: Path, title_override: str | None = 
     tldr_lines, body_no_tldr = extract_tldr(body_raw)
     if not tldr_lines and meta.get("description"):
         tldr_lines = [meta["description"]]
-    heads = re.findall(r"^#{1,4}\s+(.+)$", body_no_tldr, re.M)
+    heads = [s["title"] for s in _extract_markdown_sections(body_no_tldr, 1, 4)]
     stem_name = path.stem
     title = title_override or meta.get("title") or stem_name
     tags = list(meta.get("tags") or [])
@@ -730,8 +944,8 @@ def _fold_nested_unity_headings(skill_dir: Path, doc: dict[str, Any]) -> None:
             seen.add(stem_label.lower())
             extras.append(stem_label)
         text = ref_md.read_text(encoding="utf-8", errors="replace")
-        for heading in re.findall(r"^##\s+(.+)$", text, re.M):
-            cleaned = heading.strip()
+        for sec in _extract_markdown_sections(text, 2, 2):
+            cleaned = sec["title"]
             if cleaned and cleaned.lower() not in seen:
                 seen.add(cleaned.lower())
                 extras.append(cleaned)
@@ -986,12 +1200,52 @@ def _find_doc(idx: dict[str, Any], title_query: str) -> dict[str, Any] | None:
     return None
 
 
+def _iter_reference_markdowns(doc: dict[str, Any]) -> list[Path]:
+    refs_dir = Path(doc["path"]).parent / "references"
+    if not refs_dir.is_dir():
+        return []
+    return [
+        p for p in sorted(refs_dir.rglob("*.md"))
+        if p.name.upper() != "SECURITY.MD"
+    ]
+
+
+def _match_section(sections: list[dict[str, Any]], heading_query: str) -> dict[str, Any] | None:
+    hq = heading_query.strip().lower()
+    if not hq or not sections:
+        return None
+    primary = [s for s in sections if s["level"] >= 2]
+    fallback = [s for s in sections if s["level"] == 1]
+    q_tokens = set(tokenize(heading_query))
+    for pool in (primary, fallback):
+        for s in pool:
+            if s["title"].lower() == hq:
+                return s
+        for s in pool:
+            if hq in s["title"].lower():
+                return s
+        if q_tokens:
+            for s in pool:
+                if q_tokens <= set(tokenize(s["title"])):
+                    return s
+    return None
+
+
 def list_sections(idx: dict[str, Any], title_query: str) -> list[str]:
     doc = _find_doc(idx, title_query)
     if not doc:
         return []
     text = Path(doc["path"]).read_text(encoding="utf-8", errors="replace")
-    return re.findall(r"^##\s+(.+)$", text, re.M)
+    out = [s["title"] for s in _extract_markdown_sections(text, 2, 4)]
+    seen = {t.lower() for t in out}
+    if doc["source"] == "unity-official":
+        for ref_md in _iter_reference_markdowns(doc):
+            ref_text = ref_md.read_text(encoding="utf-8", errors="replace")
+            for sec in _extract_markdown_sections(ref_text, 2, 3):
+                if sec["title"].lower() not in seen:
+                    seen.add(sec["title"].lower())
+                    out.append(sec["title"])
+    return out
 
 
 def read_section(idx: dict[str, Any], title_query: str, heading_query: str) -> str:
@@ -999,14 +1253,26 @@ def read_section(idx: dict[str, Any], title_query: str, heading_query: str) -> s
     if not doc:
         return f"Note not found: {title_query}"
     text = Path(doc["path"]).read_text(encoding="utf-8", errors="replace")
-    matches = list(re.finditer(r"^##\s+(.+)$", text, re.M))
+    sections = _extract_markdown_sections(text, 1, 6)
+    hit = _match_section(sections, heading_query)
+    if hit is not None:
+        return text[hit["start"] : hit["end"]].strip()
+
     hq = heading_query.strip().lower()
-    for i, m in enumerate(matches):
-        if hq in m.group(1).lower():
-            start = m.start()
-            end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
-            return text[start:end].strip()
-    return f"Section '{heading_query}' not found in '{doc['title']}'. Available: {[m.group(1) for m in matches]}"
+    ref_candidates = _iter_reference_markdowns(doc)
+    for ref_md in ref_candidates:
+        ref_stem = ref_md.stem.replace("-", " ").replace("_", " ").strip().lower()
+        if hq == ref_stem or hq in ref_stem:
+            return ref_md.read_text(encoding="utf-8", errors="replace").strip()
+    for ref_md in ref_candidates:
+        ref_text = ref_md.read_text(encoding="utf-8", errors="replace")
+        ref_sections = _extract_markdown_sections(ref_text, 1, 6)
+        ref_hit = _match_section(ref_sections, heading_query)
+        if ref_hit is not None:
+            return ref_text[ref_hit["start"] : ref_hit["end"]].strip()
+
+    avail = list_sections(idx, title_query)
+    return f"Section '{heading_query}' not found in '{doc['title']}'. Available: {avail}"
 
 
 def matching_symptoms(idx: dict[str, Any], query: str, limit: int = 3) -> list[str]:

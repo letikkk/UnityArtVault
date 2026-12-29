@@ -933,6 +933,304 @@ class TestBilingualAndHardening(unittest.TestCase):
             self.assertIn(f"playbooks/{fname}", rules_text)
             self.assertTrue((playbooks_dir / fname).is_file(), msg=f"missing playbook {fname}")
         self.assertFalse(any("playbooks/" in d["rel"] for d in idx["docs"]), msg="playbooks must not be indexed as native notes")
+        self.assertFalse(any("benchmarks/" in d["rel"] for d in idx["docs"]), msg="benchmarks must not be indexed as native notes")
+
+        # Live nested H3 section reading regressions.
+        static_preset = v.read_section(idx, "FBX vs GLB Export Settings for Unity 6", "Static Mesh Preset")
+        self.assertIn("Static Mesh Preset", static_preset)
+        self.assertNotIn("Rigged Character Preset", static_preset)
+        self.assertNotIn("not found", static_preset.lower())
+
+        roast = v.read_section(idx, "Asset Quality Rubric and Blind Critique", "Publisher Roast")
+        self.assertIn("Publisher Roast", roast)
+        self.assertNotIn("Anti-Toxic-Positivity", roast)
+        self.assertNotIn("not found", roast.lower())
+
+    def test_read_nested_h3_and_h4_sections_and_parent_h2_includes_children(self):
+        import vault as v
+
+        write_note(
+            self.vault,
+            "04 Blender/Nested Sections Demo.md",
+            "Nested Sections Demo",
+            ["blender", "sections"],
+            ["Nested heading demo."],
+            (
+                "# Nested Sections Demo\n\n"
+                "## Parent H2\nIntro line.\n\n"
+                "### Child H3\nChild line.\n\n"
+                "#### Grandchild H4\nGrandchild line.\n\n"
+                "#### Sibling H4\nSibling h4 line.\n\n"
+                "### Sibling H3\nSibling h3 line.\n\n"
+                "## Next H2\nNext h2 line.\n"
+            ),
+        )
+        idx = v.build_search_index(self.vault, None, None, include_lihfolk=False)
+        sections = v.list_sections(idx, "Nested Sections Demo")
+        self.assertIn("Parent H2", sections)
+        self.assertIn("Child H3", sections)
+        self.assertIn("Grandchild H4", sections)
+
+        parent = v.read_section(idx, "Nested Sections Demo", "Parent H2")
+        self.assertIn("Intro line.", parent)
+        self.assertIn("Child line.", parent)
+        self.assertIn("Grandchild line.", parent)
+        self.assertIn("Sibling h3 line.", parent)
+        self.assertNotIn("Next h2 line.", parent)
+
+        child = v.read_section(idx, "Nested Sections Demo", "Child H3")
+        self.assertIn("Child line.", child)
+        self.assertIn("Grandchild line.", child)
+        self.assertIn("Sibling h4 line.", child)
+        self.assertNotIn("Sibling h3 line.", child)
+        self.assertNotIn("Next h2 line.", child)
+
+        grand = v.read_section(idx, "Nested Sections Demo", "Grandchild H4")
+        self.assertIn("Grandchild line.", grand)
+        self.assertNotIn("Sibling h4 line.", grand)
+        self.assertNotIn("Sibling h3 line.", grand)
+
+    def test_headings_inside_fenced_code_blocks_are_ignored(self):
+        import vault as v
+
+        write_note(
+            self.vault,
+            "04 Blender/Fenced Headings Demo.md",
+            "Fenced Headings Demo",
+            ["blender", "code"],
+            ["Fenced code blocks should not split headings."],
+            (
+                "# Fenced Headings Demo\n\n"
+                "## Real Section\n"
+                "```bash\n"
+                "# bash comment\n"
+                "## fake bash heading\n"
+                "echo ok\n"
+                "```\n"
+                "After bash fence.\n"
+                "~~~markdown\n"
+                "## fake tilde heading\n"
+                "~~~\n"
+                "After tilde fence.\n\n"
+                "## Second Section\n"
+                "End line.\n"
+            ),
+        )
+        idx = v.build_search_index(self.vault, None, None, include_lihfolk=False)
+        doc = v._find_doc(idx, "Fenced Headings Demo")
+        self.assertIsNotNone(doc)
+        self.assertNotIn("fake bash heading", doc["heads"])
+        self.assertNotIn("fake tilde heading", doc["heads"])
+        self.assertNotIn("bash comment", doc["heads"])
+
+        secs = v.list_sections(idx, "Fenced Headings Demo")
+        self.assertEqual(secs, ["Real Section", "Second Section"])
+
+        real = v.read_section(idx, "Fenced Headings Demo", "Real Section")
+        self.assertIn("After bash fence.", real)
+        self.assertIn("After tilde fence.", real)
+        self.assertNotIn("End line.", real)
+
+    def test_read_nested_unity_official_reference_section(self):
+        import vault as v
+
+        skill_dir = self.unity_refs / "sample-unity-skill"
+        refs_dir = skill_dir / "references"
+        refs_dir.mkdir(parents=True, exist_ok=True)
+        (skill_dir / "sample-unity-skill.md").write_text(
+            "---\nname: sample-unity-skill\ndescription: Sample official skill\n---\n\n"
+            "# Sample Unity Skill\n\n## Overview\nTop overview.\n",
+            encoding="utf-8",
+        )
+        (refs_dir / "subtopic.md").write_text(
+            "# Subtopic\n\n## Nested Guide\nNested ref body text.\n\n## Other Ref\nOther body.\n",
+            encoding="utf-8",
+        )
+        idx = v.build_search_index(self.vault, self.unity_refs, None, include_lihfolk=False)
+        secs = v.list_sections(idx, "sample-unity-skill")
+        self.assertIn("Overview", secs)
+        self.assertIn("Nested Guide", secs)
+
+        nested = v.read_section(idx, "sample-unity-skill", "Nested Guide")
+        self.assertIn("Nested ref body text.", nested)
+        self.assertNotIn("Other body.", nested)
+
+    def test_colloquial_ru_en_queries_live_vault(self):
+        import vault as v
+
+        cases = (
+            ("как сделать так чтобы моделька не была розовой в юнити", 2, (
+                "Unity 6 URP PBR Channel Packing and Mask Maps",
+                "Unity 6 URP Render Graph and Custom Shaders",
+            )),
+            ("персонаж проваливается под пол или дергается при ходьбе", 1, (
+                "Unity 6 3D Gameplay Physics CharacterController Rigidbody Interpolation and Sweeps",
+            )),
+            ("картинка мыльная и блестит как пластик", 2, (
+                "Unity 6 URP PBR Channel Packing and Mask Maps",
+                "Texel Density Trim Sheets and Modular Kits",
+            )),
+            ("как быстро проверить почему игра тормозит и фризит", 2, (
+                "Unity 6 CPU GPU Profiling Frame Debugger and RenderDoc Triage",
+                "Unity 6 Memory Management GC Elimination and Addressables Budgets",
+            )),
+            ("как не сгореть и доделать инди игру до релиза в стиме", 2, (
+                "Indie Production Discipline Warmup and Finishing Games",
+            )),
+            ("как сделать страшный коридор без скримеров", 1, (
+                "Psychological Horror and Tension Design",
+            )),
+            ("лестница и двери выглядят лениво и криво", 1, (
+                "Blender Scene Assembly Style Harmonization and Spatial QA",
+            )),
+            ("почему травы мало и за горами пусто", 1, (
+                "Blender Scene Assembly Style Harmonization and Spatial QA",
+            )),
+            ("мой юай желтый и с уродливыми обводками", 2, (
+                "Color Psychology and Palette Design",
+                "UI Game Feel and Interaction Feedback",
+            )),
+            ("why does my character import sideways and huge from blender", 1, (
+                "Blender Scene Setup Scale Axis and Pivots",
+            )),
+            ("my game looks plastic and oversaturated with ugly yellow ui", 2, (
+                "Color Psychology and Palette Design",
+                "UI Game Feel and Interaction Feedback",
+            )),
+            ("how do i stop gc spikes and stutters in unity 6", 1, (
+                "Unity 6 Memory Management GC Elimination and Addressables Budgets",
+            )),
+            ("steam page gets impressions but nobody wishlists", 1, (
+                "Steam Store Page Capsules Next Fest and Indie Marketing",
+            )),
+            ("grass looks sparse and horizon looks empty behind hills", 1, (
+                "Blender Scene Assembly Style Harmonization and Spatial QA",
+            )),
+            ("doors and stairs look lazy and floaty in blender", 1, (
+                "Blender Scene Assembly Style Harmonization and Spatial QA",
+            )),
+            ("how to make a cozy low poly scene without looking unfinished", 2, (
+                "Blender Scene Assembly Style Harmonization and Spatial QA",
+                "From Blockout to Production-Ready Assets",
+            )),
+            ("character falls through floor and jitters when walking", 1, (
+                "Unity 6 3D Gameplay Physics CharacterController Rigidbody Interpolation and Sweeps",
+            )),
+            ("model turned pink in unity urp", 2, (
+                "Unity 6 URP PBR Channel Packing and Mask Maps",
+                "Unity 6 URP Render Graph and Custom Shaders",
+            )),
+            ("game lags and drops frames when particles spawn", 1, (
+                "VFX Particle Budgets and Diegetic Effects",
+            )),
+        )
+        modes = [("native-only", v.build_search_index(VAULT_ROOT, None, None, include_lihfolk=False))]
+        if v.DEFAULT_LIHFOLK_ROOT.is_dir():
+            modes.append((
+                "full-local",
+                v.build_search_index(VAULT_ROOT, v.DEFAULT_UNITY_REFS, v.DEFAULT_LIHFOLK_ROOT, include_lihfolk=True),
+            ))
+        for mode_name, idx in modes:
+            for query, top_n, accepted in cases:
+                with self.subTest(mode=mode_name, query=query):
+                    hits = v.search(idx, query, k=top_n)
+                    titles = [h["title"] for h in hits]
+                    self.assertTrue(
+                        any(t in accepted for t in titles),
+                        msg=f"[{mode_name}] {query!r} -> {titles} (expected one of {accepted})",
+                    )
+
+    def test_mit_license_and_manifest_parity(self):
+        import build_index as bi
+
+        lic_path = VAULT_ROOT / "LICENSE"
+        self.assertTrue(lic_path.is_file(), msg="Missing LICENSE at repo root")
+        lic_text = lic_path.read_text(encoding="utf-8")
+        self.assertIn("MIT License", lic_text)
+        self.assertIn("Permission is hereby granted, free of charge", lic_text)
+
+        notices_path = VAULT_ROOT / "THIRD_PARTY_NOTICES.md"
+        self.assertTrue(notices_path.is_file(), msg="Missing THIRD_PARTY_NOTICES.md")
+
+        root_manifest = json.loads((VAULT_ROOT / "plugin.json").read_text(encoding="utf-8"))
+        codex_manifest_path = VAULT_ROOT / ".codex-plugin" / "plugin.json"
+        self.assertTrue(codex_manifest_path.is_file(), msg="Missing .codex-plugin/plugin.json")
+        codex_manifest = json.loads(codex_manifest_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(root_manifest.get("license"), "MIT")
+        self.assertEqual(codex_manifest.get("license"), "MIT")
+        self.assertEqual(codex_manifest.get("version"), root_manifest.get("version"))
+        self.assertEqual(codex_manifest.get("skills"), "./skills/")
+
+        issues = bi.validate_vault(VAULT_ROOT)
+        self.assertEqual(issues, [], msg=str(issues))
+
+    def test_codex_installer_is_portable_and_leak_free(self):
+        import re
+
+        installer = TOOLS_DIR / "install_codex.py"
+        self.assertTrue(installer.is_file(), msg="Missing _tools/install_codex.py")
+
+        codex_home = self.root / "codex_home"
+        mp_json = codex_home / "local-marketplace" / ".agents" / "plugins" / "marketplace.json"
+        mp_json.parent.mkdir(parents=True, exist_ok=True)
+        mp_json.write_text(
+            json.dumps({
+                "name": "local-vaults",
+                "interface": {"displayName": "Local Vaults"},
+                "plugins": [{
+                    "name": "other-plugin",
+                    "source": {"source": "local", "path": "./plugins/other-plugin"},
+                    "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
+                    "category": "Developer Tools",
+                }],
+            }, indent=2),
+            encoding="utf-8",
+        )
+        old_cache = codex_home / "plugins" / "cache" / "local-vaults" / "unity-art-vault" / "2.2.0"
+        old_cache.mkdir(parents=True, exist_ok=True)
+        (old_cache / "stale.txt").write_text("stale", encoding="utf-8")
+
+        subprocess.run(
+            [
+                sys.executable,
+                str(installer),
+                "--vault-root",
+                str(VAULT_ROOT),
+                "--codex-home",
+                str(codex_home),
+                "--sync-cache",
+                "--verify",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
+        installed = codex_home / "local-marketplace" / "plugins" / "unity-art-vault"
+        self.assertTrue((installed / ".codex-plugin" / "plugin.json").is_file())
+        installed_skills = sorted(p.parent.name for p in (installed / "skills").glob("*/SKILL.md"))
+        source_skills = sorted(p.parent.name for p in (VAULT_ROOT / "skills").glob("*/SKILL.md"))
+        self.assertEqual(installed_skills, source_skills)
+
+        mp_after = json.loads(mp_json.read_text(encoding="utf-8"))
+        plugin_names = [p["name"] for p in mp_after["plugins"]]
+        self.assertIn("other-plugin", plugin_names)
+        self.assertIn("unity-art-vault", plugin_names)
+
+        self.assertFalse(old_cache.exists(), msg="Old cached version should be pruned on --sync-cache")
+        root_ver = json.loads((VAULT_ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
+        new_cache = codex_home / "plugins" / "cache" / "local-vaults" / "unity-art-vault" / root_ver
+        self.assertTrue((new_cache / ".codex-plugin" / "plugin.json").is_file())
+
+        home_re = re.compile(r"/home/[A-Za-z0-9._-]+/")
+        for base in (installed, new_cache):
+            for p in base.rglob("*"):
+                if p.is_file() and p.suffix in (".md", ".json"):
+                    self.assertIsNone(
+                        home_re.search(p.read_text(encoding="utf-8")),
+                        msg=f"Absolute home path leaked into {p}",
+                    )
 
 
 if __name__ == "__main__":
