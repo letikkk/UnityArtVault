@@ -60,7 +60,7 @@ python3 -m unittest discover -s ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault
 
 ## Benchmarks
 
-- [Controlled 36-Scene A/B Benchmark (Full HD EEVEE)](benchmarks/AB_BLENDER_36_SCENES.md) - Honest blind-scored comparison of 18 standalone Blender runs vs 18 UnityArtVault runs across cellar, field-by-barn, and abandoned workshop scenes in all 6 styles.
+- [36-Scene Visual A/B Comparison (Full HD EEVEE)](benchmarks/AB_BLENDER_36_SCENES.md) - Side-by-side visual gallery of 36 scenes (18 without UnityArtVault vs 18 with UnityArtVault across cellar, field-by-barn, and abandoned workshop in all 6 styles), without AI scoring.
 
 ## Codex Standalone Installation (3.0.0)
 

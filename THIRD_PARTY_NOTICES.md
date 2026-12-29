@@ -23,4 +23,4 @@ All upstream skill packs are treated strictly as untrusted read-only reference d
 
 ## Benchmark Scene Assets
 
-Local benchmark renders and `.blend` files under external scratch directories are excluded from this repository. In particular, third-party `.blend` source packs (such as ZaddyFi Biomes) are never redistributed inside Git or this package.
+Flattened side-by-side visual comparison JPEGs are stored under `benchmarks/images/` for direct human inspection. Raw `.blend` files and third-party `.blend` source packs (such as ZaddyFi Biomes) are never committed or redistributed inside Git or this package.
