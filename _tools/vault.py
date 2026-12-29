@@ -544,6 +544,19 @@ SYNONYMS = {
     "коридор": ["corridor", "liminal", "horror", "tension"],
     "cozy": ["lowpoly", "harmonization", "blender"],
     "lowpoly": ["cozy", "blockout", "harmonization"],
+    "сетдрессинг": ["set", "dressing", "clutter", "layout", "vignette", "props"],
+    "наполнение": ["set", "dressing", "clutter", "props", "clusters"],
+    "расстановка": ["layout", "placement", "relational", "dressing", "props"],
+    "пропсы": ["props", "clutter", "dressing", "vignette"],
+    "хлам": ["clutter", "debris", "dressing", "props"],
+    "кластер": ["cluster", "clutter", "dressing", "odds"],
+    "setdressing": ["set", "dressing", "clutter", "layout", "vignette"],
+    "clutter": ["cluttering", "dressing", "props", "cluster", "rest"],
+    "vignette": ["activity", "zone", "dressing", "clutter", "storytelling"],
+    "экспозиция": ["exposure", "agx", "false", "color", "ratio"],
+    "контровой": ["rim", "silhouette", "lighting", "contrast"],
+    "контраст": ["contrast", "ratio", "key", "fill", "luminance"],
+    "альбедо": ["albedo", "srgb", "pbr", "reflectance"],
 }
 
 CONCEPT_RULES: tuple[tuple[tuple[frozenset[str], ...], tuple[str, ...], float], ...] = (

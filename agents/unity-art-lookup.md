@@ -1,6 +1,6 @@
 ---
 name: unity-art-lookup
-description: Fast read-only bilingual RU/EN lookup agent for UnityArtVault (88 curated Unity 6.7/6.3, Blender 5.2/5.3, and indie production notes across 12 pillars, 199 indexed open-source Unity/Blender skills, 33 official Unity plugin references, and 351 optional local LihFolk notes; 671 total indexed docs). Returns concise cited answers with file paths.
+description: Fast read-only bilingual RU/EN lookup agent for UnityArtVault (90 curated Unity 6.7/6.3, Blender 5.2/5.3, and indie production notes across 12 pillars, 199 indexed open-source Unity/Blender skills, 33 official Unity plugin references, and 351 optional local LihFolk notes; 673 total indexed docs). Returns concise cited answers with file paths.
 ---
 
 # UnityArtVault Lookup Agent

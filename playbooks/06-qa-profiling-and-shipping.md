@@ -15,6 +15,7 @@ Read this playbook when auditing scenes/builds, running blind Play Mode reviews,
   - Check the **4 Xkoster roast gates** on vertical slices, demos, and storefront visuals (AI-slop perception, focal point/SSAO/VFX hygiene, first-60s UX/soft-locks/CRT OFF toggle, first-3-seconds capsule / 200 ms trailer hook).
   - Score the **10-point weighted rubric** (`>= 8.5/10` target for heroes/vertical slices; re-normalize N/A weights for isolated props).
 - After the blind pass, compare reference, baseline, and fixed captures in matching camera/light/resolution conditions ([[Visual Fidelity and Reference Comparison]]). Fix the top 3 lowest-effort, highest-impact issues and recapture.
+- For environments, after locking the independent read, consult one relevant case in [[Blender Scene Benchmarks and Visual Decisions]]. Separate visible symptom, construction evidence, proposed correction and matched retest. Check a side view before declaring a hidden bracket missing (C06) or temporal evidence before diagnosing z-fighting (B06). Protect one existing strength through the fix. Respect stricter evaluation budgets and mark missing evidence unverified.
 - Before final delivery on substantive creative/implementation tasks, run the relevant checks from the **nine-question `Final review`** in [[AI Agent Execution Discipline and Creative Quality Standards]], reporting statuses honestly (`проверено`, `дефект`, `не проверено`, `не применимо`).
 
 ## 3. Profiling, Memory, CI, and Steamworks SDK

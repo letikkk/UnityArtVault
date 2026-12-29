@@ -27,6 +27,8 @@ Read this playbook when analyzing named games/references, writing an Art Bible, 
 - Separate motivated scene lighting from neutral UI and material albedo. Never copy `2200K` sodium `#ff9633` by habit from the rainy-night urban example in [[Reference Gathering and Style Bible]] into unrelated interiors, cozy scenes, or UI palettes.
 - Verify neutral gray samples, avoid pure `#000000`/`#ffffff` in PBR albedo (use dielectric bounds `50-243` sRGB), and document any deliberate warm palette exception in the Art Bible. See [[Color Psychology and Palette Design]].
 
+For environment lighting use [[Blender Scene Benchmarks and Visual Decisions]]. Protect the strongest readable group during the fix. For PSX inspect the path and supports at internal resolution (B04, C04). For VHS separate the CRT casing, warm task light and window before adding noise (W03). Compare the same affected region in clean and final frames. Keep numeric shadow measurements diagnostic. See [[URP Atmospheric Lighting Post-Processing and Readability]] for ASC key-to-fill stop ratios set before global exposure, subordinate shadow-off fill lights, the 3-layer dark doorway depth recipe (keeping deep interior darkness), `30/50-243 sRGB` dielectric albedo bounds, and diagnostic-only False Color bands without cross-style histogram equalization.
+
 ## 4. Series Check and Key Guides
 
 - Place 3 small project frames side by side with UI labels hidden: check detail scale, contour character, material finish, contrast, and light consistency. Fix shared parameters before scaling production.

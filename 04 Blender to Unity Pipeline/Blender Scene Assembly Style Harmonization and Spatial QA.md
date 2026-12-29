@@ -17,6 +17,8 @@ Technical export accuracy (scale, axes, normals, UVs) does not stop an AI agent 
 
 This guide closes those gaps for all six profiles in `${UNITY_STYLE_LIBRARY:-$HOME/Documents/Codex/2026-12-29/new-chat/outputs/UnityStyleLibrary}`. Observations from `STYLE.md` reflect published game screenshots and local test renders, not reverse-engineered source specs of those commercial games.
 
+For camera-level decisions before assembly see [[Blender Scene Benchmarks and Visual Decisions]]. Select one failure that this setup risks and one strength to preserve. After assembly verify that the intended connection, depth or action actually reads from the chosen camera.
+
 ## 1. Отделяй стиль от декора комнаты | Separate Style from Single-Room Decor
 
 Before creating props or picking lights, inspect at least **two distinct locations** of the reference game and fill a two-column split:
@@ -144,4 +146,4 @@ Concrete engine traps verified during the 6-style Blender `5.3.1` basement stres
 - Spatial-reasoning context papers cited during the local review (research context, not Unity specs):
   - *SpatialGrammar* (coordinate layout & constraint errors): https://arxiv.org/abs/2604.27555
   - *ViewSpatial-Bench* (spatial viewpoint shift difficulty): https://arxiv.org/abs/2505.21500
-- Related guides: [[Visual Identity and Aesthetic Boards]], [[From Blockout to Production-Ready Assets]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[Blender Scene Setup Scale Axis and Pivots]], [[Visual Storytelling and Composition QA]], [[Multi-Genre Art Direction Profiles]].
+- Related guides: [[Visual Identity and Aesthetic Boards]], [[From Blockout to Production-Ready Assets]], [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[Blender Scene Setup Scale Axis and Pivots]], [[Visual Storytelling and Composition QA]], [[Multi-Genre Art Direction Profiles]], [[Environment Set Dressing Cluttering and Relational Scene Layout]], [[URP Atmospheric Lighting Post-Processing and Readability]].

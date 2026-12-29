@@ -50,6 +50,28 @@ class CreativeWorkflowTests(unittest.TestCase):
             with self.subTest(query=query):
                 self.assert_top(query, prefix)
 
+    def test_scene_benchmark_cases(self):
+        title = "Blender Scene Benchmarks and Visual Decisions"
+        self.assert_top("36 бенчмарков Blender", title)
+        self.assert_top("VHS workshop window overpowers CRT", title)
+        self.assertIn(title, vault.matching_symptoms(
+            self.index, "PSX пропала дорожка и калитка в тенях")[0])
+        first = vault.read_section(self.index, title, "First frame")
+        images = ROOT / "benchmarks" / "images"
+        styles = ["realistic", "party_toon", "vhs_domestic", "psx", "cozy_lowpoly", "block_voxel"]
+        for key, scene in [("C", "01_cellar"), ("B", "02_field_barn"), ("W", "03_workshop")]:
+            for number, style in enumerate(styles, 1):
+                code = f"{key}{number:02d}"
+                with self.subTest(case=code):
+                    self.assertIn(code, first)
+                    case = vault.read_section(self.index, title, code)
+                    filename = f"{scene}__{number:02d}_{style}.jpg"
+                    self.assertTrue((images / filename).is_file())
+                    self.assertIn(f"../benchmarks/images/{filename}", case)
+                    self.assertEqual(case.count("!["), 1)
+                    for item in ("A без Vault", "B с Vault", "Правка", "Проверка"):
+                        self.assertIn(f"**{item}.**", case)
+
     def test_review_section_is_available(self):
         review = vault.read_section(self.index, "AI Agent Execution Discipline", "Final review")
         for label in ("Agency", "Pacing", "Interactivity", "Immersion", "Art direction",

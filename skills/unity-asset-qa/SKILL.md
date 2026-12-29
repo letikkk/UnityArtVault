@@ -17,6 +17,8 @@ Relevant guides: [[Visual Fidelity and Reference Comparison]], [[From Blockout t
 
 For game UI, start from the project's visual language and a readable layout with open space. No habitual yellow, amber, gold or cream cast. Check neutral samples and isolate scene lighting from UI tint. Avoid stacking opaque fills, gradients and strokes (UIStroke look) on every element. Use spacing, type and alignment first. Preserve contrast, purposeful fields and visible focus. Compare a static state with an intentional response such as a fade, masked reveal, moving indicator or one clipped glint. Avoid perpetual shimmer. Verify rapid interruptions, reduced motion and keyboard or gamepad focus in Play Mode. Record a sequence to judge motion.
 
+For environments, after recording the blind pass, use [[Blender Scene Benchmarks and Visual Decisions]] to distinguish missing geometry from occluded supports, and lighting failures from post-FX losses. Confirm the suspected cause with another view or a clean frame. Keep the benchmark scores separate from the Play Mode rubric.
+
 Flag actual affected areas and distinguish style choices from defects. Without interaction evidence mark timing unverified.
 
 [[Visual Storytelling and Composition QA]] · [[UI Game Feel and Interaction Feedback]] · [[Color Psychology and Palette Design]]

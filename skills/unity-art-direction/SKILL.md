@@ -15,6 +15,8 @@ Read relevant sections using `--read "Title" "heading"`. Use the following guide
 
 [[Visual Identity and Aesthetic Boards]] · [[Color Psychology and Palette Design]] · [[Visual Storytelling and Composition QA]] · [[UI Game Feel and Interaction Feedback]] · [[Secondary Motion and Reactive Objects]]
 
+For environment staging use [[Blender Scene Benchmarks and Visual Decisions]] ("First frame" + one matching case). Preserve the best working silhouette or light group, diagnose the first lost cue and compare that area before and after the fix. In blind review read cases only after the independent pass.
+
 ## New game
 
 Before new game production, run the detailed GDD interview in [[Living Game Design Documents]] using the local GDD.ru.md template from the vault rules. Record the answers in project documents, confirm the scope and one primary Style ID, and keep source folders separate per [[Visual Identity and Aesthetic Boards]]. When resuming, ask only about relevant gaps and changes.

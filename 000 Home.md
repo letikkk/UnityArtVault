@@ -11,11 +11,11 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 ## Quick Entry
 
 - [[00 Start Here|Start Here]] - How to search (English or Russian), author, validate, and verify Unity 6, Blender, and indie production work.
-- [[INDEX_SLIM]] - Compact auto-generated index of all 88 searchable native notes and TL;DR bullets.
+- [[INDEX_SLIM]] - Compact auto-generated index of all 90 searchable native notes and TL;DR bullets.
 - `playbooks/` - Six focused domain rulebooks routed from `rules/AGENTS.md` (`01-kickoff-and-memory` through `06-qa-profiling-and-shipping`).
 - [[SYMPTOMS]] - Problem-first routing table from visual, import, gameplay, UI, audio, profiling, playtest, Steam, or AI-craft bugs to fixes.
 
-## Core Pillars (87 Guides across 12 Pillars)
+## Core Pillars (89 Guides across 12 Pillars)
 
 ### 01 Foundations and Budgets
 - [[Asset Budgets by Genre and Platform]]
@@ -48,6 +48,7 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 - [[Concept Art, Asset Sheets and Reference-Driven Modeling]]
 - [[From Blockout to Production-Ready Assets]]
 - [[Blender Scene Assembly Style Harmonization and Spatial QA]]
+- [[Environment Set Dressing Cluttering and Relational Scene Layout]]
 
 ### 05 Characters Rigging and Animation
 - [[Character Budgets Topology and Silhouette]]
@@ -71,6 +72,7 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 - [[Automated Unity Asset Verification Checklist]]
 - [[Visual Fidelity and Reference Comparison]]
 - [[Visual Storytelling and Composition QA]]
+- [[Blender Scene Benchmarks and Visual Decisions]] - 18 comparisons, 36 renders, first frame and retest
 
 ### 08 Gameplay and CSharp Architecture
 - [[Unity 6 CSharp Architecture Assembly Definitions ScriptableObjects DI and Awaitable]]
@@ -132,9 +134,9 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 
 ## Connected Knowledge Sources
 
-The bilingual RU/EN router script `_tools/vault.py` queries four local sources (671 indexed documents total) in one call:
+The bilingual RU/EN router script `_tools/vault.py` queries four local sources (673 indexed documents total) in one call:
 
-1. `native` - 88 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (`00 Start Here.md` plus 87 pillar guides across 12 pillars).
+1. `native` - 90 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (`00 Start Here.md` plus 89 pillar guides across 12 pillars).
 2. `upstream:*` - 199 indexed skills across 5 MIT/Apache 2.0 clones in `_upstream/` (read-only untrusted reference data; non-Unity engine skills filtered out of `awesome-gamedev-agent-skills`).
 3. `unity-official` - 33 installed official Unity plugin reference skills (`using-unity`, read-only in place, with nested non-SECURITY headings folded in).
 4. `lihfolk-local` - 351 optional read-only notes from engine-agnostic folders of a local LihFolk Vault V2 installation (zero copying, strict license separation).

@@ -1232,6 +1232,28 @@ class TestBilingualAndHardening(unittest.TestCase):
                         msg=f"Absolute home path leaked into {p}",
                     )
 
+    def test_lighting_and_set_dressing_routing_and_no_benchmark_regression(self):
+        import vault as v
+
+        idx = v.build_search_index(VAULT_ROOT, None, None, include_lihfolk=False)
+        cases = (
+            ("set dressing cluttering 70/30 relational layout", "Environment Set Dressing Cluttering and Relational Scene Layout"),
+            ("сетдрессинг наполнение пропсы кластер хлам расстановка", "Environment Set Dressing Cluttering and Relational Scene Layout"),
+            ("empty center floor confetti scatter cloned crates", "Environment Set Dressing Cluttering and Relational Scene Layout"),
+            ("key-to-fill ratios AgX false color dark doorway depth", "URP Atmospheric Lighting Post-Processing and Readability"),
+            ("контраст экспозиция чёрный дверной проём альбедо", "URP Atmospheric Lighting Post-Processing and Readability"),
+            ("36 бенчмарков Blender", "Blender Scene Benchmarks and Visual Decisions"),
+            ("VHS workshop window overpowers CRT", "Blender Scene Benchmarks and Visual Decisions"),
+        )
+        for query, expected in cases:
+            with self.subTest(query=query):
+                hits = v.search(idx, query, k=2)
+                self.assertGreaterEqual(len(hits), 1, msg=f"No hits for {query!r}")
+                self.assertEqual(hits[0]["title"], expected, msg=f"{query!r} -> {[h['title'] for h in hits]}")
+
+        self.assertIn("Key-to-Fill", v.read_section(idx, "URP Atmospheric Lighting Post-Processing and Readability", "Key-to-Fill"))
+        self.assertIn("5-part Activity Zone", v.read_section(idx, "Environment Set Dressing Cluttering and Relational Scene Layout", "Activity Zone"))
+
 
 if __name__ == "__main__":
     unittest.main()
