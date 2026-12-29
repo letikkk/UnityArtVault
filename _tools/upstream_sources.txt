@@ -1,0 +1,42 @@
+# Upstream open-source reference packs excluded from Git via .gitignore
+# Captured: 2026-12-29
+# Clone these into _upstream/ (at the repository root) if you want local search over all 199 upstream skills.
+
+# 1. awesome-gamedev-agent-skills (Apache License 2.0)
+# Target: _upstream/awesome-gamedev-agent-skills
+# Branch: main | Commit: 47ad654288b1dfa9056d8109af64e0e337e9e4d9
+git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git _upstream/awesome-gamedev-agent-skills
+git -C _upstream/awesome-gamedev-agent-skills checkout 47ad654288b1dfa9056d8109af64e0e337e9e4d9
+
+# 2. blender-skills (MIT License)
+# Target: _upstream/blender-skills
+# Branch: main | Commit: 7b6c2b12b00c9774d4e504f785db32ce9761f250
+git clone https://github.com/arjun988/blender-skills.git _upstream/blender-skills
+git -C _upstream/blender-skills checkout 7b6c2b12b00c9774d4e504f785db32ce9761f250
+
+# 3. cc-plugin-unity-gamedev (MIT License)
+# Target: _upstream/cc-plugin-unity-gamedev
+# Branch: main | Commit: 3c7670af7abbec82763d3ae33309e8674031d6e0
+git clone https://github.com/tjboudreaux/cc-plugin-unity-gamedev.git _upstream/cc-plugin-unity-gamedev
+git -C _upstream/cc-plugin-unity-gamedev checkout 3c7670af7abbec82763d3ae33309e8674031d6e0
+
+# 4. el4cteo-blender-skills (MIT License)
+# Target: _upstream/el4cteo-blender-skills
+# Branch: main | Commit: 164b01d081a3a45920402b527c0dddb4b02a3b14
+git clone https://github.com/EL4CTEO/blender-skills.git _upstream/el4cteo-blender-skills
+git -C _upstream/el4cteo-blender-skills checkout 164b01d081a3a45920402b527c0dddb4b02a3b14
+
+# 5. scenario-unity-skills (MIT License, sparse clone)
+# Target: _upstream/scenario-unity-skills
+# Branch: main | Commit: ba5474f9524b504f77834029e88bc6eac863325d
+# Sparse paths:
+#   /*
+#   !/*/
+#   /skills/
+#   !/skills/*/
+#   /skills/game-engines/
+#   !/skills/game-engines/*/
+#   /skills/game-engines/unity/
+git clone --filter=blob:none --no-checkout https://github.com/scenario-labs/skills.git _upstream/scenario-unity-skills
+git -C _upstream/scenario-unity-skills sparse-checkout set --no-cone '/*' '!/*/' '/skills/' '!/skills/*/' '/skills/game-engines/' '!/skills/game-engines/*/' '/skills/game-engines/unity/'
+git -C _upstream/scenario-unity-skills checkout ba5474f9524b504f77834029e88bc6eac863325d

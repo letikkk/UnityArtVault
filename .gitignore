@@ -1,0 +1,16 @@
+# Third-party reference packs (83 MB, 5 nested git repos; see _tools/upstream_sources.txt)
+_upstream/
+
+# Local Obsidian workspace settings
+.obsidian/
+
+# Python bytecode and local search caches
+__pycache__/
+*.py[cod]
+_tools/.cache/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

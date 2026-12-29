@@ -1,0 +1,145 @@
+---
+title: Real Recorded Audio Pipeline and Licensing
+tags: [audio, sfx, licensing, cc0, loudness, lufs, mixer, fmod, wwise, unity6, policy]
+status: verified
+---
+
+<!-- tldr:start -->
+- Never substitute procedural synthesis (`AudioClip.Create`, sine/noise buffers) when a project bans synthetic audio; ship silence plus one warning log until a real cleared recording is imported.
+- Audit every library license before import: free BBC Sound Effects use the non-commercial RemArc license (prohibited in commercial games unless licensed via Pro Sound Effects), and Sonniss GDC bans AI/ML training and raw redistribution.
+- Target Sony ASWG-R001 and EBU R128 game loudness: `-24 LKFS +/-2 LU` integrated for console/PC and `-18 LKFS +/-2 LU` for mobile/handheld, with `-1.0 dBTP` max true peak (browser/WebGL `itch.io` and loud mobile arcade builds may legitimately target `-18` to `-14 LUFS` to match browser volume).
+- Use Unity 6 Audio Random Container for SFX variation, Audio Mixer Send + Duck Volume for sidechain ducking, strict Max Real/Virtual Voices limits, and Unity 6.7 LTS Scriptable Audio Processors / EAF when native audio replaces middleware.
+<!-- tldr:end -->
+
+# Real Recorded Audio Pipeline and Licensing
+
+Authentic recorded audio delivers half the immersion of a horror, action, or realistic game. Thin procedural beeps make polished 3D scenes feel cheap, while uncleared recordings create immediate legal ship blockers.
+
+## 1. Real-Recording Policy (Strict No-Synthesis Option)
+
+For projects that mandate authentic recorded audio:
+- Forbidden APIs: `AudioClip.Create`, hand-filled PCM float arrays, runtime sine/square/white-noise wave generators.
+- Allowed sources: verified real recordings cleared for commercial use (`CC0 1.0`, `CC BY 4.0`, Sonniss GDC, Pro Sound Effects, or custom field recordings).
+- Missing clip fallback: stay silent (never synthesize a placeholder beep), log one concise warning stating the expected clip path, and continue safely.
+- Pre-commit audit check:
+
+```bash
+grep -rn "AudioClip\.Create" Assets/Scripts/
+```
+
+## 2. Recorded Audio Library Licensing Hygiene Matrix
+
+Log every imported clip in `Assets/StreamingAssets/AudioCredits.txt` using the TASL format (`Title | Author | Source URL | License | Edits`).
+
+| Library / License | Commercial Games Allowed | Attribution Required | Critical Traps and Restrictions |
+| --- | --- | --- | --- |
+| `CC0 1.0` (Public Domain) | Yes | No (still log source in ledger for audit trail) | Safest default; confirm uploader actually owned the source recording |
+| `CC BY 4.0` (Freesound, indie packs) | Yes | Yes (mandatory TASL credit in game credits and `AudioCredits.txt`) | Must state edits made; never drop author or license link |
+| `CC BY-SA` | Conditional | Yes + Share-Alike obligation | Derivative share-alike terms can complicate proprietary DLC/soundtracks; avoid unless legally vetted |
+| Freesound (`CC BY-NC` or legacy `Sampling+`) | **No** | N/A | Inspect every Freesound file individually; reject `CC BY-NC` and `Sampling+` for commercial games |
+| Sonniss GDC Game Audio Bundles | Yes (unlimited commercial projects) | No | Strictly prohibits redistributing/reselling raw files as a library and prohibits AI/ML training |
+| BBC Sound Effects (Free Rewind Archive) | **NO (RemArc License)** | N/A | **Major legal trap:** Free archive is strictly personal, educational, and research only. Commercial use requires purchasing a commercial sync license via Pro Sound Effects |
+| Pro Sound Effects (PSE) | Yes (worldwide commercial sync) | No | Purchased libraries grant perpetual single-user commercial sync; SoundQ subscriptions cover projects completed while active; multi-seat requires team license; no raw redistribution |
+
+Mandatory credits ledger template (`Assets/StreamingAssets/AudioCredits.txt`):
+
+```text
+# Audio Credits (Title | Author | Source URL | License | Edits)
+# Import lossless .wav / .aiff sources into Assets/; let AudioImporter transcode on build.
+rain_autumn_loop.wav | example_author | https://freesound.org/s/... | CC0 1.0 | Trimmed to 42s seamless crossfade, 80Hz high-pass
+step_puddle_01.wav   | example_author | https://freesound.org/s/... | CC BY 4.0 | Mono downmix, normalized -3 dBFS
+```
+
+## 3. Unity 6 Audio Import Settings Matrix
+
+Pair with official `using-unity` skills `optimize-audio` and `route-audio-to-mixer-groups`.
+
+| Audio Role | Channels | Format | Sample Rate | Load Type | Preload |
+| --- | --- | --- | --- | --- | --- |
+| Short SFX (< 1 s: footsteps, clicks, impacts) | **Mono** (`Force To Mono = ON` where 2D/stereo width unused) | `Vorbis` (Q 60-80) or `ADPCM` | `22.05 - 44.1 kHz` | `Decompress On Load` (`Load In Background = ON` to avoid main-thread stalls) | ON |
+| Medium SFX (1-5 s: doors, glass shatter, zap) | **Mono** (for point 3D spatial) | `Vorbis` (Q 70) | `44.1 kHz` | `Compressed In Memory` (`Load In Background = ON` optional) | ON |
+| Long Ambience / Music (> 5 s: rain, wind, drones) | **Stereo** | `Vorbis` (Q 55-75) | `44.1 kHz` | `Streaming` (`Load In Background` has NO effect; `Preload Audio Data` inapplicable) | N/A |
+| Dialogue / Voice | **Mono** (3D) or Stereo (phone/narration) | `Vorbis` (Q 65-75) | `24 - 44.1 kHz` | `Streaming` or `Compressed In Memory` | Context-dependent |
+
+Notes on import flags:
+- **`Streaming` vs `Load In Background`**: `Streaming` clips already stream asynchronously from disk; `Load In Background` has **NO effect** on `Streaming` clips (and `Preload Audio Data` is inapplicable). Enable `Load In Background = ON` only on `Decompress On Load` or `Compressed In Memory` clips to prevent main-thread loading stalls.
+- **`Force To Mono` nuance**: At `Spatial Blend = 1, Spread = 0`, Unity plays both stereo channels from one point (wasting 2x memory, rather than "breaking" panning). When `Spread > 0` or `0 < Spatial Blend < 1`, stereo channels intentionally provide 3D stereo width. Keep in mind `Force To Mono` is a global per-clip import setting across all usages and platforms.
+- **Lossless source files**: Store `.wav` (or `.aiff`) source clips inside `Assets/` rather than lossy `.ogg`/`.mp3`, letting Unity's `AudioImporter` transcode to platform Vorbis/ADPCM on build without generational quality loss.
+
+## 4. Unity 6.7 LTS and 6.3 LTS Native Audio Features
+
+### Audio Random Container (Unity 6.3 LTS and 6.7 LTS)
+Replace custom random-clip boilerplate scripts with Unity's native `Audio Random Container` asset:
+- Assign 3-5 surface or impact recordings (`WetAsphalt`, `PuddleSplash`, `ConcretePlitka`) into the container's Audio Cycle.
+- Configure built-in volume and pitch randomization bounds (typical footsteps: pitch `0.94 - 1.06`, volume `0.90 - 1.00`), non-repeating shuffle order, and trigger timing directly in the Inspector, including live tuning in Play Mode.
+- Assign the `Audio Random Container` directly to an `AudioSource` resource slot (`Manual` trigger for one-shot footsteps/impacts vs `Automatic` for ambient loops).
+
+### Audio Mixer Routing, Send + Duck Volume, and Voice Limiting
+- Route every `AudioSource` through a clean `AudioMixer` bus hierarchy: `Master -> Music, Ambience, SFX, UI, Voice` (verify with `using-unity` `route-audio-to-mixer-groups`).
+- Expose bus volume parameters (`MasterVol`, `MusicVol`, `SfxVol`) mapped logarithmically: `20f * Mathf.Log10(Mathf.Clamp(slider, 0.0001f, 1f))`.
+- Implement sidechain ducking without custom scripts: add a `Send` effect on `Voice` (or heavy explosion SFX) targeting a `Duck Volume` effect on `Music` and `Ambience`. Typical dialogue ducking: `-4 to -8 dB` reduction, `Attack 20 - 50 ms`, `Release 250 - 500 ms`.
+- Configure `Edit > Project Settings > Audio` voice budgets deliberately:
+  - `Max Real Voices`: active hardware/DSP mixing channels (`32` mobile, `48 - 64` PC/console).
+  - `Max Virtual Voices`: tracked silent/distant sources (`128 - 512`), promoted dynamically by audibility and `AudioSource.priority` (`0` = highest for player/dialogue, `128` default, `200+` distant ambience).
+  - Enable `Virtualize Effects` on non-critical 3D sources so distant effects stop burning DSP CPU.
+
+### Unity 6.7 LTS Scriptable Audio Pipeline and EAF
+- Unity 6.7 LTS introduces **Scriptable Audio Processors** (author custom C# DSP effects directly inside the native audio pipeline), **Enhanced Audio Foundation (EAF)** for asynchronous low-latency audio device handling, and a **Quad+ Ambisonic Decoder**.
+- Projects remaining on Unity 6.3 LTS use the standard `AudioMixer` + `Audio Random Container` pipeline (or external middleware for complex adaptive DSP).
+
+## 5. Loudness Standards (Sony ASWG-R001 and EBU R128)
+
+For PC and console titles, follow Sony ASWG-R001 (ITU-R BS.1770) and EBU R128 rather than music-streaming loudness. Browser/WebGL (`itch.io`) and loud mobile arcade builds may legitimately target `-18` to `-14 LUFS` so they match surrounding browser media volume:
+
+| Platform / Playback Environment | Integrated Loudness Target | Measurement Window | True Peak Ceiling |
+| --- | --- | --- | --- |
+| Console and PC (TV / living room / headphones) | `-24 LKFS +/-2 LU` (EBU R128: `-23 LUFS`) | Representative `>= 30 min` gameplay capture | `<= -1.0 dBTP` (or `-2.0 dBTP` conservative) |
+| Handheld and Mobile (noisy environments) | `-18 LKFS +/-2 LU` | Representative gameplay session | `<= -1.0 dBTP` |
+| WebGL / Browser (`itch.io`) / Loud Mobile Arcade | `-18` to `-14 LUFS` (optional) | Representative gameplay session | `<= -1.0 dBTP` |
+
+- Place a True Peak limiter capped at `-1.0 dBTP` on the `Master` bus to prevent inter-sample DAC clipping.
+- Keep continuous stereo rain/wind beds lower (`-30 to -26 LUFS` relative, roughly `-18 to -14 dB` under lead dialogue/SFX) and apply a subtle indoor low-pass (`~4.5 kHz`) when entering shelter.
+
+## 6. Native Unity Audio vs FMOD Studio vs Audiokinetic Wwise
+
+| Criterion | Unity 6 Native Audio | FMOD Studio | Audiokinetic Wwise |
+| --- | --- | --- | --- |
+| Best Fit | Solo/small indies, clean SFX/ambience, projects avoiding third-party C++ SDKs | Sound-designer-led indies/AA needing live mixing, adaptive music, and low setup friction | Large AA/AAA audio teams needing complex interactive states, RTPC graphs, profiling, and spatial acoustics |
+| Verified Indie Licensing | Included in Unity | **Free Indie** requires BOTH project dev budget `< $600k USD` AND developer annual gross revenue/funding `< $200k USD` (registration + attribution required; check `fmod.com/licensing` for commercial tiers above either cap) | **Free Indie Plan**: `< $250K USD` production budget, **unlimited media assets**, `0%` royalty (the 200-asset cap applies only to the unregistered non-commercial Free Trial). Paid commercial per-title, per-platform tiers: **Pro** (`<= $2M`): `$8,000` first / `$4,000` extra; **Premium** (`> $2M`): `$25,000` first / `$17,000` extra; **Platinum** (`> $2M`, plug-ins + 12-mo DLC): `$45,000` first / `$23,000` extra |
+| Unity 6 Workflow | Audio Random Container, Mixer Duck Volume, 6.7 Scriptable Audio Processors/EAF | Native Unity 6 plugin (**FMOD Studio `2.03.x` stable production line**; **`2.04`**, launched `2026-09-29`, is Early Access), live profiler, built-in LUFS/True Peak meters | Verified Unity integration, Loudness Meter view, bank streaming (see upstream `tools-unity-wwise` for C# event/bank patterns) |
+| Memory / Build Overhead | Lowest (built-in engine code only) | Moderate native DSP + bank memory management | Higher runtime footprint and bank pipeline setup; strict `UnloadBank` hygiene required |
+
+## Common Mistakes
+
+- Shipping free BBC Sound Effects clips from the BBC Rewind archive in a paid or ad-monetized game: violates the non-commercial RemArc license.
+- Mastering a PC or console living-room game to `-14 LUFS`: crushes dynamic range, fatigues players, and fails console loudness expectations (`-24 LKFS +/-2 LU`; reserve `-18` to `-14 LUFS` for browser/WebGL or loud mobile arcade builds).
+- Leaving a 4-minute rain loop on `Decompress On Load`: inflates RAM by 40+ MB for one background track. Always use `Streaming` (and do not rely on `Load In Background`, which has no effect on `Streaming` clips).
+- Importing stereo point-3D footsteps when `Spread = 0`: wastes 2x memory (use `Force To Mono` unless you intentionally use `Spread > 0` for stereo width, and remember `Force To Mono` applies globally to that clip).
+- Leaving dead silence at the start of footstep `.wav` source clips (or importing lossy `.ogg`/`.mp3` sources into `Assets/`): introduces audible heel-strike latency and generational re-encoding loss. Trim tightly to the transient.
+- Letting 80 simultaneous gunshots or rain splashes fight over `Max Real Voices = 32` without setting `AudioSource.priority`: drops dialogue or player footsteps randomly.
+
+## Checklist
+
+- [ ] Zero `AudioClip.Create` procedural synthesis when project policy forbids it.
+- [ ] Every imported clip logged in `StreamingAssets/AudioCredits.txt` with cleared commercial license (zero BBC RemArc, zero Freesound `CC BY-NC`/`Sampling+`, Sonniss AI/resale rules respected).
+- [ ] 3D spatial clips forced to Mono, trimmed to transient, and configured with duration-matched `Load Type`.
+- [ ] All `AudioSource` components routed through `AudioMixer` groups (`using-unity` `route-audio-to-mixer-groups`), with `Send` + `Duck Volume` configured for dialogue clarity.
+- [ ] Repeated SFX banks authored with Unity 6 `Audio Random Container` (3-5 variations, non-repeat pitch/volume jitter).
+- [ ] `Max Real Voices`, `Max Virtual Voices`, and `Priority` tiers configured in Project Settings > Audio.
+- [ ] Integrated gameplay mix verified against `-24 LKFS +/-2 LU` (PC/Console) or `-18 LKFS +/-2 LU` (Mobile) with `-1.0 dBTP` true peak ceiling.
+
+## Verified Primary References
+
+- Unity 6.7 LTS and 6.3 LTS Audio Random Container Manual: https://docs.unity.com/en-us/engine/6000.7/manual/audio/random-container/fundamentals and https://docs.unity.com/en-us/engine/6000.3/manual/audio/random-container/fundamentals
+- Unity 6.7 LTS and 6.3 LTS Audio Mixer Inspector (Send and Duck Volume): https://docs.unity.com/en-us/engine/6000.7/manual/audio/mixer/inspectors and https://docs.unity.com/en-us/engine/6000.3/manual/audio/mixer/inspectors
+- Unity 6.7 LTS and 6.3 LTS Audio Manager (Max Real and Virtual Voices): https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-audio-manager and https://docs.unity.com/en-us/engine/6000.3/manual/unity-editor/editor-settings-reference/comp-manager-group/class-audio-manager
+- Unity 6.7 LTS Release Notes (Scriptable Audio Processors, EAF, Ambisonic Decoder): https://docs.unity3d.com/6000.7/Documentation/Manual/WhatsNewUnity67.html
+- Sony ASWG-R001 Loudness Specification (v1.2, reference only): https://github.com/Sony-ASWG/Loudness
+- Sonniss GDC Game Audio Bundles: https://gdc.sonniss.com/
+- BBC Sound Effects FAQs (RemArc Non-Commercial Terms): https://sound-effects.bbcrewind.co.uk/faqs
+- Pro Sound Effects BBC Commercial Licensing Guide: https://blog.prosoundeffects.com/how-to-license-bbc-sound-effects-to-use-in-your-commercial-productions
+- Freesound Terms of Use: https://freesound.org/help/tos_web/
+- FMOD Studio Licensing and Unity Integration Docs (`2.03.x` stable production line; `2.04` Early Access launched `2026-09-29`): https://www.fmod.com/licensing , https://www.fmod.com/docs/2.03/unity/welcome.html , and https://www.fmod.com/docs/2.04/unity/welcome.html
+- Audiokinetic Wwise Pricing and Loudness Metering Docs (2025.1.3): https://www.audiokinetic.com/en/wwise/pricing/ and https://www.audiokinetic.com/library/2025.1.3_9037/?source=Help&id=monitoring_signal_level
+
+**Related production guides** · [[Environmental Audio and Soundscapes]] · [[Silence and Emotional Sound Design]]
