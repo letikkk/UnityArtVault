@@ -6,6 +6,7 @@ Read this playbook before creating or auditing menus, HUDs, diegetic computers/t
 
 - Start from the project's visual language and a readable layout with open space. For a named reference look, open real screenshots across multiple states and extract layout, type hierarchy, density, borders, icons, motion, and navigation. Avoid unsupported generic cards, glassmorphism, neon, or oversized padding.
 - **No habitual yellow, amber, gold, or cream cast.** Verify neutral samples and isolate scene lighting/post-processing from UI tint. A reference-supported warm palette, contrast backing, or focus ring is valid when justified in the Art Bible. See [[Color Psychology and Palette Design]].
+- **Monochrome-first system UI (Voices of the Void rule).** Default menus, pause, settings, HUD, inventory, maps, subtitles, and toasts to strictly monochrome white and neutral gray text (`R == G == B`) on transparent or neutral translucent black backing (`0px` corners). Never invent 5-7 competing rainbow accents. Reserve a restrained red strictly for critical danger, chase, error, low-resource, or alert states. Confine color fills to in-world diegetic software (radar, PC, mail, phone).
 - **No stacked opaque fills + gradients + strokes (UIStroke look) on every element.** Build hierarchy with spacing, typography, and alignment first; preserve contrast and purposeful interactive fields.
 - For USS stylesheets, run the optional candidate scanner (manual visual check still required):
   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/ui_style_audit.py" "Assets/UI/Screen.uss"`
@@ -20,7 +21,7 @@ Read this playbook before creating or auditing menus, HUDs, diegetic computers/t
 
 ## 3. Diegetic Devices, Onboarding, and Accessibility
 
-- Diegetic computers, terminals, and interactive devices must perform real tasks with persistent state outside the window, clear cancellation, error recovery, world consequences, save/load parity, input focus handling, and clean exit. See [[Diegetic Computers, Operating Systems and Interactive Devices]].
+- Diegetic computers, terminals, and interactive devices must perform real tasks with persistent state outside the window, clear cancellation, error recovery, world consequences, save/load parity, input focus handling, and clean exit. Match the hardware and OS era to the setting (for example, retro Windows XP / Windows 2000 Classic beveled windows and keypad LCD phones in 2000s settings instead of modern flat Windows 10 or rounded iOS chrome). See [[Diegetic Computers, Operating Systems and Interactive Devices]].
 - Teach through playable first-60s interactions without text walls; tie adaptive hints to observed player difficulty rather than eager spoilers. See [[Player Onboarding FTUE Diegetic Feedback and HUD Clarity]] and [[Invisible Tutorials and Adaptive Hints]].
 - Target `WCAG 2.2` / `XAG` legibility (including `>= 12 px` recommended at `1280x800` Steam Deck; `>= 4.5:1` text contrast), screen-reader hooks (`UnityEngine.Accessibility`), remappable input, and a **mandatory CRT / scanline / flash / motion-bob OFF toggle** when retro effects exist. See [[Game Accessibility WCAG XAG and Unity Accessibility Module]].
 
