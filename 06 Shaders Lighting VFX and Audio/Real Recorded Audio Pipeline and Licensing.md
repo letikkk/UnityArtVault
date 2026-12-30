@@ -39,7 +39,56 @@ Log every imported clip in `Assets/StreamingAssets/AudioCredits.txt` using the T
 | Freesound (`CC BY-NC` or legacy `Sampling+`) | **No** | N/A | Inspect every Freesound file individually; reject `CC BY-NC` and `Sampling+` for commercial games |
 | Sonniss GDC Game Audio Bundles | Yes (unlimited commercial projects) | No | Strictly prohibits redistributing/reselling raw files as a library and prohibits AI/ML training |
 | BBC Sound Effects (Free Rewind Archive) | **NO (RemArc License)** | N/A | **Major legal trap:** Free archive is strictly personal, educational, and research only. Commercial use requires purchasing a commercial sync license via Pro Sound Effects |
-| Pro Sound Effects (PSE) | Yes (worldwide commercial sync) | No | Purchased libraries grant perpetual single-user commercial sync; SoundQ subscriptions cover projects completed while active; multi-seat requires team license; no raw redistribution |
+| Pro Sound Effects (PSE) | Yes (worldwide commercial sync) | No | Purchased libraries and credit purchases grant perpetual single-user commercial sync; paid SoundQ subscriptions were discontinued on `2024-10-01` (legacy active subscribers received Hybrid Library access); multi-seat requires team license; no raw redistribution |
+| Soundly Pro Cloud | Yes (commercial sync per license) | No | Subscription cloud catalog (`250,000+` real studio/field recordings at `96 kHz / 24-bit+`); confirm seat and license terms before shipping; no raw redistribution |
+| Epidemic Sound | Conditional (Business/Enterprise for downloadable games) | No | Standard Creator/Pro plans target online video/podcasts, not standalone PC/console games; embedded assets can trigger streamer Content ID claims unless cleared directly with Epidemic Sound |
+| BOOM Library / A Sound Effect / Sonniss Store | Yes (per-pack commercial sync) | No | Perpetual single-user/studio licenses bought per pack; no raw redistribution or AI/ML training where restricted; verify seat count and EULA per vendor |
+
+### Automated Agent Sourcing CLI (`_tools/fetch_audio.py`)
+
+Before falling back to silence (and never substituting `AudioClip.Create` synthesis when synthesis is banned), agents can search and download real cleared recordings directly with the stdlib CLI:
+
+```bash
+# 1. Keyless search via Openverse (Freesound CC0 by default; add --allow-cc-by for CC BY with credit)
+python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/fetch_audio.py" search "footstep wet" --json
+
+# 2. Local archive search first (Sonniss GDC / purchased WAV packs / field recordings)
+python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/fetch_audio.py" search "rain" --local-dir /path/to/SonnissGDC --lossless-only
+
+# 3. Direct Freesound API v2 search (set FREESOUND_API_KEY; add FREESOUND_OAUTH_TOKEN for lossless WAV/AIFF/FLAC originals)
+python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/fetch_audio.py" search "door creak" --backend freesound --max-duration 5 --json
+
+# 4. Download remote clip (auto-appends TASL row to Assets/StreamingAssets/AudioCredits.txt)
+python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/fetch_audio.py" download --id "<id>" --backend openverse --out-dir Assets/Audio/SFX --name wood_step
+
+# 5. Import a local WAV from Sonniss GDC or a purchased pack with credits logging
+python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/fetch_audio.py" download --local-file /path/to/rain.wav --out-dir Assets/Audio/Ambience --license "Sonniss GDC" --source-url "https://gdc.sonniss.com/"
+```
+
+Behavior and guardrails:
+- Default license filter is `CC0 1.0` only; `--allow-cc-by` enables `CC BY`. `CC BY-NC`, `CC BY-SA`, `CC BY-ND`, `Sampling+`, `RemArc`, and unknown licenses are always blocked.
+- Without `FREESOUND_OAUTH_TOKEN`, Openverse/Freesound downloads are real `MP3`/`OGG` previews flagged with `is_preview: true` and an explicit warning to swap in lossless `.wav`/`.aiff` before shipping. Pass `--lossless-only` to enforce original lossless files only (Freesound OAuth2 or local archives).
+- Remote downloads enforce `https://`, strip `Authorization` on cross-origin redirects, cap file size (`--max-mb`), reject HTML/JSON error pages, write atomically, and never print API tokens.
+
+### Real Recorded SFX Tools and Sourcing Catalogs
+
+Desktop tools and catalogs for real recorded audio (no synthesis):
+
+| Tool | OS Support | Model / Pricing (checked Dec 2026) | Library & Workflow | Key Caveats |
+| --- | --- | --- | --- | --- |
+| Soundly | Windows, macOS, Linux (official beta: AppImage, `.deb`, `.rpm`, `.tar.gz`) | Free tier (`3,000+` cloud SFX, up to `10,000` local files) or Pro (`$19.99/mo` monthly, `$14.99/mo` annual, excl. VAT) | `250,000+` Pro cloud SFX (`96 kHz / 24-bit+`), fast local search, drag-and-drop, built-in Freesound search | Linux client is experimental beta; verify VAT and current Pro/team licensing |
+| SoundQ (Pro Sound Effects) | Windows, macOS (no native Linux desktop client) | Free desktop app; paid SoundQ cloud subscriptions discontinued `2024-10-01` (buy PSE packs/credits outright) | Connects to `1.2M+` PSE catalog across `650+` categories, unlimited local indexing, built-in Freesound CC0 access; product page also lists `2,000+` free curated SFX | Check current free-library status in-app (Oct 2024 notice retired legacy SoundQ Free/Subscriber cloud plans); web-based SoundQ Studio exists for cues |
+| BaseHead | Windows (x64/ARM64), macOS | Free Edition (`$0`, capped `48 kHz / 24-bit` single-file transfers) or perpetual license (`~$129-$449`, no subscription) | High-speed local/server WAV database manager with UCS metadata and direct DAW spotting | Primarily manages your own purchased/recorded libraries; no Linux client |
+| Soundminer | Windows, macOS | Paid perpetual tiers (heavyweight post-production pricing, up to `$800+` Pro) | Industry-standard local database, deep UCS metadata, built-in DSP/batch tools, DAW spotting | Overkill and expensive for small indie projects; no Linux client |
+| Sononym | Linux, Windows, macOS | Paid perpetual license (30-day trial, no subscription) | Offline local sample browser with acoustic similarity search (spectrum, timbre, pitch, amplitude) and duplicate detection | Manages local files only (no built-in cloud SFX catalog) |
+
+Where teams source the underlying real recordings:
+- **Freesound.org** (free community archive, `700,000+` sounds; integrated directly inside Soundly, SoundQ, and Openverse): audit license per clip (`CC0 1.0` or `CC BY 4.0` with TASL credit; reject `CC BY-NC` and `Sampling+`; avoid `CC BY-SA` unless legally vetted).
+- **Sonniss GDC Game Audio Bundles** (free annual commercial-grade WAV packs): cumulative `2015-2026` archive exceeds `200 GB`; GDC `2026` adds `7.47 GB` (`347` WAV files; no standalone `2025` bundle). Unlimited commercial projects, no attribution required; strictly bans AI/ML training and raw redistribution.
+- **BBC Sound Effects (free Rewind archive)**: **non-commercial RemArc trap**; requires a paid commercial license via Pro Sound Effects before shipping in any paid or ad-monetized game.
+- **Epidemic Sound**: `250,000+` SFX and variations (partially partnered with Soundly) widely used for video/YouTube; confirm Business/Enterprise game clearance and streamer Content ID handling before embedding in downloadable builds.
+- **Paid perpetual stores**: Pro Sound Effects (`1.2M+` catalog), BOOM Library, A Sound Effect, and the Sonniss marketplace sell owned WAV packs without recurring subscriptions.
+- **Custom field recordings**: handheld recorder plus minimal cleanup for unique footsteps, doors, and room tones with clean ownership and zero third-party licensing risk.
 
 Mandatory credits ledger template (`Assets/StreamingAssets/AudioCredits.txt`):
 
@@ -136,6 +185,15 @@ For PC and console titles, follow Sony ASWG-R001 (ITU-R BS.1770) and EBU R128 ra
 - Unity 6.7 LTS Release Notes (Scriptable Audio Processors, EAF, Ambisonic Decoder): https://docs.unity3d.com/6000.7/Documentation/Manual/WhatsNewUnity67.html
 - Sony ASWG-R001 Loudness Specification (v1.2, reference only): https://github.com/Sony-ASWG/Loudness
 - Sonniss GDC Game Audio Bundles: https://gdc.sonniss.com/
+- Openverse Audio API: https://api.openverse.org/v1/audio/
+- Soundly: https://getsoundly.com/
+- Pro Sound Effects SoundQ: https://www.prosoundeffects.com/soundq
+- BaseHead: https://baseheadinc.com/
+- Soundminer: https://www.soundminer.com/
+- Sononym: https://www.sononym.net/
+- Epidemic Sound: https://www.epidemicsound.com/
+- BOOM Library: https://www.boomlibrary.com/
+- A Sound Effect: https://www.asoundeffect.com/
 - BBC Sound Effects FAQs (RemArc Non-Commercial Terms): https://sound-effects.bbcrewind.co.uk/faqs
 - Pro Sound Effects BBC Commercial Licensing Guide: https://blog.prosoundeffects.com/how-to-license-bbc-sound-effects-to-use-in-your-commercial-productions
 - Freesound Terms of Use: https://freesound.org/help/tos_web/
