@@ -29,6 +29,16 @@ class Routing(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertTrue(vault.search(self.index, phrase, 1)[0]["title"].startswith(target))
 
+    def test_gameplay_references(self):
+        for phrases, target in [
+            (("Pirate Software", "Scawy Game", "Fears to Fathom", "сюжетные повороты"), "Narrative Through Gameplay"),
+            (("R.E.P.O.", "R.E.P.O", "REPO", "How to Fish", "Content Warning", "френдслоп фармилки"), "Core Loops Systems"),
+        ]:
+            for phrase in phrases:
+                with self.subTest(phrase=phrase):
+                    hits = vault.search(self.index, phrase, 1)
+                    self.assertTrue(hits and hits[0]["title"].startswith(target), hits)
+
     def test_creative_tasks(self):
         cases = {
             "доска эстетики": "Visual Identity",

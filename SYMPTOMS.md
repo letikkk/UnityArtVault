@@ -74,6 +74,8 @@ Map everyday visual, import, rigging, shader, audio, gameplay, design, UI, acces
 
 ## Game Design, Feel, Level Design, and Pacing
 - Core loop feels repetitive or progression rewards lack meaningful risk-reward | [[Core Loops Systems and Risk-Reward Tuning]]
+- Френдслоп, фарм и кооперативная прогрессия, после покупки команда играет так же / friendslop co-op progression, R.E.P.O., REPO, How to Fish, Content Warning | [[Core Loops Systems and Risk-Reward Tuning]]
+- Сюжетный поворот в линейной игре, твист через действие, реакция на любопытство / playable plot twist, Pirate Software, Heartbound, Scawy Game, Fears to Fathom | [[Narrative Through Gameplay]]
 - Attacks feel weightless with weak hit confirmation or sickening camera shake | [[Game Feel Juice Camera Shake and Audio-Visual Feedback]]
 - Jumping feels floaty, sluggish, or misses ledge presses by one or two frames | [[Combat and Movement Tuning Frame Data and Jump Curves]]
 - Enemy attacks feel unfair or unreadable during fast combat exchanges | [[Combat and Movement Tuning Frame Data and Jump Curves]]

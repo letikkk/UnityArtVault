@@ -103,6 +103,8 @@ KEEP_SHORT_TOKENS = {
 RE_CSHARP = re.compile(r"(?<![A-Za-z0-9_])c#(?![A-Za-z0-9_])", re.I)
 RE_CPP = re.compile(r"(?<![A-Za-z0-9_])c\+\+(?![A-Za-z0-9_])", re.I)
 RE_DOTNET = re.compile(r"(?<![A-Za-z0-9_])\.net(?![A-Za-z0-9_])", re.I)
+RE_DOTTED_INITIALS = re.compile(r"\b(?:[A-Za-z]\.){2,}[A-Za-z]\b\.?")
+RE_CONTENT_WARNING = re.compile(r"\bcontent[ \t]+warning\b", re.I)
 TOKEN_RE = re.compile(r"\d+\.\d+(?:\.\d+)?|\d+[A-Za-z]+|[A-Za-z][A-Za-z0-9]*|[А-Яа-я]+|\d+")
 CAMEL_SPLIT_RE = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 DIGIT_ALPHA_RE = re.compile(r"^(\d+)([A-Za-z]+)$")
@@ -648,6 +650,10 @@ def _normalize_text(text: str) -> str:
     text = RE_CSHARP.sub(" csharp ", text)
     text = RE_CPP.sub(" cpp ", text)
     text = RE_DOTNET.sub(" dotnet ", text)
+    # Keep dotted names like R.E.P.O. searchable when single letters are filtered.
+    text = RE_DOTTED_INITIALS.sub(lambda m: m.group().replace(".", "") + " ", text)
+    # Index the game title as a phrase while retaining both ordinary words.
+    text = RE_CONTENT_WARNING.sub(r"\g<0> contentwarning", text)
     return text
 
 
