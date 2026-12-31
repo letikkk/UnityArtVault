@@ -110,6 +110,8 @@ Map everyday visual, import, rigging, shader, audio, gameplay, design, UI, acces
 
 ## Player control, visual development and execution quality
 - Лифт сам везёт на этаж, катсцена отбирает управление, нельзя нажать кнопки лифта / elevator steals player agency | [[Player Agency, Embodiment and Environmental Interactivity]]
+- Скучные мини-игры, мини-миссии, всё по кнопке E, перегруженные интерактивные механики / minigames and short interactive tasks | [[Interaction Depth and Systemic Object Design]]
+- Анимация взаимодействия от первого лица, рука мимо предмета, момент контакта / first-person hand and prop contact | [[Secondary Motion and Reactive Objects]]
 - Декоративная кнопка не реагирует, сломан переключатель, повторное нажатие / inert buttons systemic object states | [[Interaction Depth and Systemic Object Design]]
 - Слишком много катсцен или затянутое ожидание, потеря управления после пропуска / cutscene spam dead time pacing | [[Gameplay Pacing, Dead Time and Cinematic Transitions]]
 - Долгая нудная поездка на самокате до 14 школы, скучно ехать по пустой дороге / boring scooter ride travel skip | [[Meaningful Traversal and Travel Compression]]

@@ -1,6 +1,6 @@
 ---
 name: unity-art-vault
-description: "Search UnityArtVault across 90 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (89 guides across 12 pillars plus Start Here), 199 indexed open-source Unity/Blender skills (5 MIT/Apache 2.0 packs), 33 official Unity plugin references, and 351 optional read-only local LihFolk notes (673 total indexed docs). Supports bilingual RU/EN queries for Unity gameplay, 2D, multiplayer, localization, UI, design, profiling, shaders, audio, QA, Blender assets, Steamworks SDK, indie production, Steam marketing, playtesting, and AI craft. Use for player agency, cutscenes, travel compression, asset sheets, diegetic devices and reference-driven UI. Includes art direction, psychological horror, narrative and cross-chat project memory."
+description: "Search UnityArtVault across 90 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (89 guides across 12 pillars plus Start Here), 199 indexed open-source Unity/Blender skills (5 MIT/Apache 2.0 packs), 33 official Unity plugin references, and 351 optional read-only local LihFolk notes (673 total indexed docs). Supports bilingual RU/EN queries for Unity gameplay, 2D, multiplayer, localization, UI, design, profiling, shaders, audio, QA, Blender assets, Steamworks SDK, indie production, Steam marketing, playtesting, and AI craft. Use for player agency, minigames, first-person interactions, cutscenes, travel compression, asset sheets, diegetic devices and reference-driven UI. Includes art direction, psychological horror, narrative and cross-chat project memory."
 ---
 
 # UnityArtVault Router
@@ -13,6 +13,7 @@ Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before 
 
 For substantial creative work route by the player's actual task, even if the request only names a place or object.
 - Elevator, button or device: preserve interesting inputs, feedback, refusal and return. Look up `player agency`, `interaction depth` or `diegetic computer`.
+- Minigames, short missions and first-person interactions: use `unity-game-design`. Read "Minigames and short tasks" in [[Interaction Depth and Systemic Object Design]], "First-person interaction animation" in [[Secondary Motion and Reactive Objects]] or "Interactive staging" in [[Gameplay Pacing, Dead Time and Cinematic Transitions]] as relevant. These sections include timestamped Scawy Game and Fears to Fathom examples.
 - Journey or scene: justify loss of control, compress empty repetition and keep purposeful suspense. Look up `traversal` or `cutscene pacing`.
 - Environment scenes: read "First frame" in [[Blender Scene Benchmarks and Visual Decisions]] and inspect one matching pair before layout (C stairs, B approaches, W workbenches + style 01-06). Record the focal action, one strength to keep and a visible failure test. For blind review defer examples until observations are locked.
 - Named style: open real images proactively, extract observable traits and compare a Play Mode capture. Track visible placeholders through replacement.

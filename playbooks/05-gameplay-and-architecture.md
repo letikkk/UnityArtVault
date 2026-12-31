@@ -6,6 +6,7 @@ Read this playbook when designing or implementing C# gameplay systems, 2D or mul
 
 - For every meaningful design choice, compare at least two viable approaches by player value, genre, camera, accessibility, and real constraints. Token savings and coding convenience alone never justify cutting promised interactions or finish level. Resolve routine details independently; surface genuine scope conflicts before dropping promised work.
 - Preserve player agency in interesting actions (call, enter, operate, and exit lifts; manipulate real devices; act inside menus). Design and test curiosity, cancellation, failure, feedback, and re-entry.
+- For minigames and first-person tasks, identify what the player controls, what changes on contact, how the character reacts and where control returns. Compare a successful attempt with an interrupted one in motion. See the filmed examples in [[Interaction Depth and Systemic Object Design]], [[Secondary Motion and Reactive Objects]] and [[Gameplay Pacing, Dead Time and Cinematic Transitions]].
 - Audit first and repeat travel. Keep suspense and enjoyable movement; compress empty repeat stretches with a cut, montage, or skip. Justify forced control loss and test return, skip, and resulting world state.
 - See [[Player Agency, Embodiment and Environmental Interactivity]], [[Interaction Depth and Systemic Object Design]], [[Gameplay Pacing, Dead Time and Cinematic Transitions]], [[Meaningful Traversal and Travel Compression]], and [[AI Agent Execution Discipline and Creative Quality Standards]].
 

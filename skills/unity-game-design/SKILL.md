@@ -1,6 +1,6 @@
 ---
 name: unity-game-design
-description: "Apply practical game design, game feel, combat and movement tuning, level design, and encounter pacing in Unity 6: closed systemic core loops, anti-cargo-cult upgrades, eDPS/eHP and pity RNG, 2-hour refund front-loading, Combat Director, hitstop and trauma-squared camera shake, metric jump curves, genre-conditional greyboxing vs look-dev slices, and Build-Peak-Fade-Relax pacing. Covers agency, interaction depth, cutscenes, elevators, traversal and travel compression. Include storytelling, meaningful choices and curiosity."
+description: "Apply practical game design, game feel, combat and movement tuning, level design, and encounter pacing in Unity 6: closed systemic core loops, anti-cargo-cult upgrades, eDPS/eHP and pity RNG, 2-hour refund front-loading, Combat Director, hitstop and trauma-squared camera shake, metric jump curves, genre-conditional greyboxing vs look-dev slices, and Build-Peak-Fade-Relax pacing. Covers agency, minigames, мини-игры, мини-миссии, анимация взаимодействия, cutscenes, elevators, traversal and travel compression. Include storytelling, meaningful choices and curiosity."
 ---
 
 # Unity Game Design and Level Design
@@ -12,6 +12,8 @@ Use Pillar 09 guides (and cross-reference Pillar 12 via `unity-indie-production`
 Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.
 
 Before scripting each significant beat compare player control, short animation, cinematic staging and omission. Keep meaningful choices, movement, curiosity and deliberate horror tension. Let the player call, enter, select a floor and exit. Give visible affordances a response. Design cancellation, failure, repeat and world state. Compare first and repeat travel. Compress empty stretches while preserving landmarks and discoveries. Test full and skipped playback, input handoff and arrival. Never cut interaction for implementation convenience alone.
+
+For minigames and short missions, choose what the player controls and show the prompt for the current phase. Use the "Minigames and short tasks" examples in [[Interaction Depth and Systemic Object Design]]. For hand and prop contact read "First-person interaction animation" in [[Secondary Motion and Reactive Objects]]. For NPC reactions and control handoff read "Interactive staging" in [[Gameplay Pacing, Dead Time and Cinematic Transitions]]. Review a successful and interrupted attempt in motion from the gameplay camera. Keep observations from reference footage separate from proposed Unity techniques.
 
 Relevant guides: [[Player Agency, Embodiment and Environmental Interactivity]], [[Interaction Depth and Systemic Object Design]], [[Gameplay Pacing, Dead Time and Cinematic Transitions]], [[Meaningful Traversal and Travel Compression]].
 
