@@ -1,48 +1,56 @@
 ---
 title: From Blockout to Production-Ready Assets
-tags: [blockout, greybox, production-ready, placeholder, low-poly, itch.io, asset-sourcing, free-assets, textured-models, rigged-characters, ассеты, текстуры, риги, заглушки, кубы, блоки, грейбокс]
+tags: [blockout, greybox, production-ready, placeholder, low-poly, itch.io, asset-sourcing, free-assets, free-3d-models, textured-models, rigged-characters, скачать, бесплатные, модели, 3d-модели, персонажи, ассеты, текстуры, риги, заглушки, кубы, блоки, грейбокс]
 status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Сначала проверь проект, затем ищи на itch.io бесплатные 3D-модели с текстурами, риги и анимации. Создавай с нуля только то, что нельзя найти или адаптировать.
-- Download suitable free textured models, rigged characters and animations. Check licenses, credits and fit before importing.
-- A blockout validates scale and flow. Явно отмечай заглушки и заменяй видимые черновые формы при переходе к готовой сцене.
-- Для low-poly проверь силуэт, конструкцию, материал и читаемость с игровой камеры. Количество полигонов само по себе ничего не доказывает.
+- Choose between evaluating/downloading cleared free 3D textured models, rigged characters, and animations (e.g., Poly Haven, `itch.io`) and authoring bespoke assets in Blender or Sculta based on originality needs, schedule, and Art Bible cohesion - never force scavenging over native modeling.
+- Validate any reused third-party pack for license rights, credits, scale, channel packing, and Art Bible harmony before integrating.
+- Use blockouts (Unity ProBuilder or Blender) to prove scale and flow; track placeholders explicitly and replace visible greybox forms before calling a scene finished.
 <!-- tldr:end -->
 
 # From Blockout to Production-Ready Assets
 
-## Поиск готовых 3D-ассетов | Asset sourcing for free models and rigged characters on itch.io
+## Asset Sourcing (Free 3D Models, Textures, Rigged Characters on itch.io/CC0) vs Bespoke Authoring
 
-1. **Определи, что должно работать.** Для декорации важны силуэт, масштаб и материалы с игровой камеры. Для двери проверь отдельное полотно и ось вращения. Для персонажа уточни нужные движения, скелет и совместимость анимаций.
-2. **Ищи до моделирования (приоритет Style ID).** Порядок поиска строгий: (a) ассеты текущего проекта, (b) папка выбранного Style ID в `${UNITY_STYLE_LIBRARY:-$HOME/Documents/Codex/2026-12-29/new-chat/outputs/UnityStyleLibrary}/<Style_ID>/`, (c) внешние бесплатные источники, начиная с [бесплатных 3D-ассетов itch.io](https://itch.io/game-assets/free/tag-3d) и CC0-библиотек (например Poly Haven). Ищи по предмету и стилю, добавляй по необходимости `textured`, `rigged`, `animated`, `FBX` или `GLB`. **Принимай внешний пак только если он совпадает с выбранным Style ID или проходит гармонизацию в Blender по [[Blender Scene Assembly Style Harmonization and Spatial QA]].** Единство стиля важнее, чем бесплатный несовместимый пак.
-3. **Проверь конкретный файл.** Посмотри, входят ли нужные текстуры, материалы, риг и клипы в бесплатную версию. Проверь условия автора для игры, коммерческого выпуска, если он планируется, и нужных правок. При неясных правах ищи замену. Сохрани имя автора, страницу набора, лицензию и требуемую строку для титров в документации проекта.
-4. **Скачай и проверь.** При работе над проектом сам скачай выбранные файлы на ПК. На itch.io пропусти добровольный донат через [бесплатную загрузку](https://itch.io/docs/creators/pricing#pricing-options). Не плати и не обходи ограничения доступа. Распакуй набор отдельно от Unity Assets, проверь содержимое и перенеси только нужные ресурсы. Не запускай вложенные скрипты или установщики. Проверь масштаб (с кубом `1 м` и манекеном `1.8 м`), удали белые коллайдеры-заглушки, проверь UV, упаковку каналов (`ARM` и др.), привязку текстур, бюджет сцены и при наличии рига деформации в движении.
-5. **Адаптируй или отклони перед созданием с нуля.** Например, если у подходящего персонажа нет нужной походки, сначала попробуй перенести совместимый готовый клип. Если внешний пак ломает Style ID и не поддаётся гармонизации (уровень детализации, тексельная плотность, шейдинг, палитра), **отклони его** и смоделируй недостающую часть в Blender. Кратко укажи, где искал, что проверял и почему отклонил или доработал. Недоступность одного сайта сама по себе не повод переделывать весь набор.
+Decide per asset family whether reusing a cleared pack or modeling from scratch serves the game better:
 
-## Стадии готовности | Production stages
+1. **Define what the asset must do**: for background decor, prioritize silhouette, scale, and material parity from gameplay distance. For doors or interactive props, verify moving parts and pivots. For characters, confirm skeleton, deformation, and clip compatibility.
+2. **Evaluate reuse vs bespoke authoring**:
+   - Check existing project assets first so you do not duplicate approved kits.
+   - Reuse CC0 or free commercial-safe packs (for example Poly Haven or [itch.io free 3D assets](https://itch.io/game-assets/free/tag-3d)) when they save time on prototypes, jams, or background filler AND match or harmonize cleanly with the project Art Bible (see [[Blender Scene Assembly Style Harmonization and Spatial QA]]). Consult an external `UNITY_STYLE_LIBRARY` only if explicitly supplied by the user.
+   - Author bespoke assets natively in Blender or Sculta when building hero assets, original stylized IP, cohesive modular trim-sheet kits, or when harmonizing a mismatched free pack would take longer than modeling cleanly.
+3. **Verify rights on the exact file**: check whether textures, materials, rigs, and animations are included in the free tier. Confirm commercial/modification permissions and record author, URL, license, and required credits inside project documentation. Skip ambiguous rights.
+4. **Inspect outside `Assets/` before import**: unpack archives outside Unity `Assets/`, run no embedded scripts or installers, verify meter scale against a `1 m` cube and `1.8 m` human reference, strip helper collider cubes, verify UVs and channel packing (`ARM`, etc.), and test rig deformations before committing to the project.
+5. **Adapt or reject mismatches**: harmonize minor palette/roughness/scale differences in Blender, or reject any pack that fights the project Art Bible and build the asset natively. Log source choices and why candidates were adapted or rejected.
 
-| Этап | Что проверяем | Когда переходить дальше |
+## Production Stages
+
+| Stage | What to Verify | Exit Gate |
 | --- | --- | --- |
-| Blockout | Габариты, маршрут, обзор, высоту взаимодействия | Доступны проход и действие. Черновики перечислены |
-| Первый образец | Язык форм, характерный стык, масштаб материала | Есть визуальный лист и один предмет в игровом освещении |
-| Серия | Согласованные варианты, UV, материалы, опоры и подвижные части | Заменены видимые заглушки в пределах задачи |
-| Интеграция | Pivot, масштаб, коллизии, свет, состояния, LOD по необходимости | Сопоставлены кадры, проверены действия и бюджет |
+| Blockout | Footprint, route clearance, sightlines, interaction heights | Walkable flow and actions work; placeholders listed |
+| Benchmark Sample | Shape language, key joints, material/texel scale | Visual reference and one asset verified under gameplay lighting |
+| Production Series | Consistent variants, UVs, materials, supports, moving parts | Visible placeholders replaced within task scope |
+| Integration | Pivot, scale, collisions, lighting, interactive states, LODs | Screenshots compared, interactions and budgets verified |
 
-Если запрошен только прототип, достаточно проверить оговорённую стадию. Для финальной сцены веди короткую ведомость по ID, месту использования, целевому виду, текущему состоянию и оставшемуся дефекту. Скрытый коллайдер не является дефектом внешнего вида.
+For a prototype milestone, exit at the agreed stage. For production scenes, track each asset ID, placement, target look, current status, and remaining defect. Hidden collision proxies are not visual defects.
 
-## Пример замены | Low-poly prop
+## Replacing Placeholders and Tooling Choice
 
-Черновая парта задаёт высоту и ширину прохода. По листу выдели вынос столешницы, видимую толщину торца, две боковые опоры, поперечину и пятки. Сравни силуэт на фоне окна. Если все элементы слились, увеличь просвет или разведи значения материала. Для PSX оставь характерные углы и крупные пятна цвета. Для близкого PBR-вида проверь радиус кромок, блик и шероховатость в целевом свете. В обоих случаях мелкая царапина не спасёт неверный силуэт.
+A blockout desk sets height and aisle width. Its production replacement defines tabletop overhang, edge thickness, side supports, crossbar, and floor feet. Check its silhouette against a bright background: if parts merge visually, separate values or widen negative space. For PSX, keep crisp facets and broad color masses; for close-up PBR, verify edge chamfers, roughness response, and specular breaks under target lighting. Surface noise never rescues a weak silhouette.
 
-Если нужна новая геометрия, моделируй в Blender (включая `bpy`-скрипты моделирования внутри редактора с реальной конструкцией, толщинами, фасками и визуальной проверкой с нескольких ракурсов). `Sculta` разрешён только для простых геометрических/CSG-форм (коробки, кронштейны, простые шестерни, черновые объёмы без сложных фасок, органики, UV и рига). Не собирай замену из примитивов игрового движка или внешних генераторов мешей. Подробный контракт детализации и гармонизации паков см. в [[Blender Scene Assembly Style Harmonization and Spatial QA]]. Ограничения стиля и бюджета решай упрощением малозаметных деталей.
+Pick the authoring tool by workflow fit:
+- **Blender** (including structured `bpy` scripts and Geometry Nodes): architecture, organic modeling, custom UVs, high-to-low baking, rigging, animation, and scene assembly.
+- **Sculta**: watertight CAD/CSG hard-surface and mechanical parts (enclosures, brackets, gears, threads, pipes, lofts, fast prototypes), exporting to Blender when custom UVs, shading, or rigging are needed.
+- **Unity `ProBuilder`**: rapid in-engine level greyboxing, room metrics, and modular brushwork during layout iteration.
+- **Quality gate**: judge shipped meshes by silhouette clarity, clean topology/normals, scale, UVs, and Play Mode visual integration - do not ship raw untextured engine primitives as finished art unless deliberately minimalist/abstract.
 
-## Замена без поломки сцены | Integration
+## Integration Without Breaking the Scene
 
-1. До экспорта зафиксируй размеры, точку привязки и границы движения. Сохрани кадр с игровой камеры.
-2. Подмени визуальную часть с сохранением ссылок, точек взаимодействия, коллайдеров и настроек префаба. Проверь экземпляры с переопределениями.
-3. Осмотри объект вблизи, на обычной дистанции и в самом неудобном допустимом свете. Проверь касание пола и проход игрока. Для двери открой и закрой её, для кнопки проверь ход.
-4. Сравни повторный кадр с листом, исправь расхождения и повтори проверку. Отдельно укажи остаточные заглушки и непроверенные свойства.
+1. Record exact dimensions, pivot, and movement bounds before export; capture a baseline gameplay frame.
+2. Swap the visual mesh while keeping references, interaction anchors, colliders, and prefab overrides intact.
+3. Inspect up close, at normal gameplay distance, and under the harshest valid lighting angle. Test floor contact, traversal, door swing, and button travel in Play Mode.
+4. Compare the follow-up capture against the sheet/Art Bible, fix gaps, and explicitly log any remaining placeholders or unverified behaviors.
 
-См. [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[Automated Unity Asset Verification Checklist]] и [[Visual Fidelity and Reference Comparison]].
+See [[Concept Art, Asset Sheets and Reference-Driven Modeling]], [[Automated Unity Asset Verification Checklist]], and [[Visual Fidelity and Reference Comparison]].

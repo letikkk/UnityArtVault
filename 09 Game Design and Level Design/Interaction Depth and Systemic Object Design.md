@@ -5,82 +5,85 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Design credible object reactions. У заметного действия должны быть наблюдаемый эффект, объяснимый отказ и путь восстановления.
-- Проверь повторное нажатие, отмену, смену условий и загрузку. Расширяй глубину там, где появляются новые решения.
-- Мини-игры и мини-миссии в Scawy Game и Fears to Fathom. Выбери жест, видимый результат и реакцию персонажа. Проверь повтор и выход.
+- Match object interaction depth (background prop -> reactive prop -> working tool -> interconnected system) to its role in the game rather than decorating every prop identically.
+- Store authoritative state outside transient UI, handle refusals and interruptions explicitly, and design short tasks/minigames around a distinct verb, contact cue, and clear success/failure state.
 <!-- tldr:end -->
 
 # Interaction Depth and Systemic Object Design
 
-## Глубина взаимодействия | Interaction depth
+## Interaction Depth | Interaction depth
 
-Для каждого заметного предмета запиши глагол, ожидание игрока и последствие. Выбирай глубину по роли предмета в замысле, дистанции и частоте использования.
+For each prominent object, name the player's verb, expectation, and consequence. Scale implementation depth to narrative/mechanical role, distance, and reuse frequency:
 
-| Роль | Пример | Достаточная глубина |
+| Role | Example | Sufficient Depth |
 | --- | --- | --- |
-| Фон | Закрытый шкаф вдалеке | Силуэт и материал, без ложного маркера действия |
-| Реакция | Кнопка неисправного автомата | Ход кнопки и объяснимый признак поломки |
-| Рабочий инструмент | Выключатель | Меняет освещение, поведение мира и вид переключателя |
-| Система | Щиток на две линии | Игрок распределяет питание между лифтом и наблюдением, видит последствия и может вернуть ток |
+| Background | Distant locked cabinet | Clean silhouette and material, zero false interact prompt |
+| Reactive prop | Out-of-order vending button | Button travel plus audible/visual explanation of failure |
+| Working tool | Wall switch | Toggles light, world behavior, and physical lever state |
+| System | Dual-circuit breaker panel | Diverts limited power between two live subsystems with readable tradeoff and reset |
 
-Добавь глубину, если игрок может что-то предсказать и применить. Остановись, когда следующий шаг лишь повторяет уже принятое решение. Если обещанная пользователем механика требует нескольких стадий, сохрани их.
+Do not confuse a shared input binding with a shared mechanism. A latched press may finish after release; a continuously held physical action should stop or enter a defined interrupted state when contact is lost. A positioning gesture may require alignment, while inspecting an object may not need a hold at all. Make the contact point and the resulting change perceptible from outside the active prompt; an indicator must not freeze just because the player looks away. As examples of differentiated manipulation rather than interchangeable progress bars, see [Max Inferno's description of *A Little to the Left: Seeing Stars*](https://www.maxinferno.com/press/) (different ways to manipulate and arrange objects).
 
-## Таблица переходов | State transitions
+Deepen an interaction when it creates a new prediction or meaningful choice. Stop deepening when extra steps merely repeat a decision already made (unless the user explicitly requested multi-stage physical manipulation).
 
-Пример с ограниченной мощностью. Состояние питания хранится в одном месте. Индикаторы, двери и терминал наблюдают результат одной команды. Сначала определи допустимые состояния и только потом пиши обработчики кнопок.
+## State Transition Table | State transitions
 
-| До | Событие | После | Что видит игрок |
+Hold authoritative state in one place; let indicators, doors, and terminals observe outcomes of a single command. Define valid states before wiring button handlers (illustrated with a two-circuit power switch):
+
+| Before | Event | After | Player Feedback |
 | --- | --- | --- | --- |
-| Питание камер | Перевести рычаг на лифт | Камеры обесточены, лифт доступен | На мониторе пропадает сигнал, загорается панель |
-| Лифт едет | Вернуть питание камерам | Блокировка до остановки | Щелчок фиксатора, надпись «Кабина в пути» |
-| Кабина стоит | Вернуть питание камерам | Камеры снова доступны | Трансляция возобновляется с текущего времени |
-| Уже включено | Повторить ту же команду | Без изменений | Подтверждение состояния без повторной выдачи награды |
+| Cameras powered | Flip breaker to lift | Cameras offline, lift active | Monitor loses feed; lift panel illuminates |
+| Lift moving | Flip back to cameras | Locked until stop | Latch click + "Transit active" indicator |
+| Lift parked | Flip back to cameras | Cameras restored | Live feed resumes at current world time |
+| Already active | Repeat same command | No-op | Confirms current state without duplicating rewards |
 
-## Проверка зависимостей | Recovery
+## Dependency & Recovery Checks | Recovery
 
-Пройди задачу в обратном порядке. Отключи питание до первой подсказки, выйди из зоны во время реакции, сохранись и загрузи игру. При восстановлении собери индикацию из фактического состояния. Для незавершённого перехода выбери продолжение или безопасную остановку. Убедись, что доступ к рычагу не требует питания, которое он сам возвращает.
+Play out of order: cut power before reading the hint, walk out mid-animation, save, and reload. Rebuild UI/diegetic indicators from authoritative state on load. For mid-transition saves, either resume cleanly or revert to a safe parked state. Ensure accessing a recovery lever never depends on the power circuit it restores. If a chain behaves identically to one button with zero new discovery, simplify to one crisp action. For terminal OS flows see [[Diegetic Computers, Operating Systems and Interactive Devices]].
 
-Если вся цепочка равносильна одной кнопке и не даёт нового открытия, оставь одно ясное действие. Для терминалов см. [[Diegetic Computers, Operating Systems and Interactive Devices]].
+### Playable starting state | Authored fixture
 
-## Мини-игры и мини-миссии | Minigames and short tasks
+A system diagram is not a playable situation. For a mechanic that needs authored objects, rules or levels, deliver the smallest actual starting dataset and its scene/presenter bindings alongside the rules. Start a test through the same command path as the player, not by manually setting the outcome.
 
-Для начала назови действие игрока точнее, чем «взаимодействовать». Найти цель, оставить свой след, поймать момент, удержать равновесие, сверить наблюдение и решить, когда остановиться, требуют разного внимания. Два задания с одной кнопкой могут ощущаться по-разному. Два задания с разными кнопками могут сводиться к ожиданию заполнения одной полоски.
+Illustrative patchwork puzzle (a proposed design, not an existing game feature): a `3 x 2` board with cells `x=0..2, y=0..1`. Stock two straight strips and two corner pieces. The strip mask is `[(0,0),(1,0),(2,0)]`; the corner mask is `[(0,0),(1,0),(0,1)]`. The latter can rotate 180 degrees.
 
-Ниже разобраны последовательности кадров из прохождений. Таймкоды привязаны к этим записям. Правый столбец предлагает решения для собственной игры. По записи нельзя установить внутреннее устройство оригинала.
+- From the empty board, preview a strip at (0,0), commit and place the second at (0,1). The board fills with two bands.
+- From the same empty board, commit a corner at (0,0). Trying the other corner at (0,0) shows blocked cells, changes nothing and retains the selection. Rotate it 180 degrees, anchor at (2,1), and commit. The same board fills with an interlocking motif.
+- Undo the last commit and repeat it. The exact piece returns to stock, the board and preview agree, and no completion reward is duplicated. Show which cells will change before consumption. Use shape and position to communicate the mask, so preview works without color or sound.
 
-### Scawy Game | Действие как часть шутки
+Both completions are valid expressive choices. If the brief promises a mechanical tradeoff, change a real rule or resource and test its later effect from both outcomes, rather than assigning a different score with no consumer. For an implementation, supply these masks or their equivalent as actual scene data (or deterministic construction code) and verify that player-generated actions produce the trace.
 
-| Механика | Что видно в прохождении | Что перенести в проект |
+## Minigames and Short Tasks | Minigames and short tasks
+
+Define the verb more precisely than "interact": locate, mark, time, balance, cross-check, or decide when to stop. Two one-button tasks can feel wildly different, while two multi-button tasks can collapse into waiting for a progress bar.
+
+These concise attributed observations summarize visible footage from walkthroughs (original internal implementations cannot be verified from video alone):
+
+### *Scawy Game* | Action as Comedy and Tactile Feedback
+
+| Mechanic | Observed Footage Cue | Transferable Unity Principle |
 | --- | --- | --- |
-| [Кормление, 06:40](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=400s) | Пачка занимает ближний план. Над выбранным котом появляется E, силуэт обведён. Корм летит к раскрытой пасти, голова комично увеличивается. Позже над сытым котом поднимаются сердца. Соседа можно отличить сразу. | Сделай разные признаки для доступной цели, принятого ввода и уже выполненной задачи. Состояние хранится у конкретного получателя. Повторный клик по нему не засчитывает соседнего. |
-| [Рукопись, 18:28](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=1108s) и [письмо, 1:19:17](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=4757s) | Перо ведёт линию по листу, есть стирание. После выхода рисунок виден на столе. Гораздо позже те же волна и росчерк появляются в письме с наградной розеткой. | Оставь место для авторства. Сохрани штрихи в координатах листа и используй их и на предмете, и в письме. Узнавание своего почерка даёт шутке смысл. Проверь два заведомо разных рисунка после загрузки. |
-| [Суп, 45:14](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=2714s) | Над кастрюлей видно 5/6. Затем появляется зелёный пар. С кастрюлей в руках игрок видит три места за столом. По мере раздачи там появляются порции, сидящие поднимают головы. | Меняй задачу по ходу сцены. Сначала важен состав, потом адресат. Пусть очередная порция меняет поведение своего получателя. Сбавь плотность пара, если он закрыл следующую цель. |
-| [Лабиринт, 1:00:10](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=3610s) | В окне рабочего стола точка идёт по яркой дорожке. На следующем уровне дорожка сужается. В конце точной работы на экране возникает кот. | Зафиксируй простое правило, усложни один параметр, используй сосредоточенность для развязки. Для обязательного эпизода предусмотри более широкий допуск. |
-| [Снижение паники, 1:02:33](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=3753s) | Игрок движется с фонарём. Справа в руке сжимается игрушечная курица, меняется шкала внизу. [Назначение игрушки подтверждает разработчик](https://store.steampowered.com/app/4992660/Scawy_Game/). | Для повторяемого действия оставь доступными перемещение и обзор. Размести анимацию за пределами центра, где игрок ищет угрозу. |
-| [Монтаж, 1:17:10](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=4630s), [наблюдение, 1:19:09](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=4749s) и [архив, 1:45:41](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=6341s) | Зелёный силуэт в углу комнаты сменяется установленной камерой. На компьютере можно смотреть на крыльцо. Позже игрок открывает список ночных записей. У каждой свой ракурс и время. В первой записи ускорение обозначено прямо поверх изображения. | Дай узнать знакомое место с другой стороны. Раздели прямой эфир и архив подписями и временем. Оставь паузу и способ вернуться к подозрительному фрагменту. |
+| [Feeding, 06:40](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=400s) | Highlighted target + prompt, food arcs into mouth, post-fed heart state separates neighbors | Differentiate available, accepted, and completed cues per recipient ID |
+| [Sketching, 18:28](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=1108s) / [Letter, 1:19:17](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=4757s) | Freehand stroke persists on desk prop and reappears much later on a letter | Store strokes in normalized sheet coordinates so player authorship carries across scenes |
+| [Soup, 45:14](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=2714s) | Count over pot (`5/6`), steam cue, serving three seats changes NPC posture | Shift the task phase (ingredient -> recipient); keep VFX from hiding targets |
+| [Desktop maze, 1:00:10](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=3610s) | Point navigates narrowing path inside OS window leading to punchline | Lock one simple rule, tighten one parameter, widen tolerance on mandatory beats |
+| [Panic squeaker, 1:02:33](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=3753s) | Off-center hand squeezes toy chicken while movement/flashlight stay free ([store page](https://store.steampowered.com/app/4992660/Scawy_Game/)) | Keep movement/look unlocked for repeatable tools; animate peripheral to sightline |
+| [Camera install, 1:17:10](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=4630s) / [Archive, 1:45:41](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=6341s) | Ghost silhouette swaps to live cam, separated later from timestamped night recordings | Clearly label live vs archive feeds with timestamps, pause, and scrub |
 
-### Fears to Fathom | Как распределить внимание
+### *Fears to Fathom* | Splitting Attention and Diegetic Verification
 
-| Механика | Что видно в прохождении | Что перенести в проект |
+| Mechanic | Observed Footage Cue | Transferable Unity Principle |
 | --- | --- | --- |
-| [Woodbury Getaway. Рыбалка, 43:13](https://www.youtube.com/watch?v=E9PE-h95ED0&t=2593s) и [поклёвка, 44:14](https://www.youtube.com/watch?v=E9PE-h95ED0&t=2654s) | Сначала видны удочка и наживка. При поклёвке появляется подсказка ЛКМ. Затем A/D сдвигают зону под рыбой, справа меняется расстояние в футах. После поимки можно оставить или отпустить рыбу. Майк комментирует улов. | В ожидании дай смотреть на воду. Во время борьбы одно движение управляет зоной, боковая шкала показывает, сколько осталось. Выбор судьбы улова показывай после остановки шкал. |
-| [Woodbury Getaway. Башня, 48:46](https://www.youtube.com/watch?v=E9PE-h95ED0&t=2926s) и [следующий ход, 49:35](https://www.youtube.com/watch?v=E9PE-h95ED0&t=2975s) | Можно наклоняться для осмотра и выбрать брусок. После выбора появляется контур звезды. Пройденный путь заполняется зелёным. Видны и сорванная попытка с красным контуром, и успешное замыкание. За контуром остаётся виден партнёр. | Отдели пространственный выбор от точного жеста. Проверь, объясняет ли предмет такой жест. Для реалистичной сцены попробуй вытягивание вдоль оси с видимым сопротивлением. Для условной настолки рисунок может быть самим правилом. |
-| [Woodbury Getaway. Прятки, 54:50](https://www.youtube.com/watch?v=E9PE-h95ED0&t=3290s) | Низкая точка обзора, узкая щель и шкала с микрофоном. Майк проходит мимо, исчезает, возвращается. Дверь открывается, он обращается к игроку. | Поставь маршрут ищущего так, чтобы через щель читались проход, пауза и возвращение. Проверь вариант без микрофона. Порог обнаружения по одной записи определить нельзя. |
-| [Ironbark Lookout. Сводка, 30:35](https://www.youtube.com/watch?v=LRUYJoK9zkA&t=1835s) | Уже введены температура и ветер. Игрок раскрывает список погоды, встаёт, смотрит на небо, возвращается к заполненной форме. После первой отправки возникает замечание о погоде. Игрок меняет поле и видит таблицу отчётов. | Дай выйти за недостающим фактом, сохрани черновик. При ошибке укажи сомнительное поле. Важно, чтобы ответ можно было различить в самом мире. |
-| [Ironbark Lookout. Фотография, 1:14:56](https://www.youtube.com/watch?v=LRUYJoK9zkA&t=4496s) | Видоискатель наводят на огонь среди деревьев. После короткой вспышки снова видна вышка. Игрок возвращается к поляне через бинокль. | Свяжи сюжетный поворот с действием игрока. Сохрани ориентир для повторного взгляда. Если вспышки отключены, факт съёмки должен остаться понятным. |
+| [Woodbury fishing, 43:13](https://www.youtube.com/watch?v=E9PE-h95ED0&t=2593s) | Calm wait -> strike prompt -> A/D zone control + distance -> keep/release choice | Keep idle watch calm, isolate one crisp fight control, defer binary choice until bars stop |
+| [Woodbury tower, 48:46](https://www.youtube.com/watch?v=E9PE-h95ED0&t=2926s) | Lean to inspect block, trace star contour (green/red feedback), partner visible behind | Separate spatial choice from dexterity gesture; match gesture realism to visual tone |
+| [Woodbury hiding, 54:50](https://www.youtube.com/watch?v=E9PE-h95ED0&t=3290s) | Narrow slot view + mic meter as NPC passes, pauses, and returns | Route patroller so silhouette passes and pauses read clearly; support non-mic fallback |
+| [Ironbark weather log, 30:35](https://www.youtube.com/watch?v=LRUYJoK9zkA&t=1835s) | Step away from draft form to inspect actual sky, return to saved draft, flagged field | Let players leave to verify facts in-world while preserving form drafts |
+| [Ironbark photo, 1:14:56](https://www.youtube.com/watch?v=LRUYJoK9zkA&t=4496s) | Flash reveals clearing inside viewfinder, returns to tower for binocular check | Keep orientation landmark across flashes; preserve capture confirmation with reduced-flash ON |
 
-**Сравни две линии.** В блокноте ценна свобода испортить рисунок. На башне важно провести линию по правилу. В первом случае проверка сходства убьёт шутку. Во втором без видимой границы игрок не поймёт ошибку. Выбери критерий успеха до реализации ввода.
+**Success-criterion contrast**: Freehand sketching gains charm from allowing messy strokes (rejecting similarity checks). Precision tracing requires checking segment-by-segment interpolation between cursor samples (not just end points) so fast swipes cannot cut corners, marking slip points clearly, and offering a wider accessibility track.
 
-Для постановки см. [[Secondary Motion and Reactive Objects]] и [[Gameplay Pacing, Dead Time and Cinematic Transitions]]. Для сюжетного продолжения см. [[Narrative Through Gameplay]].
+### Compact Worked Exercise | Night-Counter Stamp
 
-### Практический пример | Штемпель ночной почты
-
-Авторское упражнение для одной стойки. Посетитель просит заверить конверт. В окошке видны его лицо, ладонь и край стойки. На конверте единственное свободное поле рядом с адресом.
-
-- **Первый раз.** Игрок двигает штемпель над полем. Тень показывает место оттиска. При нажатии ручка опускается, в момент касания появляется отпечаток, пружина возвращает ручку. Посетитель следит за конвертом и только после подъёма штампа тянет его к себе. Если метка закрывает адрес, дай перенести штамп до нажатия и укажи причину на самом адресе.
-- **Второй раз.** Тот же конверт возвращается через щель с узнаваемым оттиском игрока. Посетитель просит второй штамп. Можно перевернуть конверт, сверить номер с журналом или сразу заверить. В журнале останется число заверений. На второй стороне есть пометка, меняющая смысл просьбы. Сохрани доступ к проверке после ухода от стойки.
-- **Критерий успеха.** Проверь два варианта. В первом игрок выбирает место, во втором ему достаточно подтвердить готовое положение. Если во втором он тоже узнаёт конверт и проверяет номер, свободное прицеливание можно оставить дополнительным. Если теряется ощущение «это моя отметка», верни выбор. Это гипотеза для теста, результаты ещё не измерены.
-
-Для свободного рисунка разделяй штрихи при отпускании, обрезай их по границе бумаги и храни нормализованные координаты. Для задачи на точность проверяй участок между соседними отсчётами курсора, порядок пройденных участков и замыкание. Иначе быстрый жест срежет угол между кадрами. Обозначь место схода разрывом линии и покажи, откуда продолжать. Проверь медленный ввод, быстрый рывок и облегчённый вариант с увеличенной шириной дорожки.
+Player positions a rubber stamp over an envelope box (shadow preview -> handle drop -> ink imprint on contact -> spring return). On a repeat visit the envelope returns carrying the player's own stamp imprint plus a counter-note on the back inviting inspection before stamping again. Compare free stamp positioning vs one-click confirm: if one-click preserves recognition and curiosity equally, positioning can remain optional; if players miss "that is my mark," keep free placement.
 
 **Related production guides** · [[Systemic Content and Mechanics Matrices]] · [[Secondary Motion and Reactive Objects]]

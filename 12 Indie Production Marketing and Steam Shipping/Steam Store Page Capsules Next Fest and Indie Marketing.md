@@ -5,7 +5,7 @@ status: verified
 ---
 
 <!-- tldr:start -->
-- Steam captures ~95% of PC premium revenue (speaker-cited 2024 baseline), yet ~52% of releases earn `<10` reviews; treat store-page timing (~1 yr pre-release, never silent day-1), capsule CTR (first 3 seconds), first 4-5 tags, and GIF-driven visuals as survival gates.
+- Steam captures ~95% of PC premium revenue (speaker-cited 2024 baseline), yet ~52% of releases earn `<10` reviews; treat store-page timing (often ~1 yr pre-release for full commercial launches; shorter for rapid micro-games), cold-traffic capsule readability (~3s glance), first 4-5 tags, and GIF-driven visuals as strong commercial heuristics.
 - Separate **2024 vs 2025 vs late-2026** tactics strictly: free Prologues were neutered in 2024, Next Fest grew from ~1,000 demos (2023) to ~8,000 in Oct 2026 ("Slop Fest"), and Xkoster reported a late-2026 February Next Fest cancellation/pause (speaker-cited - verify live Steamworks notices), making **own marketing channels** #1 priority.
 - Budget channel effort with real conversion benchmarks (~3,000 YT Shorts views per wishlist / ~30 WL per 100k views; $0.40-$0.70/WL on X Ads; 400-500 WL per 30k mid-size YouTuber views; Xiaohongshu ~1M views -> 2 WL).
 - Use itch.io and Opera GX (`gx.games`) for cheap early validation, noting explicitly that itch.io build re-upload bumping proved unreliable/random across Xkoster's own 2025 tests and Russian VPNs can break itch indexing.
@@ -35,10 +35,10 @@ Building a great game solves only half the shipping equation. On Steam, discover
 
 ## 2. Store Page, Capsules, Trailers, GIFs, and the 3-Second Rule
 
-- **Page launch timing**: open your Steam page **~1 year pre-release** (minimum 5 strong screenshots) **with a real announce beat**. Never launch silently with 8 followers (burns the one-shot Announce hook; [oDXWTMOVvZM](https://youtu.be/oDXWTMOVvZM) `[02:40:00]`), and beware **3-year wishlist decay (`протухание`)** ([Qn0rv2aRiXM](https://youtu.be/Qn0rv2aRiXM) `[00:35:03]`).
+- **Page launch timing**: for standard full-scope commercial releases, opening your Steam page **~1 year pre-release** (minimum 5 strong screenshots) **with a real announce beat** maximizes organic runway. Short-cycle micro-games (`1-3 months`) may open earlier in their shorter cycle rather than holding a finished build for a year. Never launch silently with 8 followers (burns the one-shot Announce hook; [oDXWTMOVvZM](https://youtu.be/oDXWTMOVvZM) `[02:40:00]`), and beware **3-year wishlist decay (`протухание`)** ([Qn0rv2aRiXM](https://youtu.be/Qn0rv2aRiXM) `[00:35:03]`).
 - **Always link a live Steam page before viral pushes**: *Shiver My Bricks* burned **7 million social views** with zero Steam page attached ([jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[00:55:02]`).
 - **Chris Zukowski scanning reality** (cited by Alexander, [Qn0rv2aRiXM](https://youtu.be/Qn0rv2aRiXM) `[01:10:00]-[01:15:00]`): buyers absorb ~**96% visually**. They judge capsule + title in **3 seconds** ([z_mz3VvpIsg](https://youtu.be/z_mz3VvpIsg) `[00:15:01]`), scrub trailers past 12-15s, scan screenshots and GIFs, skip text walls, and check 1-2 negative reviews. Story sells pre-purchase only for existing IPs.
-- **Trailer opening**: **never start on a black screen** (loses viewers and Steam player lags on scrub); lead with the hook within **200ms** ([jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[02:10:01]`).
+- **Trailer opening (cold-traffic Steam default)**: avoid slow studio logo splashes or empty black screens on **main cold-traffic store trailers** (viewers drop off and Steam's player lags on scrub); try leading with visual/audio intrigue within **200ms** ([jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[02:10:01]`). Atmospheric, prestige, or sequel teasers for warm audiences may use deliberate brief silence or title reveals when context is already earned.
 - **Capsule craft**: *The King Is Watching* engineered a bold red YouTube-CTR capsule tested on hidden itch games first - tinyBuild literally told Semyon *"the cover sold the game"* ([asJzla_IXyY](https://youtu.be/asJzla_IXyY) `[00:15:00]`, [2rZOLxqtkvU](https://youtu.be/2rZOLxqtkvU) `[01:05:00]`). On *Dicewood*, chat flagged Xkoster's solo logo text as cheap; the key capsule was artist-drawn ([0gM6ukYYTOI](https://youtu.be/0gM6ukYYTOI) `[00:35:00]`). **AI capsules (`нейрообложки`) are the #1 instant slop tell** in 2026 ([w2q_gHAG4o8](https://youtu.be/w2q_gHAG4o8) `[00:25:00]`; [wH87aodZl9A](https://youtu.be/wH87aodZl9A) `[00:30:02]`).
 - **GIF-able gameplay**: *Potion Craft* built its first prototype to shoot a viral Reddit GIF (`19k` and `54k` upvotes; [eUIA3dBx160](https://youtu.be/eUIA3dBx160) `[00:20:00]`, `[01:15:01]`). *Endoparasitic* spread in 1 week via curiosity-sparking GIFs ([0gM6ukYYTOI](https://youtu.be/0gM6ukYYTOI) `[02:30:00]`). For roguelikes, Kolya recommends swapping unit models on the same battlefield every second for 3-4s plus flashing a 1-of-3 choice window ([jguUs7Uz1Ro](https://youtu.be/jguUs7Uz1Ro) `[01:15:01]`).
 
@@ -116,12 +116,12 @@ Check hook framing before building a store page in [[Idea Validation Hooks and R
 ## Checklist
 
 - [ ] Verified current Valve Steamworks Next Fest & Demo rules live (do not rely on 2024 advice or unverified rumors).
-- [ ] Steam page scheduled ~1 yr pre-release with 5 cohesive screenshots, real announce beat, and verified first 4-5 tags.
-- [ ] Artist-drawn capsule (zero AI tells) passes 3-second readability test; trailer opens on hook in 200ms (zero black screen).
+- [ ] Steam page timing fits production cycle (~1 yr pre-release heuristic for full commercial launches; shorter for micro-games) with 5 cohesive screenshots, real announce beat, and verified first 4-5 tags.
+- [ ] Artist-drawn capsule (zero AI tells) verified legible at Steam's smallest `231x87` thumbnail size (cold-traffic 3-second glance); main store trailer opens quickly with sound-off clarity (atmospheric/IP teasers exempt when audience context exists).
 - [ ] Attached Demo ready (optional separate page if isolating review risk) submitted >=3-5 business days early for fests.
 - [ ] Own marketing channels active (YT Shorts / TikTok / niche YouTubers / Discord) with live Steam link attached.
 - [ ] Channel budget modeled on measured benchmarks (~3k Shorts views/WL, $0.40-$0.70/WL X Ads, creators saved for dessert).
-- [ ] Early web prototype tested on itch.io (no RU VPN, clean tags) and/or Opera GX (`gx.games`) before paying $100 Steam Direct.
+- [ ] Early prototype validated cheaply on a platform matching runtime constraints (itch.io WebGL without RU VPN, Opera GX `gx.games`, downloadable itch build, Steam Playtest, or GIF/video test for heavy 3D/multiplayer builds) before paying $100 Steam Direct.
 
 ## Verified Primary References
 

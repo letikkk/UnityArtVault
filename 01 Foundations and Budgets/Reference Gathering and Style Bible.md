@@ -40,8 +40,8 @@ Copy this into every new game project or biome folder:
 # Style Bible - <Biome / Project>
 - Art mode: PSX retro / Stylized / Semi-realistic PBR / Realistic
 - Scale standard: 1 Unity unit = 1 meter (comfortable 1P baseline: doorway 2.4 m H x 1.2-1.5 m W; tight 1P horror / 1:1 override only: 2.1 m H x 1.0-1.2 m W)
-- Value key: <Low-key night | Mid-key daylight | High-key stylized - match locked Style ID>
-- Color scheme: <Neutral base + motivated key/fill from locked Style ID; urban-night-only example: #090e18 fog vs 2200K #ff9633 sodium - do NOT copy sodium by habit into interiors or UI>
+- Value key: <Low-key night | Mid-key daylight | High-key stylized - per project Art Bible>
+- Color scheme: <Neutral base or intentional warm/cool scheme with role-mapped accents; urban-night-only example: #090e18 fog vs 2200K #ff9633 sodium - do NOT copy by habit into unrelated interiors or UI>
 - Surface finish: Wet asphalt roughness 0.15 in puddles / 0.62 damp; stucco 0.85-0.92
 - Edge treatment: Faceted hard edges + baked AO vertex colors | Chamfered 2-4 cm bevels
 - Forbidden items: Pure #000000 albedo, pure #ffffff diffuse (plus optional project-specific rules, e.g., for grounded horror: neon fog, procedural audio synth; keep neon fog for synthwave/sci-fi and synth audio for chiptune/retro if project allows)
@@ -56,7 +56,7 @@ Copy this into every new game project or biome folder:
 
 ## Visual Cohesion, 3-Second Readability, and Anti-AI-Slop Discipline
 
-Indie field data from Xkoster's curated Russian game-dev synthesis (151 harvested Russian transcripts (497,395 words: 7/7 main Videos, 22/25 curated Streams, and 122/448 newest Shorts; 326 older Shorts stopped on YouTube HTTP 429/bot check without bypassing; 3 Streams lacked captions)) highlights three style-bible rules that decide whether players click or bounce:
+Indie field data synthesized from Xkoster's indie dev reviews, interviews, and streams highlights three style-bible rules that decide whether players click or bounce:
 
 - **3-second visual eye test**: Players decide whether to click or skip within the first 3 seconds (Xkoster & Pavel, https://youtu.be/z_mz3VvpIsg `[00:15:01]`). Visuals rank second only to price in buyer decisions (https://youtu.be/Qn0rv2aRiXM `[01:10:00]`), and cohesion beats raw polycount (*Tunic*, *Crow Country*, *Voin*).
 - **Perceived AI slop equals real slop**: Raw AI key art, over-saturated "neuro-covers" (`нейрообложки`), melting upscales, and unedited stock or AI UI trigger instant player distrust (Xkoster, https://youtu.be/xJ_qPsMG8r4; publishers stream, https://youtu.be/i4DFelpBalk `[02:45:01]`; Q&A, https://youtu.be/wH87aodZl9A `[00:30:02]`). If referencing AI for rough proportions on paper sketches, redraw manually so zero raw AI look ships (https://youtu.be/w2q_gHAG4o8 `[00:25:00]`). See [[AI Pragmatism Craft and Avoiding AI Slop in Game Dev]].

@@ -5,35 +5,35 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Собери звуковую карту по источникам, расстоянию и состоянию пространства. Проверь место без музыки.
-- Раздели непрерывный фон, редкие события, действия, героя и важные сигналы. Обоснуй переходы между комнатами.
+- Map your soundscape by physical source, distance, and room state; verify space readability with music muted.
+- Separate continuous bed, rare one-shots, player actions, avatar feedback, and critical alerts; justify every transition across doorways and zones.
 <!-- tldr:end -->
 
 # Environmental Audio and Soundscapes
 
-## Звуковая карта | Sound map
+## Sound Map
 
-Запиши, что поддерживает ощущение места, что подсказывает направление и что требует немедленной реакции. Для каждого звука укажи источник, зону слышимости, причину старта и остановки, поведение за дверью и доступный эквивалент важного сигнала.
+Document what sells the sense of place, what guides spatial orientation, and what demands immediate action. For each layer, record source, audible radius, start/stop triggers, behavior behind closed doors, and an accessible visual/caption equivalent for critical cues.
 
-| Слой школы | Источник и поведение | Проверка |
+| Illustrative School Layer | Source and Behavior | Verification |
 | --- | --- | --- |
-| Постоянный | Вентиляция стихает после отключения питания | Гул не продолжается у выключенного мотора |
-| Пространственный | Дождь у окон, глухой шум шахты у стены | При повороте источник остаётся на месте |
-| Редкий | Остывающие трубы, дребезг стекла при порыве ветра | Нет очевидного общего периода и ложного сигнала атаки |
-| Действия | Ключ, кнопка, доводчик | Совпадение с контактом, слышна причина отказа |
-| Герой | Шаги на разных покрытиях, дыхание после бега | Перемена опоры слышна у порога |
-| Событие | Остановка лифта | Слышно через фон, есть индикатор этажа |
+| Continuous bed | Ventilation drops off when power cuts | Hum never persists beside a dead motor |
+| Spatialized source | Rain against windows; muted shaft rumble through wall | Turning the camera keeps sources locked in world space |
+| Rare one-shots | Cooling pipes creak; window rattles in wind gust | No obvious loop period or false threat cue |
+| Interactions | Key, button, door closer | Synced to contact frame; blocked action has audible feedback |
+| Avatar | Surface-tagged footsteps; breath after sprint | Floor material change registers at thresholds |
+| Critical event | Elevator arrival | Cuts cleanly through ambience; paired with floor indicator |
 
-## Переход через дверь | Listening path
+## Doorway and Zone Transitions
 
-Пройди коридор, порог и класс шагом и бегом. Сравни открытую и закрытую дверь. Раздели общий фон и конкретные источники, чтобы при переходе между зонами не удваивался один гул. Проверь быстрое движение через границу в обе стороны и загрузку на пороге. Звук работающего устройства восстанавливается по состоянию мира.
+Walk and sprint through corridor, threshold, and room; compare open vs closed doors. Separate global room tone from localized emitters so crossing zone triggers never doubles the same hum. Test rapid back-and-forth movement across trigger edges and save/load right on the threshold. Active device audio restores from world state, not stale playback flags.
 
-## Проверка на слух | Listening test
+## Listening Test
 
-Отключи музыку. Попроси определить место и сторону приближения лифта. Снова включи музыку и проверь слышимость важных сигналов. Сравни колонки, наушники и режим без звука с визуальными подсказками. Укажи, что действительно было прослушано. Запись экрана без аудиодорожки этого не подтверждает.
+Mute music first. Ask a tester to identify location and direction of an approaching cue. Re-enable music and confirm critical signals still cut through. Compare speakers, headphones, and muted play with visual cues/captions. Report strictly what was actually listened to - a silent screen recording never verifies audio quality.
 
-Соблюдай [[Real Recorded Audio Pipeline and Licensing]] и ограничения проекта. Для пауз см. [[Silence and Emotional Sound Design]].
+Follow [[Real Recorded Audio Pipeline and Licensing]] and project audio policy. For deliberate quiet beats, see [[Silence and Emotional Sound Design]].
 
-**Примеры XKoster** · [Лес и повтор музыки, 4:44:16](https://youtu.be/cZh5YN0qjx8?t=17056) · [Колокола и окружение, 41:36](https://youtu.be/2WEPJV0AIYA?t=2496)
+**XKoster Examples** · [Лес и повтор музыки, 4:44:16](https://youtu.be/cZh5YN0qjx8?t=17056) · [Колокола и окружение, 41:36](https://youtu.be/2WEPJV0AIYA?t=2496)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+The workflow and checks above are adapted for UnityArtVault. Links point to author observations rather than Unity specifications.

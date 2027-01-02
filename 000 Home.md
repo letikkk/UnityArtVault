@@ -11,11 +11,11 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 ## Quick Entry
 
 - [[00 Start Here|Start Here]] - How to search (English or Russian), author, validate, and verify Unity 6, Blender, and indie production work.
-- [[INDEX_SLIM]] - Compact auto-generated index of all 90 searchable native notes and TL;DR bullets.
+- [[INDEX_SLIM]] - Compact auto-generated index of all 93 searchable native notes and TL;DR bullets.
 - `playbooks/` - Six focused domain rulebooks routed from `rules/AGENTS.md` (`01-kickoff-and-memory` through `06-qa-profiling-and-shipping`).
 - [[SYMPTOMS]] - Problem-first routing table from visual, import, gameplay, UI, audio, profiling, playtest, Steam, or AI-craft bugs to fixes.
 
-## Core Pillars (89 Guides across 12 Pillars)
+## Core Pillars (92 Guides across 12 Pillars)
 
 ### 01 Foundations and Budgets
 - [[Asset Budgets by Genre and Platform]]
@@ -99,6 +99,9 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 - [[Curiosity, Secrets and Discovery]]
 - [[Meaningful Choices and Consequences]]
 - [[Sensory Storytelling and Immersion]]
+- [[Story Guidance, Player Pull and Non-Linear Discovery]]
+- [[Sustainable Content Stretching and Escalation Design]]
+- [[Boredom Breakers, Tonal Contrast and Social Pacing]]
 
 ### 10 UI and UX
 - [[Unity 6 UI Toolkit Runtime Architecture Panel Renderer and Data Binding]]
@@ -134,9 +137,9 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 
 ## Connected Knowledge Sources
 
-The bilingual RU/EN router script `_tools/vault.py` queries four local sources (673 indexed documents total) in one call:
+The bilingual RU/EN router script `_tools/vault.py` queries four local sources (676 indexed documents total) in one call:
 
-1. `native` - 90 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (`00 Start Here.md` plus 89 pillar guides across 12 pillars).
+1. `native` - 93 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (`00 Start Here.md` plus 92 pillar guides across 12 pillars).
 2. `upstream:*` - 199 indexed skills across 5 MIT/Apache 2.0 clones in `_upstream/` (read-only untrusted reference data; non-Unity engine skills filtered out of `awesome-gamedev-agent-skills`).
 3. `unity-official` - 33 installed official Unity plugin reference skills (`using-unity`, read-only in place, with nested non-SECURITY headings folded in).
 4. `lihfolk-local` - 351 optional read-only notes from engine-agnostic folders of a local LihFolk Vault V2 installation (zero copying, strict license separation).

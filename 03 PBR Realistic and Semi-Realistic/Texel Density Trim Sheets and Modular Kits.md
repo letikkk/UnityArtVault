@@ -60,7 +60,7 @@ Popularized by Insomniac Games (*Sunset Overdrive*, GDC 2015), locking **one sta
 ## Worked Example: Building a 12-Piece Modular Corridor Kit
 
 - `SM_Wall_4m_Clean`, `SM_Wall_4m_Pipe`, `SM_Wall_4m_Damaged`
-- `SM_Wall_2m_Doorway` (real 1.0 m x 2.1 m opening)
+- `SM_Wall_2m_Doorway` (`1.0 m x 2.1 m` realistic 1:1 / horror override; use `1.2-1.5 m W x 2.4 m H` for standard 1P/3P baseline per [[Level Design Metrics ProBuilder Greyboxing and Spatial Flow]])
 - `SM_Wall_2m_Window` (recessed sill + glass slot)
 - `SM_Corner_Outer`, `SM_Corner_Inner`, `SM_Pillar_05m`
 - `SM_Floor_4x4m`, `SM_Ceiling_4x4m`, `SM_Trim_Baseboard_4m`, `SM_Trim_Cornice_4m`
@@ -78,7 +78,7 @@ Popularized by Insomniac Games (*Sunset Overdrive*, GDC 2015), locking **one sta
 - [ ] All modular kit pieces share grid increments and bottom-corner snapped pivots.
 - [ ] Exterior walls have real thickness (0.20 m+) to prevent lightmap leaks.
 - [ ] Repeated details (cornices, curbs, frames, cables) mapped to a shared trim sheet with locked V-band ratios and rectified horizontal UVs.
-- [ ] Zero stretched Transform Scale overrides used in the Unity scene.
+- [ ] Zero stretched Transform Scale overrides on UV-mapped PBR props (non-uniform scale allowed only on untextured colliders or triplanar/world-space greybox).
 
 ## Verified Primary References
 

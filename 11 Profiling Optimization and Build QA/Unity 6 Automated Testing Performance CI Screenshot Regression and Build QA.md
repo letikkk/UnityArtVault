@@ -19,7 +19,7 @@ Manual playtesting catches game-feel and artistic flaws; automated test gates ca
 
 | Layer | Package / Tool | Speed | Runs Headless (`-nographics`)? | What It Catches |
 | --- | --- | --- | --- | --- |
-| 1. Static and Asset Audit | Project Auditor (built-in 6.4+) + EditMode Asset Validators | `5 - 30 s` | Yes | Bad texture sRGB/Read-Write flags, missing shaders, forbidden `AudioClip.Create`, URP misconfigs, orphaned `.meta` (see [[Automated Unity Asset Verification Checklist]]) |
+| 1. Static and Asset Audit | Project Auditor (built-in 6.4+) + EditMode Asset Validators | `5 - 30 s` | Yes | Bad texture sRGB/Read-Write flags, missing shaders, unlicensed audio, project-banned APIs (e.g., `AudioClip.Create` only when banned by project policy), URP misconfigs, orphaned `.meta` (see [[Automated Unity Asset Verification Checklist]]) |
 | 2. EditMode Unit Tests | `com.unity.test-framework@1.6` (`1.5`/`1.6`+ core embedded in Unity 6) | `5 - 30 s` | Yes | Pure C# combat math, save migration schemas, ScriptableObject tables, state transitions |
 | 3. PlayMode Integration Tests | `com.unity.test-framework@1.6` (`1.5`/`1.6`+ core embedded in Unity 6) | `1 - 5 min` | Yes (physics/logic) / GPU needed for render | Scene loading, input-to-character response, UI Toolkit focus/click flows, Addressables release checks |
 | 4. Performance and Soak Tests | `com.unity.test-framework.performance@6.7` (core in 6.6+) | `3 - 30 min` | GPU runner required for real render budgets | Frame-time `p95`/`p99` regressions, `GC.Alloc` spikes, multi-minute memory leak drift |
@@ -86,10 +86,33 @@ public class StreetBlockPerformanceTests
         for (int i = 0; i < 60; i++)
         {
             yield return null;
-            Measure.Custom(gcGroup, gcRecorder.LastValue);
+            if (gcRecorder.Valid)
+                Measure.Custom(gcGroup, gcRecorder.LastValue);
         }
     }
 }
+```
+
+### Zero-GC Verification: `GC.GetAllocatedBytesForCurrentThread()` Caveat (`UUM-100690`)
+
+Unlike missing `.NET Standard 2.1` overloads such as 3-arg `File.Move`, `System.GC.GetAllocatedBytesForCurrentThread()` **IS** part of `netstandard 2.1.0.0` (verified in `dotnet/dotnet-api-docs` `System/GC.xml`) and compiles in Unity 6. **Do NOT rely on it for zero-GC assertions**: official Unity Issue Tracker bug **`UUM-100690`** documents that calling `GC.GetAllocatedBytesForCurrentThread()` crashed IL2CPP builds in `RuntimeFieldInfo::ResolveType` and silently returned `0` under Mono and Play Mode across Unity `2022.3.x`, `6000.0.x`, `6000.1.x`, and `6000.2.x` before later patch fixes, producing false-passing zero-GC tests.
+
+Use Unity-native zero-GC checks instead:
+- **EditMode / PlayMode assertions**: `UnityEngine.TestTools.Constraints.Is.Not.AllocatingGCMemory()` (`UnityEngine.TestRunner.dll`). Alias `using Is = UnityEngine.TestTools.Constraints.Is;` so it does not collide with NUnit's `Is`, and warm up one-time static/JIT paths before asserting steady-state zero allocations.
+- **Frame allocation sampling**: `ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame")` (or `"GC Allocation In Frame Count"`). Always check `recorder.Valid` before reading `LastValue` and call `recorder.Dispose()` (`using`, `OnDisable`, or `OnDestroy`).
+- **Release-player caveat**: per Unity `6000.0` Profiler Counters Reference, `"GC Allocated In Frame"` and `"GC Allocation In Frame Count"` are **Unavailable** in non-development release players; only `"GC Reserved Memory"` and `"GC Used Memory"` remain **Available**.
+
+```csharp
+using NUnit.Framework;
+using Unity.Profiling;
+using Is = UnityEngine.TestTools.Constraints.Is;
+
+// Reliable zero-GC assertion (after one-time warmup)
+Assert.That(() => HotLoopTick(), Is.Not.AllocatingGCMemory());
+
+// Development-build / Editor frame allocation sampling
+using var recorder = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
+long bytes = recorder.Valid ? recorder.LastValue : -1;
 ```
 
 ### Automated Soak Test Recipe (Nightly CI Gate)
@@ -122,6 +145,7 @@ Measure what actually ships in a clean empty output folder before every mileston
 
 ## Common Mistakes
 
+- Relying on `GC.GetAllocatedBytesForCurrentThread()` for zero-GC gates (`UUM-100690`): compiles in `.NET Standard 2.1`, yet crashed IL2CPP and silently returned `0` in Mono across Unity `6000.0-6000.2` patches; use `Is.Not.AllocatingGCMemory()` and `ProfilerRecorder("GC Allocated In Frame")` (checking `.Valid` and noting release-player unavailability).
 - Running visual or GPU performance tests with `-nographics`: skips real GPU rendering completely and reports false green builds.
 - Ignoring Unity 6.6+/6.7 LTS Domain Reload OFF in PlayMode tests: causes order-dependent test flakes where test B passes alone but fails after test A mutates a static singleton.
 - Building release players into a dirty output folder containing leftover debug symbols or stale AssetBundles: skews build size reports and ships junk files.
@@ -133,9 +157,7 @@ Measure what actually ships in a clean empty output folder before every mileston
 
 - [ ] EditMode and PlayMode `.asmdef` assemblies enforce `UNITY_INCLUDE_TESTS` and reset static state cleanly for Domain Reload OFF.
 - [ ] Headless EditMode + Asset Audit gate runs on every pull request with zero console errors allowed.
-- [ ] Performance Testing Package (`@6.7` / `@6.6+` core) tracks frame time and `GC.Alloc` regressions on a repeatable test scene.
-- [ ] Nightly soak test verifies flat memory and zero exceptions over `>= 10 - 15 min` of automated gameplay transitions.
-- [ ] Golden screenshot regression tests (`ImageAssert.AreEqual`) lock fixed seeds/resolution and run on a real GPU runner.
+- [ ] Scale the 5-layer pyramid to project stage: Static/EditMode tests from early dev; PlayMode + Performance (`@6.7` / `@6.6+` core) + nightly soak (`>= 10 - 15 min`) + GPU golden screenshots (`ImageAssert.AreEqual`) added before vertical slice, demo, and release candidates (do not block 48h jams or throwaway prototypes on GPU CI setup).
 - [ ] Clean-folder release build audited with Unity 6.6+ Build Analysis or Build Report Inspector, with Asset Import Overrides cleared and the built player actually launched and verified.
 
 ## Verified Primary References
@@ -145,4 +167,8 @@ Measure what actually ships in a clean empty output folder before every mileston
 - Unity Graphics Test Framework 8.0 Manual: https://docs.unity3d.com/Packages/com.unity.testframework.graphics@8.0/manual/index.html
 - Unity Build Report Inspector 0.3 Manual: https://docs.unity3d.com/Packages/com.unity.build-report-inspector@0.3/manual/index.html
 - Unity 6.7 LTS and 6.6 Release Notes (Docker Headless Linux Editor `unity/editor-base`, Domain Reload OFF default, Build Analysis window, Core Performance Testing): https://docs.unity3d.com/6000.7/Documentation/Manual/WhatsNewUnity67.html and https://docs.unity3d.com/6000.6/Documentation/Manual/WhatsNewUnity66.html
+- Unity Issue Tracker `UUM-100690` (`GC.GetAllocatedBytesForCurrentThread` IL2CPP crash / Mono returns `0`): https://issuetracker.unity.com/issues/5660/crash-on-runtimefieldinforesolvetype-with-il2cpp-and-returns-0-with-mono-when-calling-gcgetallocatedbytesforcurrentthread-method
+- Microsoft Learn `GC.GetAllocatedBytesForCurrentThread` & `dotnet/dotnet-api-docs` `System/GC.xml`: https://learn.microsoft.com/en-us/dotnet/api/system.gc.getallocatedbytesforcurrentthread?view=netstandard-2.1 and https://raw.githubusercontent.com/dotnet/dotnet-api-docs/main/xml/System/GC.xml
+- Unity Test Framework 1.4 Custom Constraints (`Is.Not.AllocatingGCMemory`): https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/reference-custom-constraints.html
+- Unity 6000.0 `ProfilerRecorder` & Profiler counters reference: https://docs.unity.com/en-us/engine/6000.0/script-reference/unity/profiling/profilerrecorder and https://docs.unity.com/en-us/engine/6000.0/manual/analysis/profiler/counters-reference
 - Unity CLI Headless Verification Loop Reference (MIT License): https://github.com/hatayama/unity-cli-loop

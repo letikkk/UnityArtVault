@@ -166,7 +166,7 @@ Combine fast local asset import checks with Unity 6.7 LTS (and 6.3 LTS) built-in
 
 ### Pre-Demo / Pre-Ship Runtime Sanity (Real Indie Build Failures)
 Grounded in live failures from Xkoster's *Dicewood* Steam demo launch (`PWAOlEbDFQo`) and 18-Games teardown (`cZh5YN0qjx8`; see [[Playtesting Critique and 18-Games Failure Taxonomy]]):
-- [ ] **Explicit Quit button** on Title and Pause menus (never rely on `Alt+F4` only; *Dicewood* patched a missing Quit button at midnight fearing Valve review rejection, `PWAOlEbDFQo`).
+- [ ] **Explicit Quit button** on Title and Pause menus for standalone PC/Steam/Linux/macOS desktop builds (never rely on `Alt+F4` only; *Dicewood* patched a missing Quit button at midnight fearing Valve review rejection, `PWAOlEbDFQo`). Exempt WebGL browser embeds and iOS/Android/console builds where platform guidelines prohibit exit buttons.
 - [ ] **Multi-monitor and aspect-ratio UI sanity**: launching never wrecks desktop/multi-monitor resolution (`cZh5YN0qjx8` `#3`), and UI stays unclipped at `16:9`, `16:10` Steam Deck, `21:9` ultrawide, and `4:3` / narrow windowed sizes (`PWAOlEbDFQo`).
 - [ ] **Instant Restart/Respawn without save wipe**: zero dead-end autosaved soft-locks (such as bankrupt/trapped states), instant recovery available without deleting save data (`cZh5YN0qjx8` `#11`, `#25`).
 - [ ] **Clean shipping presentation and IP hygiene**: zero stray AI/Claude default loading screens (`cZh5YN0qjx8` `#18`), zero copyrighted test vehicles/logos/DMCA music (`cZh5YN0qjx8` `#11`), and no stale forgotten web builds left public with old bugs (`PWAOlEbDFQo`). See [[AI Pragmatism Craft and Avoiding AI Slop in Game Dev]].

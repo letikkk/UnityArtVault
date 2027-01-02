@@ -5,54 +5,54 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Определи источник импульса, точку крепления и запаздывающую часть. Покажи массу через отклик, затухание и контакт.
-- Проверь покой, резкую смену направления, обрыв действия, телепорт и повторное использование объекта.
+- Identify impulse source, pivot anchor, and lagging element; convey mass through response timing, damping, and crisp contact.
+- Test rest state, sudden direction reversal, interrupted actions, teleport/reload, and object-pool reuse so secondary motion settles cleanly without runaway energy or duplicate events.
 <!-- tldr:end -->
 
 # Secondary Motion and Reactive Objects
 
-## Карта движения | Motion breakdown
+## Motion Breakdown
 
-Начни с действия, которое игрок совершает часто или видит вблизи. Раздели основной жест, контакт, вторичное движение и успокоение. Для каждой части задай ось, ограничитель и состояние покоя. Геометрию, риг и точки вращения готовь внутри Blender по правилам проекта.
+Start with actions the player triggers often or views up close. Split each action into primary gesture, contact event, secondary follow-through, and settle. Define the axis, clamp limits, and resting pose for each part. Author geometry, rigs, and pivots cleanly in your DCC tool (Blender / Sculta as appropriate).
 
-| Предмет | Причина | Отклик | Что нельзя сломать |
+| Object | Impulse Cause | Visible Response | Invariant to Protect |
 | --- | --- | --- | --- |
-| Бутылка | Разгон и торможение руки | Поверхность жидкости запаздывает и выравнивается | Маска сосуда, уровень наполнения |
-| Дверь | Нажатие и отпускание | Ручка возвращается раньше полотна, доводчик тормозит | Положение защёлки и проход |
-| Подвесной кабель | Остановка кабины | Короткое остаточное движение свободного участка | Крепления, отсутствие пересечений |
-| Персонаж | Приземление | Сгибание ног, затем движение одежды | Момент опоры и отзывчивость ввода |
+| Bottle | Hand acceleration and stop | Liquid surface lags and levels out | Container mask and fill level |
+| Door | Push and release | Handle returns before leaf; closer damps shut | Latch alignment and clear passage |
+| Hanging cable | Elevator or lift stop | Brief residual sway along free span | End anchors and zero clipping |
+| Character | Landing impact | Knees compress, then clothing/hair follows | Ground contact timing and input responsiveness |
 
-## Выбор техники | Motion budget
+## Technique Selection and Budget
 
-Повторяемый жест удобно задать клипом. Для меняющегося импульса подойдёт ограниченная реакция на ускорение с затуханием. Используй полноценное физическое взаимодействие, когда результат влияет на решения игрока. В стилизованной игре допустима выразительная деформация. У жёсткого металла убедительнее ответит подвижный узел. В примере с бутылкой XKoster предлагает гипотезу о реализации эффекта, точный алгоритм игры неизвестен.
+Use authored clips for repeatable gestures, damped spring/acceleration response for variable impulses, and full physics only when the outcome changes gameplay decisions. Stylized games allow expressive squash-and-stretch; rigid metal convinces more through hinged sub-parts. (In the bottle example below, XKoster offers a design hypothesis rather than reverse-engineered game source.)
 
-## Проверка | Settle and reset
+## Settle and Reset Review
 
-Сними движение сбоку и из игровой камеры. Замри после резкого поворота. Вторичный элемент должен вернуться к покою, не набирать энергию и не вызывать ложное событие контакта. При переносе, загрузке и выдаче объекта из пула сбрось накопленное смещение. Сравни на разных частотах кадров. См. [[Character Presence and Microanimations]].
+Capture from both the side and gameplay camera. Halt abruptly after a sharp turn: secondary parts must return to rest without gaining energy or firing false contact triggers. On teleport, scene reload, or pool dequeue, zero accumulated velocity/offset. Compare behavior across varying frame rates. See [[Character Presence and Microanimations]].
 
-**Примеры XKoster** · [Бутылка в Backpack Battles](https://www.youtube.com/shorts/oo-d6urEm9Q) · [Приземление](https://www.youtube.com/shorts/H0rxxkB038k)
+**XKoster Examples** · [Бутылка в Backpack Battles](https://www.youtube.com/shorts/oo-d6urEm9Q) · [Приземление](https://www.youtube.com/shorts/H0rxxkB038k)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+The workflow and checks above are adapted for UnityArtVault. Links point to author observations rather than Unity specifications.
 
-## Анимация взаимодействия от первого лица | First-person interaction animation
+## Worked Stylized 1P Example: First-Person Interaction Animation
 
-Разбор кадров [кормления в Scawy Game, 06:59](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=419s). При переводе взгляда между котами обводка меняет адресата. Пачка справа остаётся узнаваемой, кот открывает пасть, между ним и коробкой видна цепочка гранул. Голова снова уменьшается, позже над ней появляются сердца. Крупное движение происходит там, куда игрок уже смотрел. Поэтому даже при простой подаче от первого лица видно, кому достался корм.
+Frame breakdown from [*Scawy Game* cat feeding, 06:59](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=419s): as the player switches gaze between cats, the highlight jumps cleanly to the active recipient. The food box stays recognizable on the right, the cat opens its mouth, kibble arcs visibly from box to mouth, the head settles back, and heart icons appear afterward. Major motion happens right where the player is already looking, so even minimal 1P framing communicates who received the item.
 
-### Как поставить контакт в Unity
+### Structuring Reliable Transfer Contact in Unity
 
-Ниже авторский вариант для выдачи порции персонажу. Техники анимации оригинала неизвестны.
+One implementation pattern for transferring an item/portion to an actor (internal techniques of the original game are unknown):
 
-| Фаза | Что меняет логика | Что должно читаться в движении |
+| Phase | State Logic | Readable Motion |
 | --- | --- | --- |
-| Наведение | Выбери доступного получателя. Проверь расстояние и прямую видимость. | Предмет смещён от центра. Обводка и подсказка принадлежат одной цели. Само наведение не запускает выдачу. |
-| Начало | Запомни получателя и зарезервируй порцию. | В ответ на ввод запястье начинает поворот. Получатель переводит взгляд на предмет, готовится принять порцию. |
-| Контакт | При достижении точки передачи проверь цель и один раз запиши результат. | Видимый край предмета касается опоры или передний край потока доходит до цели. В этот момент меняются поза и предмет. Локальный звук контакта привяжи к тому же моменту. |
-| Завершение | Освободи ввод, как только следующий жест безопасен. | Кисть отходит. Содержимое слегка запаздывает и успокаивается. У получателя остаётся признак результата, видимый после поворота камеры. |
+| Aim | Pick valid recipient; check range and line of sight | Held item sits off-center; highlight and prompt belong to one target; aiming alone does not commit |
+| Anticipation | Lock recipient and reserve portion | Wrist starts rotating on input; recipient looks toward the item and prepares |
+| Contact | Verify target at transfer point and commit result once | Leading edge meets support/stream reaches target; pose, item state, and local audio trigger together |
+| Recovery | Release input once next gesture is safe | Hand pulls back; contents settle; recipient retains a visible result cue after the player turns away |
 
-Для повторяемого движения кисти подготовь короткий клип в Blender. На переменной дистанции подведи кисть к точке хвата с помощью IK в доступном проекту риге. Подмешивай коррекцию на подходе и снимай после отпускания. Слишком далёкую цель отклони до старта, иначе рука вытянется. В момент передачи сохрани мировое положение предмета при смене опоры. Проверь контакт сбоку и из глаз игрока, особенно у края экрана.
+Author repeatable wrist/hand arcs as short Blender clips; on variable reach distances, blend IK gently toward the grip point during approach and release after drop-off. Reject out-of-range targets before launch so arms never over-stretch. Preserve world-space transform during hand-to-world reparenting. Verify contact both from the side and eye-level camera, especially near screen edges.
 
-Раздели три источника движения. Ведущий жест может идти по клипу. Когда игрок сам тянет рычаг, его положение следует за вводом в пределах хода. Запаздывание оставь для свободной детали вроде ремешка. У жёсткой рукояти картинка и фактическое положение обязаны совпадать. Для мягкой игрушки, как в [сцене в подвале, 1:02:37](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=3757s), попробуй деформацию под пальцами и возврат силуэта при отпускании. Не сжимай вместе с ней ладонь и всё предплечье.
+Separate three motion drivers: keyframed clip for the main gesture, direct input-driven travel for player-pulled levers (rigid handle visuals must match logical state), and damped lag only for loose straps/tassels. For soft plush items (as in [*Scawy Game* cellar clip, 1:02:37](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=3757s)), deform the toy beneath the fingers and restore its silhouette on release without squishing the hand or forearm.
 
-**Проверка на обрыв.** Отойди до контакта. Порция должна остаться у игрока, резерв освобождается. Отойди после контакта. Порция уже у получателя. Резко переведи прицел между целями. Награду получает только согласованная цель. Двойной ввод, пропуск реакции и загрузка не повторяют выдачу. Если при восстановлении нужен итог, читай состояние задания, а не последний кадр клипа.
+**Abort and edge-case checks**: step back before contact (portion stays with player, reservation freed); step back after contact (portion belongs to recipient); whip aim rapidly between targets (only the locked target receives reward); double-tap, skip animation, or reload (never duplicate awards - drive completion from task state, never the final clip frame).
 
-См. [[Character Presence and Microanimations]], [[Animation Clip Compression Retargeting and State Machines]] и [[Interaction Depth and Systemic Object Design]].
+See [[Character Presence and Microanimations]], [[Animation Clip Compression Retargeting and State Machines]], and [[Interaction Depth and Systemic Object Design]].

@@ -5,43 +5,43 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Опиши первое и второе наблюдение игрока. Проверь общий кадр, путь подхода, открытый UI и вид после действия.
-- Отдели ошибки света и ритма от нехватки деталей. Случайный контраст не должен выдавать скрытый объект.
+- Record the player's first and second visual reads; inspect the wide frame, approach route, active HUD/menus, and post-action state.
+- Separate lighting and rhythm flaws from missing prop density; never let accidental contrast give away a hidden object.
 <!-- tldr:end -->
 
 # Visual Storytelling and Composition QA
 
-## Проверка без контекста | Blind reading
+## Blind Reading Without Context
 
-Покажи кадр без подписи и объяснений. Попроси назвать место, что здесь произошло и куда хочется идти. Запиши ответы до предъявления референсов. При отсутствии наблюдателя обозначь собственный вывод как гипотезу. Скрытый секрет может не читаться с порога, но обязательная цель требует способа обнаружения.
+Show a frame without captions or commentary. Ask a viewer to name the location, what happened there, and where they want to go next. Log answers before sharing references. Without an external viewer, label your own read strictly as a hypothesis. Secrets may stay subtle from the threshold, but required objectives need a discoverable cue.
 
-## Три масштаба | Composition
+## Three Scales of Composition
 
-- Маленькая копия и силуэт. Где самая сильная граница яркости? Уменьши случайный контраст и мелкий шум вокруг конкурирующих объектов.
-- Игровая камера. Пройди оба направления, проверь перекрытия, перспективу, фон за действием, ведущие линии, обрезанные края и конкуренцию HUD с подсказками.
-- Крупный план. Сопоставь потёртости с местом контакта, высоту следов с действующим лицом, геометрию и тени с источником света. Проверь перемещаемый предмет рядом со статическим до и после движения.
-- Пространственный контраст и границы кадра: решай 3D-читаемость, зоны покоя (`70/30`) и физические просветы по всему пространству, а 2D-композицию применяй на фиксированных входах и порогах. См. [[Environment Set Dressing Cluttering and Relational Scene Layout]].
+- **Thumbnail and silhouette**: find the strongest luminance edge; dial back accidental contrast and high-frequency noise around competing props.
+- **Gameplay camera**: walk both directions; check occlusion, perspective, background separation behind interactables, leading lines, cropped edges, and whether open HUD/menus block world cues.
+- **Close-up**: match wear to real touch zones, trail heights to the actor's scale, and shadow direction to visible sources. Inspect movable props beside static anchors before and after interaction.
+- **3D contrast vs 2D framing**: solve spatial readability, calm rest zones (`70/30` heuristic), and clear sightlines across the walkable volume; apply 2D framing rules at fixed entries and thresholds. See [[Environment Set Dressing Cluttering and Relational Scene Layout]].
 
-## Технический чек в Unity 6 | Capture Setup
+## Unity 6 Capture Setup
 
-- Снимай кадры в Play Mode при реальном игровом разрешении (включая `1280x800` для Steam Deck и целевой аспект), без редакторских гизмо, выделений и сглаживания временного дебаг-света.
-- Отдельно проверь обе стороны ключевого коридора, кадр в оттенках серого (быстрый тест иерархии яркости) и кадр с открытым HUD, чтобы убедиться, что интерфейс не закрывает ведущую линию или интерактивный объект.
-- Если в сцене работает адаптивная экспозиция, постобработка или туман, фиксируй точку и время выдержки перед сравнением до/после; иначе разница кадра будет случайной.
+- Capture Play Mode frames at real output resolution (including `1280x800` for Steam Deck and target aspect ratios), hiding Editor gizmos, selection outlines, and temporary debug lights.
+- Check both directions down key corridors, a grayscale frame (fast luminance-hierarchy test), and a frame with active HUD/menus to confirm UI does not hide leading lines or focal interactables.
+- Lock camera position and exposure timing before before/after captures whenever adaptive exposure, post-processing, or animated fog runs.
 
-## Типовые ошибки | Failure Modes
+## Common Failure Modes
 
-- Случайный фокус: самая яркая точка кадра попадает на декоративную лампу, блестящий край или логотип вместо цели маршрута.
-- Нарушение контраста на движущихся объектах: ключевой силуэт сливается с шумным фоном при повороте камеры или при включённом дожде/пыли.
-- Компенсация плохой композиции маркерами: стрелка или яркая обводка добавлена до проверки света, силуэта и перекрытий.
+- **Accidental focal steal**: the brightest pixel hits a decorative lamp, shiny rim, or logo instead of the route objective.
+- **Moving-object contrast loss**: key silhouettes vanish into noisy backgrounds during camera turns, rain, or dust.
+- **Marker band-aids**: adding arrows or bright outlines before fixing lighting, silhouette, or occlusion.
 
-Для окружения см. [[Blender Scene Benchmarks and Visual Decisions]]. До компоновки выбери одну схожую задачу. При слепой оценке отложи чтение примеров до фиксации наблюдений.
+For environment staging references, see [[Blender Scene Benchmarks and Visual Decisions]]. Pick one comparable visual problem before blocking out, and defer reading benchmark breakdowns until after logging blind observations.
 
-## Кейс и повторная съёмка | Recapture
+## Case Check and Recapture
 
-Игрок должен сначала увидеть работающий монитор, затем замечать мокрые следы, ведущие от него к лифту. Если первым замечает яркую лампу над пустым стулом, сравни вариант с меньшим бликом и другим положением лампы. Не добавляй стрелку до проверки композиции. С открытым меню повтори осмотр без второстепенных плашек и градиентов.
+Suppose players should spot the live monitor first, then notice wet footprints leading to the elevator. If a bright lamp over an empty chair steals focus first, test dimming its specular glare and adjusting placement before adding arrows. Re-check with menus and HUD open to confirm active panels, fills, and accents do not obscure focal sightlines or compete with world cues.
 
-В журнале оставь точку камеры, намерение, фактическое наблюдение, изменение и новый кадр. Подключи [[Visual Fidelity and Reference Comparison]] и [[Visual Identity and Aesthetic Boards]].
+Log camera transform, intent, observed read, change made, and recapture frame. Pair with [[Visual Fidelity and Reference Comparison]] and [[Visual Identity and Aesthetic Boards]].
 
-**Примеры XKoster** · [Разбор композиции сцены, 1:39:46](https://youtu.be/h1xl0lxzE4s?t=5986) · [Контраст подвижных объектов](https://www.youtube.com/shorts/WxUA6SRWyQ4) · [Подход к месту](https://www.youtube.com/shorts/5hzVJAaysxE)
+**XKoster Examples** · [Разбор композиции сцены, 1:39:46](https://youtu.be/h1xl0lxzE4s?t=5986) · [Контраст подвижных объектов](https://www.youtube.com/shorts/WxUA6SRWyQ4) · [Подход к месту](https://www.youtube.com/shorts/5hzVJAaysxE)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+The workflow and checks above are adapted for UnityArtVault. Links point to author observations rather than Unity specifications.

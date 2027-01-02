@@ -7,7 +7,7 @@ status: verified
 <!-- tldr:start -->
 - Scope `<= 6 word` inline prompts, `<= 3-4 HUD clusters`, and `3-Click Settings` as **action and narrative UX targets**; dense systemic genres (4X, strategy, CRPG, deckbuilders) legitimately use richer HUDs, tooltips, and multi-sentence rules boxes.
 - Follow Celia Hodent's working-memory cap (~3-4 chunks) and the 4-beat onboarding loop (Safe Intro -> Guided Practice -> Combined Twist -> Mastery Test), choosing deliberately among Diegetic (`диегетический`), Spatial, Meta, and Non-Diegetic UI layers.
-- Xkoster's 18-Games teardown (`cZh5YN0qjx8`, `N = 26` builds) found **54% failed first-60s onboarding or affordances** and **42% suffered UI clutter/tiny fonts/forced CRT** - never kill players in 3-5 s before teaching controls, and never bury core verbs in vanishing text.
+- Xkoster's 18-Games teardown (`cZh5YN0qjx8`, `N = 26` builds) found **54% failed first-60s onboarding or affordances** and **42% suffered UI clutter/tiny fonts/forced CRT** - avoid confusing or slow-recovery instant deaths in `3-5 s` before controls are readable (exempting high-lethality instant-respawn twitch/arcade games where `< 0.5 s` retry teaches timing), and never bury core verbs in vanishing text.
 - Enforce the **Golden Rule of In-Game Text**: meaningless filler or generic LLM chatter trains players to skip ALL text - every single line must carry character, lore, mechanics, or genuine humor.
 <!-- tldr:end -->
 
@@ -58,7 +58,7 @@ Design early spaces to teach mechanics through play (see [[Level Design Metrics 
 Grounded in Xkoster's live *18-in-180* marathon (`cZh5YN0qjx8`, `N = 26` submitted builds; 1 of 3 marathon streams had captions; see [[Playtesting Critique and 18-Games Failure Taxonomy]]):
 
 - **First 60 seconds and zero instant death (`54%`, `14/26` builds)**:
-  - Never kill players in `3-5 s` before they learn controls (`#1 Save Black Cat` bounced in 6 seconds!).
+  - Avoid confusing, unfair, or slow-recovery deaths in `3-5 s` before players can read controls (`#1 Save Black Cat` bounced in 6 seconds!). **Genre exception**: intentional high-lethality instant-respawn twitch/arcade/precision games (*Hotline Miami*, *Super Meat Boy*, *Super Hexagon*, *Geometry Dash*) are exempt when sub-second (`< 0.5 s`) frictionless restart makes failure teach cause-and-effect directly.
   - Never bury the core verb behind boring 5-minute exposition dumps (`#26`) or slow unrelated platforming intros before an FPS (`#21`).
   - Never flash **vanishing tutorial popups** without time-freeze or replayable tutorial access (`#6 Backwat` cut 48 steps to 3 disappearing prompts that required wiping the save to reread).
 - **Bucket vs sieve churn (`nvCqoMoFdfc`, `[01:50:04]`)**: Losing `80%-90%` of players in the first 10 minutes destroys word-of-mouth regardless of how clever minute 40 is.
@@ -81,7 +81,7 @@ Grounded in Xkoster's live *18-in-180* marathon (`cZh5YN0qjx8`, `N = 26` submitt
 
 ## Checklist
 
-- [ ] Action/narrative New Game reaches meaningful player input in `<= 30-60 s` with zero 3-5 s instant-death traps.
+- [ ] Action/narrative New Game reaches meaningful player input in `<= 30-60 s` without confusing 3-5 s instant-death traps (or uses `< 0.5 s` instant respawn when lethality is the core teaching loop).
 - [ ] Core verbs teach via Safe Intro -> Guided Practice -> Twist -> Mastery, using skippable/recallable non-blocking popups (never disappearing-once text).
 - [ ] Prompt/cluster density matches genre (`<= 6 words` & `<= 3-4 clusters` for action/narrative; cleanly organized scannable panels/tooltips for 4X/strategy/CRPG/deckbuilders).
 - [ ] Every stake is unmistakable: HP, currency, spins/win condition, active Continue buttons, and shooter crosshairs visible; zero debug-log spam or graph-paper text backdrops.

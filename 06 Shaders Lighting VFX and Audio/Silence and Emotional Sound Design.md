@@ -5,43 +5,43 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Пауза становится заметной, когда игрок успел запомнить привычный звук. Выбери исчезающий слой и момент возвращения.
-- Оставь важные сигналы, возможность действовать и альтернативный способ заметить изменение.
+- Silence lands only after the player internalizes a familiar baseline sound; define which layer drops out and what triggers its return.
+- Preserve critical cues, player agency, and a non-audio indicator when a missing sound communicates world state.
 <!-- tldr:end -->
 
 # Silence and Emotional Sound Design
 
-## Партитура эпизода | Cue sheet
+## Episode Cue Sheet
 
-Разметь последовательность по событиям, чтобы игрок мог менять темп. Определи, кто запускает, завершает и может прервать каждый звук. Если музыка есть, сформулируй её задачу и условие выхода.
+Map sequences by event state rather than rigid timestamps so players can move at their own pace. Record what starts, ends, and interrupts each sound. When music is used, state its role and exit condition clearly.
 
-| Этап | Что меняется | Что остаётся |
+| Phase | What Changes | What Remains |
 | --- | --- | --- |
-| Привыкание | Вентилятор слышен на каждом этаже | Шаги и реакции кнопок |
-| Нарушение | На одном этаже вентилятор внезапно замолкает | Скрип обуви, тихое дыхание |
-| Ожидание | Появляется одиночный звук за шахтой | Возможность подойти или уйти |
-| Разрешение | После включения щитка гул возвращается | Сигнал, подтверждающий питание |
+| Baseline | Ventilation hums consistently on each floor | Footsteps and button responses |
+| Disruption | On one floor, the fan abruptly cuts out | Shoe scuffs, faint breathing |
+| Anticipation | A single isolated cue sounds behind the shaft | Freedom to approach or retreat |
+| Resolution | Flipping the breaker restores the hum | Power confirmation cue |
 
-## Условия и повтор | Interruptions
+## Interruptions and Replay Safety
 
-Не выключай общий звук игры ради паузы. Учти диалог, меню, снижение громкости музыки, уход из зоны до кульминации, возврат и сохранение в середине эпизода. Одноразовое событие не должно повторяться на каждом шаге у границы. Не усиливай внезапность резким скачком громкости. Если выключение вентиляции влияет на прохождение, покажи ещё и остановку лопастей или индикатор.
+Never mute global game audio to stage a dramatic pause. Account for dialogue, pause menus, music ducking, leaving the zone early, returning, and mid-episode save/load. One-shot drops must not re-fire every time a player steps back and forth over a trigger edge. Avoid cheap volume spikes after silence. When a silent fan affects puzzle progression, pair it with stopped blades or a status indicator.
 
-## Реализация в Unity 6 | Audio Mixer Hooks
+## Unity 6 Implementation (Audio Mixer Hooks)
 
-- Вынеси фоновый слой (`Ambience`), шаги/реакции (`SFX`), голос (`Voice`) и музыку (`Music`) в разные группы `AudioMixer`, чтобы пауза затрагивала только нужный слой, а не общий `AudioListener.volume`.
-- Для исчезновения и возврата привычного гула используй плавные `TransitionTo` или контролируемый fade (десятки или сотни миллисекунд), чтобы избежать щелчка на границе сэмпла и ложного ощущения зависания.
-- При сохранении и повторной загрузке в середине напряжённого эпизода восстанавливай текущее состояние микшера и одноразовые триггеры, чтобы пауза не сбрасывалась скачком.
+- Route `Ambience`, `SFX`, `Voice`, and `Music` into separate `AudioMixer` groups so quiet beats duck only the intended bed rather than zeroing `AudioListener.volume`.
+- Use smooth `TransitionTo` snapshots or controlled fades (tens to hundreds of milliseconds) to prevent waveform clicks or false "audio crashed" impressions.
+- Persist active mixer snapshot and one-shot trigger flags in save data so mid-tension reloads restore the exact audio state cleanly.
 
-## Типовые ошибки | Failure Modes
+## Common Failure Modes
 
-- Абсолютная тишина без якоря: игрок решает, что пропал звук или сломался драйвер, и открывает меню настроек вместо погружения.
-- Повтор триггера на границе зоны: шаг туда-сюда перезапускает одноразовое выключение вентиляции и ломает момент.
-- Резкий скачок громкости после тишины как дешёвый приём испуга; это портит комфорт, нарушает доступность и маскирует слабую режиссуру сцены.
+- Total unanchored silence: players assume audio broke and open Settings instead of feeling tension.
+- Trigger spam on zone borders: stepping back and forth replays a one-shot cutout and ruins pacing.
+- Cheap ear-piercing jump-scare spikes after silence: harms comfort and accessibility while masking weak staging.
 
-## Сравнение | Listening variants
+## Listening Variants Comparison
 
-На одном маршруте сравни окружение без музыки, вариант с музыкальным сопровождением при наличии разрешённого материала и вариант с запланированной паузой. Спроси, когда захотелось остановиться, какой звук пропал и куда игрок посмотрел. Если участник принял паузу за поломку аудио, оставь тихий ориентир и проверь снова. См. [[Environmental Audio and Soundscapes]] и [[Psychological Horror and Tension Design]].
+On one test route, compare ambience without music, ambience with cleared music, and ambience with the planned silence beat. Ask testers when they paused, what disappeared, and where they looked. If testers mistake the pause for an audio bug, leave a quiet room-tone anchor and re-test. See [[Environmental Audio and Soundscapes]] and [[Psychological Horror and Tension Design]].
 
-**Примеры XKoster** · [Повторяющийся фон, 4:44:16](https://youtu.be/cZh5YN0qjx8?t=17056) · [Влияние звука на сцену, 1:24:27](https://youtu.be/2WEPJV0AIYA?t=5067)
+**XKoster Examples** · [Повторяющийся фон, 4:44:16](https://youtu.be/cZh5YN0qjx8?t=17056) · [Влияние звука на сцену, 1:24:27](https://youtu.be/2WEPJV0AIYA?t=5067)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+The workflow and checks above are adapted for UnityArtVault. Links point to author observations rather than Unity specifications.

@@ -6,7 +6,7 @@ status: verified
 
 <!-- tldr:start -->
 - Publishers are risk-sharing capital plus slot-constrained amplifiers ("firewood on an already burning fire"), NOT miracle hit-makers: typical indie budgets run `$10k-$300k` (`>$150k-$200k` hard to recoup), standard revshare is `30%-50%`, and Skystone targets `3x-4x` Year-1 net ROI.
-- NEVER sign a `30%` revshare deal for "$0 funding / marketing only" (scam filter), never burn Steam Announce or Next Fest before pitching, and remember `$10k` asks often fail publisher slot opportunity cost (`4-6` slots/yr).
+- Reject cashless `30%` revshare pitches for "marketing only" **with `$0` dev funding and no itemized spend or contractual deliverables** (scam filter; evaluate contracted spend/porting/distribution deals with a lawyer), never burn Steam Announce or Next Fest before pitching, and remember `$10k` asks often fail publisher slot opportunity cost (`4-6` slots/yr).
 - Run simultaneous batch outreach (`~1 in 15` cold human reply rate) with an F-scannable deck (hook, team, USD cash ask + services wanted without marketing/QA guesses, post-2021 comps, roadmap, playable build) and demand the publisher pitch YOU back.
 - Model unit economics honestly after Steam's 30% cut, refunds, VAT/taxes, and regional shares (~50% EN, ~30% US, ~3% RU; speaker-cited 2024 estimates), and hire a lawyer before signing IP, recoup, or termination clauses.
 <!-- tldr:end -->
@@ -41,7 +41,7 @@ Remember the **Rami Ismail pitch rule**: pitch the wild dream vision publisher c
 | `$10k` small-ask slot fallacy | Small publishers carry only **4-6 slots/yr**; earning $20k on $10k fails inflation and opportunity cost. | [i4DFelpBalk](https://youtu.be/i4DFelpBalk) `[00:55:02]-[01:00:00]` |
 | Burned marketing bullets | Launching Steam Announce, Demo, or **Next Fest** before pitching kills pre-launch leverage. | [jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[03:25:01]`, `[03:50:01]` |
 | Bad / prettier comps | Avoid pre-2021 hits, RU-only hits, or prettier games (*Inscryption* next to MS-Paint cards). | [edT-CJRi9hA](https://youtu.be/edT-CJRi9hA) `[02:00:00]`, [i4DFelpBalk](https://youtu.be/i4DFelpBalk) `[02:35:03]` |
-| Pure puzzle (no narrative wrapper) | Unmarketable, linear content cost, low ceiling (Inner Pocket rejects outright). | [i4DFelpBalk](https://youtu.be/i4DFelpBalk) `[01:35:01]` |
+| Pure puzzle (no narrative wrapper) | Harder pitch for *some* indie publishers (Inner Pocket rejects outright); requires strong visual hook, systemic elegance, or viral mechanic to clear higher differentiation bar (cf. *Baba Is You*, *The Witness*, *Suika Game*, *Dorfromantik*) | [i4DFelpBalk](https://youtu.be/i4DFelpBalk) `[01:35:01]` |
 | Feature bloat / `"GD if needed"` | Combining Palworld + airship + voxel mining + co-op signals zero scoping discipline. | [i4DFelpBalk](https://youtu.be/i4DFelpBalk) `[01:50:00]` |
 | Weak demo median / tiny `N` | `<30 min` median (do not showcase); `<20 min` broken core; `N = 350` too small (target `N >= 1,000`). | [jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[00:20:04]`, [i4DFelpBalk](https://youtu.be/i4DFelpBalk) `[00:50:00]` |
 | Blurry TA / defensive call #1 | "Ages 14-45" (= Lego 0-98 joke); defensiveness on call #1 or fake FOMO kills deals instantly. | [jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[00:25:02]`, [i4DFelpBalk](https://youtu.be/i4DFelpBalk) `[01:25:00]`, `[02:10:00]` |
@@ -117,19 +117,19 @@ Max Breakeven CPW = Net per Sale x Wishlist-to-Purchase Conversion Rate
 
 ### Marketing-to-Dev Ratios & Platform Realism
 - **PC indie baseline**: ~**2 dev : 1 marketing** (`50%` of dev; *Dead Weight* total `~10M-14M RUB`, `~$2k/mo` ad spend; [z_mz3VvpIsg](https://youtu.be/z_mz3VvpIsg) `[00:35:03]`, `[00:55:01]`).
-- **AAA / mobile UA**: **`5x-10x` up to `20x` dev** ([0gM6ukYYTOI](https://youtu.be/0gM6ukYYTOI) `[01:10:00]`). Mobile carries `<1%` hit rate and `$500k+/mo` UA - avoid indie mobile traps ([jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[03:10:00]`; [wH87aodZl9A](https://youtu.be/wH87aodZl9A) `[01:35:00]`).
+- **PC-first note on UA ratios**: For mobile- or console-first studios, model platform-native UA, retention, and subscription economics directly rather than applying PC Steam benchmarks. On indie PC budgets, mobile carries `<1%` hit rate and `$500k+/mo` UA ([jEFzuT2wx4A](https://youtu.be/jEFzuT2wx4A) `[03:10:00]`; [wH87aodZl9A](https://youtu.be/wH87aodZl9A) `[01:35:00]`).
 - **Cashflow shape**: lumpy (`0 -> advance -> launch spike -> tail/0`). Set up cross-border legal entity/bank logistics early if receiving Western publisher payouts from restricted jurisdictions ([z_mz3VvpIsg](https://youtu.be/z_mz3VvpIsg) `[01:50:01]`).
 
 Pair deal prep with [[Steam Store Page Capsules Next Fest and Indie Marketing]], [[Idea Validation Hooks and Rapid Prototyping]], [[Indie Production Discipline Warmup and Finishing Games]], and [[Playtesting Critique and 18-Games Failure Taxonomy]].
 
 ## Common Mistakes
 
-- Signing a `30%` revshare deal for `$0` dev funding ("marketing only") or ignoring IP, recoup, and termination legal review.
+- Signing a `30%` revshare deal for `$0` dev funding and no itemized spend/contractual deliverables ("press Publish for 30%"), or ignoring IP, recoup, and termination legal review.
 - Pitching untextured blockouts ("trust me bro"), omitting the USD cash ask, guessing QA/marketing dollars, or asking only `$10k`.
 - Burning Steam Announce, Demo, or Next Fest before contacting publishers, or emailing targets sequentially instead of in a batch.
 - Using prettier or pre-2021 comps (*Inscryption* next to MS-Paint cards), fake FOMO, or defensive call-1 pushback.
 - Paying `$0.66/WL` on a `$10` game at `10%` conversion without running `Net_per_Sale x Conv_Rate` after Steam cut, VAT, returns, and taxes.
-- Pricing solely for RU/CIS or chasing mobile/Switch ports before proving PC Steam traction.
+- Pricing solely for RU/CIS when targeting global PC Steam, or chasing opportunistic mobile/Switch ports without modeling platform-native UA and proven traction first.
 
 ## Checklist
 
@@ -137,7 +137,7 @@ Pair deal prep with [[Steam Store Page Capsules Next Fest and Indie Marketing]],
 - [ ] Built 5 minutes / 3 final-quality frames and playable build BEFORE pitching (zero AI tells or prettified mismatched comps).
 - [ ] Marketing bullets preserved (Announce, Demo, Next Fest) unless demo metrics (`N >= 1,000`, `>=30m` median) crush benchmarks.
 - [ ] Genre-matched publisher list built from Steam comps; batch outreach sent inside one coordinated 1-1.5 month window.
-- [ ] Deal checked against scam filters (`$0`-funding 30% auto-reject, pre-pay vs post-pay milestones, IP valuation, lawyer review).
+- [ ] Deal checked against scam filters (reject `$0`-funding `30%` revshare pitches with **no itemized spend or verifiable deliverables**; verify pre-pay vs post-pay milestones, IP valuation, and lawyer review).
 - [ ] Unit economics sheet verified: `CPW < Net_per_Sale x Conv_Rate` after Steam 30% cut, VAT/refunds, taxes, and regional pricing split.
 
 ## Verified Primary References

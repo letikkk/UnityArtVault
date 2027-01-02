@@ -2,14 +2,16 @@
 
 Read this playbook before creating or auditing menus, HUDs, diegetic computers/terminals, settings screens, accessibility features, or localized UI. Pair with skill `unity-ui-ux`.
 
-## 1. Reference-Driven Layout and Anti-Decoration Rules
+## 1. Visual-Language-First UI and Anti-Slop Guardrails
 
-- Start from the project's visual language and a readable layout with open space. For a named reference look, open real screenshots across multiple states and extract layout, type hierarchy, density, borders, icons, motion, and navigation. Avoid unsupported generic cards, glassmorphism, neon, or oversized padding.
-- **No habitual yellow, amber, gold, or cream cast.** Verify neutral samples and isolate scene lighting/post-processing from UI tint. A reference-supported warm palette, contrast backing, or focus ring is valid when justified in the Art Bible. See [[Color Psychology and Palette Design]].
-- **Monochrome-first system UI (Voices of the Void rule).** Default menus, pause, settings, HUD, inventory, maps, subtitles, and toasts to strictly monochrome white and neutral gray text (`R == G == B`) on transparent or neutral translucent black backing (`0px` corners). Never invent 5-7 competing rainbow accents. Reserve a restrained red strictly for critical danger, chase, error, low-resource, or alert states. Confine color fills to in-world diegetic software (radar, PC, mail, phone).
-- **No stacked opaque fills + gradients + strokes (UIStroke look) on every element.** Build hierarchy with spacing, typography, and alignment first; preserve contrast and purposeful interactive fields.
-- For USS stylesheets, run the optional candidate scanner (manual visual check still required):
+- **Visual-Language-First UI Principle.** Derive UI palette, shape language (corner radii, borders, elevation), typography, and density directly from the target game's genre, tone, and Art Bible. Bright stylized, cozy, fantasy parchment, sci-fi, arcade, and RPG UIs may freely use intentional color palettes, warm tones, rounded shapes, illustrated panels, and multi-state semantic tokens.
+- For a named reference look, open real screenshots across multiple states and extract layout, type hierarchy, density, borders, icons, motion, and navigation. Avoid unmotivated generic SaaS card stacks, glassmorphism, neon, or oversized padding that fight the Art Bible.
+- **Anti-slop guardrail (all genres).** Prevent uncoordinated rainbow-accent clutter (5-7 competing hues with no semantic role), unreadable contrast, and unmotivated stacked opaque fills + gradients + strokes (`UIStroke` bloat) on every row. Limit active semantic accents per screen, build hierarchy through spacing, typography, and alignment first, and prove `>= 4.5:1` text contrast plus non-color state redundancy (shape, icon, value contrast, or label).
+- **Optional Preset: Voices of the Void monochrome minimal HUD.** Use monochrome white/neutral gray text (`R == G == B`) on transparent or translucent black backing (`0px` corners), critical-only red accents, and color confined to in-world diegetic software strictly when the Art Bible calls for a grounded minimalist horror, sim, tactical, or VotV-inspired interface. Do NOT enforce it as a universal default.
+- **Unintended Warm/Amber AI-Cast Diagnostics.** Isolate accidental LLM warm/yellow/amber/cream defaults or uncalibrated post-FX bleed from intentional warm, sunlit, terracotta, parchment, gold, or amber-CRT Art Bible palettes. Check neutral control swatches when neutrality is intended, and verify `>= 4.5:1` text contrast on warm themes. See [[Color Psychology and Palette Design]].
+- For USS stylesheets, you can run the optional **read-only candidate inventory** (manual visual review required, NEVER a pass/fail gate):
   `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/ui_style_audit.py" "Assets/UI/Screen.uss"`
+  Expect reviewable hits on `:focus` / `:focus-visible` accessibility borders, icon sprite `background-image` rules, and deliberate Art Bible warm hues; NEVER delete accessible focus rings or intentional palettes just to clear scanner counts.
 - Fix unjustified repeated decoration at the shared style source rather than per widget.
 
 ## 2. Single-Screen State & Motion Gate
@@ -21,9 +23,9 @@ Read this playbook before creating or auditing menus, HUDs, diegetic computers/t
 
 ## 3. Diegetic Devices, Onboarding, and Accessibility
 
-- Diegetic computers, terminals, and interactive devices must perform real tasks with persistent state outside the window, clear cancellation, error recovery, world consequences, save/load parity, input focus handling, and clean exit. Match the hardware and OS era to the setting (for example, retro Windows XP / Windows 2000 Classic beveled windows and keypad LCD phones in 2000s settings instead of modern flat Windows 10 or rounded iOS chrome). See [[Diegetic Computers, Operating Systems and Interactive Devices]].
-- Teach through playable first-60s interactions without text walls; tie adaptive hints to observed player difficulty rather than eager spoilers. See [[Player Onboarding FTUE Diegetic Feedback and HUD Clarity]] and [[Invisible Tutorials and Adaptive Hints]].
-- Target `WCAG 2.2` / `XAG` legibility (including `>= 12 px` recommended at `1280x800` Steam Deck; `>= 4.5:1` text contrast), screen-reader hooks (`UnityEngine.Accessibility`), remappable input, and a **mandatory CRT / scanline / flash / motion-bob OFF toggle** when retro effects exist. See [[Game Accessibility WCAG XAG and Unity Accessibility Module]].
+- Diegetic computers, terminals, and interactive devices must perform real tasks with persistent state outside the window, clear cancellation, error recovery, world consequences, save/load parity, input focus handling, and clean exit. **Scope era-matching OS/hardware rules strictly to settings that use them**: 1980s CRT terminals, 2000s beveled Windows XP / Windows 2000 Classic windows and keypad LCD phones, contemporary mobile/flat OS chrome, or futuristic holo-slates. See [[Diegetic Computers, Operating Systems and Interactive Devices]].
+- Teach through playable first-60s interactions without text walls, avoiding confusing slow-recovery early deaths (exempting high-lethality instant-respawn twitch/arcade games where `< 0.5 s` retry teaches timing); tie adaptive hints to observed player difficulty rather than eager spoilers. See [[Player Onboarding FTUE Diegetic Feedback and HUD Clarity]] and [[Invisible Tutorials and Adaptive Hints]].
+- Target `WCAG 2.2` / `XAG` legibility (including `>= 12 px` recommended at `1280x800` Steam Deck; `>= 4.5:1` text contrast), screen-reader hooks (`UnityEngine.Accessibility`), remappable input, and an **OFF toggle for CRT / scanline / flash / flicker / motion-bob FX whenever those retro or comfort-sensitive effects exist** (`N/A` if absent). See [[Game Accessibility WCAG XAG and Unity Accessibility Module]].
 
 ## 4. Architecture and Localization
 

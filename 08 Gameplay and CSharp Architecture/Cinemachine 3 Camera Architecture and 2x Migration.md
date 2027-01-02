@@ -6,7 +6,7 @@ status: verified
 
 <!-- tldr:start -->
 - **Never copy Cinemachine 2.x code into Unity 6** (warning: `_upstream/cc-plugin-unity-gamedev` still uses legacy 2.x `CinemachineVirtualCamera` and `using Cinemachine;`). Cinemachine 3 (`3.1.8` on `6000.3` LTS; core package bundled with the Editor in `6000.6+` / `6000.7` LTS) uses `using Unity.Cinemachine;`, `CinemachineCamera`, and drops `m_` field prefixes.
-- Drive gameplay cuts and smooth transitions through `CinemachineBrain` blend curves and `CinemachineCamera.Priority` (or `Enabled` toggles) rather than writing manual camera `Lerp` scripts.
+- Use Cinemachine 3 (`CinemachineBrain` blend curves and `CinemachineCamera.Priority` or `Enabled` toggles) when managing multi-state 3D/2D camera blends, follow/aim damping, target groups, or collision deocclusion; direct lightweight controllers remain valid for simple 1P mouse look, strict pixel-snapped 2D ortho cameras, or custom RTS pan/zoom rigs.
 - Use `CinemachineDeoccluder` (replaces `CinemachineCollider`) to preserve line-of-sight to the player target, and `CinemachineDecollider` when you only need to push a free camera out of intersecting walls.
 - Trigger combat impact shake and recoil through `CinemachineImpulseSource` + `CinemachineImpulseListener` with a global accessibility scale multiplier rather than jerking `Camera.main.transform` directly.
 <!-- tldr:end -->

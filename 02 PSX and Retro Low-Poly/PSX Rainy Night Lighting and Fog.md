@@ -7,11 +7,13 @@ status: verified
 <!-- tldr:start -->
 - Render into a low-res RenderTexture (480x270 for 16:9 or 320x240 for 4:3) with Point filter, AA Off, and 24-bit depth, displayed via a RawImage.
 - Apply 5-bit (32 levels) or 6-bit (64 levels) RGB quantization with a Bayer 4x4 matrix so fog fades with smooth retro banding instead of mud.
-- Tune Exp2 fog (`#090e18`, density ~0.045) to soften silhouettes at 10 m and reach full opacity by 45-60 m, then set Camera Far Clip to 75 m.
-- Drive spatial storytelling with light temperature zones (5500K cool LED vs 2200K warm sodium vs single flickering tungsten door bulb) and 5-8% lit apartment windows.
+- *Rainy Night Atmospheric Profile*: Tune Exp2 fog (`#090e18`, density ~0.045) to soften silhouettes at 10 m and reach full opacity by 45-60 m, then set Camera Far Clip to 75 m. For bright/daylight PS1 scenes, swap fog and sky to matching daylight blue/pastel haze with a warm sun key.
+- Drive spatial storytelling with intentional light temperature contrast (night urban example: 5500K cool LED vs 2200K warm sodium vs single flickering tungsten door bulb, plus 5-8% lit apartment windows).
 <!-- tldr:end -->
 
 # PSX Rainy Night Lighting and Fog
+
+> **Scope**: This note covers the **Rainy Night Urban / Horror** atmospheric profile inside Pillar 02. The technical pipeline below (low-res `RenderTexture`, Bayer dithering, skybox-matched fog, Far Clip culling) applies equally to **bright daylight, colorful, and stylized PS1 games** - swap `#090e18` fog and sodium/LED lamps for sky-matched pastel/blue distance haze, warm directional sun, and hemisphere bounce.
 
 Night horror fails when everything is either flat pitch-black (player cannot navigate) or evenly bright (zero tension). Fog, low-res dithering, and disciplined light temperatures solve both.
 

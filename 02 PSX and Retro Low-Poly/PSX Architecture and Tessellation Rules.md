@@ -31,17 +31,23 @@ PSX-style shaders snap vertices to a low-resolution grid, interpolate UVs partia
 | Modular Retaining / Fence | Walls, concrete stairs, curbs, railings | 20 - 120 tris/bay | 2.0-3.0 m repeating bay with snapped end pivots |
 | Street Props | Benches, lamps, bins, barriers, boxy cars | 30 - 300 tris | Chunky readable silhouettes, alpha cutouts only where thickness hurts |
 
-## 3. Vertex-Color Weathering (Free Baked Rainy Night AO)
+## 3. Vertex-Color Grounding and Tint (Zero-VRAM Shading)
 
-In Blender, add a vertex color attribute (`Col`, Face Corner / Byte Color) and multiply it onto the albedo in your Unity PS1 shader. Zero extra texture memory, instant grounding:
+In Blender, add a vertex color attribute (`Col`, Face Corner / Byte Color) and multiply it onto the albedo in your Unity PS1 shader. This gives zero-VRAM grounding, AO, and atmospheric tinting matched to your biome and time of day.
 
-| Surface Zone | Height / Location | Recommended Vertex RGB (sRGB 0-1) | Visual Effect |
+**Rainy Night Urban Example** (cool/damp palette):
+
+| Surface Zone | Height / Location | Example Vertex RGB (sRGB 0-1) | Visual Effect |
 | --- | --- | --- | --- |
 | Capillary damp plinth | 0.0 - 0.8 m above ground | `(0.38, 0.42, 0.38)` | Dark wet moss splash anchoring walls to pavement |
 | Under eaves / doorway alcoves | Top overhang, porch ceiling | `(0.45, 0.48, 0.55)` | Cold night ambient occlusion |
 | Retaining wall corners | Inside concave corners | `(0.42, 0.44, 0.50)` | Eliminates glowing seams in dark fog |
 | Open mid-wall | Dry exposed plaster | `(0.90, 0.90, 0.92)` | Preserves full contrast under streetlamps |
 | Roof / parapet sky catch | Upper edges | `(0.95, 0.97, 1.00)` | Subtle cold sky separation against dark indigo fog |
+
+**Daylight / Colorful PS1 Equivalent**: For bright platformers, cozy towns, or sunny adventures, substitute warm sunlit upper edges (e.g., `(1.00, 0.97, 0.90)`), cool sky-bounced shadow bases (`(0.62, 0.68, 0.82)`), and vibrant local tint modulation rather than damp moss or dark indigo.
+
+Verify export color space (`sRGB` byte color for albedo multiply vs `Linear` for shader masks) and confirm vertex shading adds depth without muddying the target palette.
 
 Tip: automate base-rim darkening in Blender Python (`bpy`) by computing vertex height above the local road mesh or `obj.bound_box` bottom Z.
 
@@ -64,7 +70,7 @@ Tip: automate base-rim darkening in Blender Python (`bpy`) by computing vertex h
 
 - [ ] No flat exterior wall, retaining wall, or road quad edge exceeds 3.0-4.0 m.
 - [ ] Hero landmarks include recessed entrances, cornices, and silhouette breaks.
-- [ ] `Col` vertex colors bake damp lower plinth and cold eave/alcove AO.
+- [ ] `Col` vertex colors bake biome-appropriate grounding and alcove AO (e.g., damp plinth + cool eaves for rainy night, or warm-top/cool-base gradients for daylight PS1).
 - [ ] Ground ribbon transitions match stairs/retaining walls without Z-fighting.
 - [ ] Triangle budgets checked against Tier A / B / Prop targets.
 

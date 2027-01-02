@@ -8,7 +8,7 @@ status: verified
 - Aim for fresh (`свежий`) reinterpretation (proven abstract system plus many new ideas or twist) rather than blank-sheet "originality" or lazy reskins stuck at the same coordinate of genre capacity (`ёмкость жанра`).
 - Score every concept on BOTH Outer Emotions (3-second hook, capsule, GIF, 15-second playable fantasy) and Inner Emotions (gameplay and anchor), hitting 2-3 of Pasha's 7 Win Conditions while honoring the Triangle of Weirdness (2 familiar axes, 1 weird).
 - Map solo ideas on Popularity vs True Dev Cost (including health, burnout, and opportunity cost), pass Sakurai's honesty test ("why play this over cheaper hit X?"), and filter out 11-Ideas traps before writing production code.
-- Validate rapidly in a familiar stack (ugly-first in-engine, never Rust or unfamiliar tech for 30-minute tests), audit micro-scope with a live 2:30 points-of-interest timer, and kill weak cores early.
+- Validate rapidly in a fast stack you already know well (ugly-first in-engine; skip unfamiliar heavy stacks for 30-minute tests), audit micro-scope for intentional experiential value, and kill weak cores early.
 <!-- tldr:end -->
 
 # Idea Validation Hooks and Rapid Prototyping
@@ -37,7 +37,7 @@ Reinterpretation = Abstract Proven System + MANY New Ideas
 
 - **Lazy reskin**: swapping *Asteroids* into pink sprites or changing a card skin keeps the game stuck at the exact same coordinate of genre capacity.
 - **Valid reinterpretations of *Vampire Survivors***: *Brotato* (firearms arena and tight shop build feel) and *Megabonk* (3D space, jumping, and in-world unlocks).
-- **Example of exhausted capacity**: 2D platformers trap solo developers because most viable system instances were exhausted decades ago. A 2025 tag-viability table modeled on Chris Zukowski's method (games per tag hitting 100/250/500/1,000 reviews; compiled in Discord and cited by Xkoster) rated **2D platformers as a dead tag** and management simulators as medium ([C7_15hEj1vo](https://youtu.be/C7_15hEj1vo); [UWTk4ljrhYk](https://youtu.be/UWTk4ljrhYk) `[00:50:01]`).
+- **Differentiation threshold example (saturated tags)**: 2D platformers carry high commercial saturation on Steam because many system instances already exist. A 2025 tag-viability table modeled on Chris Zukowski's method (games per tag hitting 100/250/500/1,000 reviews; compiled in Discord and cited by Xkoster) flagged **2D platformers as heavily saturated** (colloquially called a "dead tag") and management simulators as medium ([C7_15hEj1vo](https://youtu.be/C7_15hEj1vo); [UWTk4ljrhYk](https://youtu.be/UWTk4ljrhYk) `[00:50:01]`). Treat this as a **higher differentiation threshold** (requiring standout art, craft, or twist), not a ban against building 2D platformers.
 - **Adding complexity can regress a genre**: bolting manual aiming or extra systems onto *Vampire Survivors* pushes the game *backward* into an older, already-solved niche rather than forward ([1OasTcGh8vk](https://youtu.be/1OasTcGh8vk)).
 
 ### *Slay the Spire* Derivativeness Pyramid (Levels 0-3)
@@ -68,7 +68,7 @@ Xkoster maps candidate concepts on a 2D coordinate grid before committing months
 | Quadrant | Example Anchors | Solo Verdict |
 | --- | --- | --- |
 | Low/medium cost + high activity | *Vampire Survivors*-likes, friendslop co-op, tight incrementals | Highest solo survival odds; watch fast-follower saturation. |
-| High cost + saturated | 2D platformers, *Hollow Knight*-scale metroidvanias `[ASR?]` | Avoid for solo debuts; exhausted capacity and huge animation debt. |
+| High cost + saturated | 2D platformers, *Hollow Knight*-scale metroidvanias `[ASR?]` | High differentiation threshold for solo debuts; needs standout visual/mechanic hook and tight animation scope. |
 | Zero recent releases in genre | Classic RTS examples | Ambiguous signal: either pent-up freed demand OR a dead market with zero buyers. |
 | Off-scale spectacle | *GTA 5*, MMO PvP clones | Non-viable outside AAA capital. |
 
@@ -130,7 +130,7 @@ Across 15 reviewed concepts in `oDXWTMOVvZM` (11 main plus bonus pitches), the s
 | `X + Y + Z` clashing tempos | *PalmSpin* (chess + slots + Russian roulette + *Liar's Bar*); *Lotta* (half-rhythm + farming + alchemy) | Slow tactics kill chaotic party pacing. Commit to half-rhythm or cut it (*Magic Blast* wisely cut deckbuilding). |
 | Impossible solo scope | Solo WoW clone: **37 classes x 16 skills**, 3-faction World PvP ("400 years solo") | Scope to team size and realistic months, not nostalgia memory. |
 | Boring core verb, zero pressure | *The Loopers* (space trash sorting without *Overcooked* chaos); *Sabi* (collect 5 flowers) | Add dread, clumsiness, time pressure, or a clear visible conflict. |
-| Second-wave trend + dead setting | Late *Buckshot*/*Liar's Bar* clones; *Space Bridge* VS-like ("space is worst-selling setting") | Do not chase last year's wave into a weak-converting setting. |
+| Second-wave trend + crowded setting | Late *Buckshot*/*Liar's Bar* clones; generic sci-fi corridor shooters (*Space Bridge* VS-like panel anecdote: `"space is worst-selling setting"`) | Higher differentiation bar required (space hits like *FTL*, *Outer Wilds*, *Lethal Company*, and *Risk of Rain* succeed through standout identity, not generic tropes). |
 | Hidden killer feature | Red Virtual-Boy autobattler (10x10 combo evolution absent from GIFs); *Cat Solitaire* (style only, no combat GIF) | Secrets matter only *after* purchase. Put the killer loop in the first GIF. |
 | Premature silent Steam page | *Sabi* launched silently with **8 followers** | Scrapers mark the game old news and burn the one-shot Announce beat. Relaunch with an actual announce plus Playtest button. |
 | Eye-searing / unstreamable UI | Monochrome red Virtual-Boy palette; heavy silent turn-based crunch | Protects neither player eyes nor streamer entertainment value. |
@@ -188,8 +188,8 @@ Cross-check loop depth in [[Core Loops Systems and Risk-Reward Tuning]], executi
 - [ ] Stacked 2-3 of the 7 Win Conditions and verified the Triangle of Weirdness (2 familiar axes, 1 weird; high drama in realism).
 - [ ] Verified solo/team position on Popularity vs True Dev Cost (including burnout, health, and pixel-art vs 3D labor).
 - [ ] Cleared the 11-Ideas Kill List (no clashing tempos, no hidden killer feature, no premature silent Steam page).
-- [ ] Validated ugly-first in a fast, familiar engine stack with core verb and win/fail condition written upfront.
-- [ ] Ran a 2:30 semantic-load timing audit and an external micro-gate (GIF, Reddit + $15 test, or ~10k/mo itch prototype).
+- [ ] Validated ugly-first in a fast, familiar engine stack (any language/tool where you iterate rapidly) with core verb and win/fail condition written upfront.
+- [ ] For commercial Steam targets, audited pacing/value and ran a cheap external micro-gate matching runtime constraints (GIF, Reddit + $15 test, Steam Playtest, or itch prototype; exempt jams, learning projects, and non-commercial art builds).
 
 ## Verified Primary References
 

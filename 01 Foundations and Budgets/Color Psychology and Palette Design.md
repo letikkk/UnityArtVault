@@ -5,30 +5,37 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Не назначай жёлтый, кремовый или золотой базой интерфейса по привычке. Раздели цвет источника света, материала и самого UI.
-- Привяжи акценты к роли и контексту. Вариант без оттенка служит контрольным образцом, готовая палитра зависит от проекта.
+- Separate unintended warm/yellow cast (calibration or habitual AI-beige drift) from deliberate warm Art Bible palettes (parchment, golden-hour cozy, amber CRT, gold currency).
+- Build UI hierarchy in grayscale value first, then assign role-mapped accents; a monochrome white/gray HUD with critical-only red is one named minimalist preset, not a universal law.
+- Pair every color signal with a redundant non-color cue (shape, icon, label, position) and verify text contrast against real gameplay backgrounds.
 <!-- tldr:end -->
 
 # Color Psychology and Palette Design
 
-## Цвет как сигнал | Palette roles
+## Palette Roles and Value Hierarchy
 
-Задай визуальную цель и проверяемую гипотезу. Если тревогу должен вызывать единственный работающий прибор, проверь, виден ли он до прочтения текста. Одно и то же сочетание может означать уют, опасность или неисправность в разных играх. Для начала сравни распределение светлоты в монохромном варианте и в цвете.
+Define a visual goal and a testable hypothesis before picking hex values. If a single active instrument must draw the eye as an alarm, verify that it stands out before the player reads any label. The same hue pair can signal comfort, danger, or malfunction depending on genre and context. Test luminance distribution in grayscale first, then verify in color.
 
-Разметь фон, основной текст, вторичные подписи, выбор, фокус, предупреждение и недоступность. Приведи образец и состояние для каждой роли. Если предупреждение и обычная ссылка одинаково золотые, выясни, как игрок различит их. Цвет дублируй формой, подписью, положением или значком.
+Map concrete UI and world roles explicitly: background, primary text, secondary label, selection, focus, warning, error, and disabled. Provide a swatch and state sample for each role. If a warning badge and a routine link share the same gold hue, clarify how players distinguish them. Redundantly encode meaning with shape, icon, label, or placement.
 
-## Откуда берётся желтизна | Yellow cast
+## Diagnosing Unintended Yellow Cast vs Deliberate Warm Palettes
 
-1. Определи эталон. Если нет заданного тёплого стиля, начни с нейтральных серых образцов с равными каналами. Не подмешивай янтарный, бежевый или оливковый во все нейтрали. Не подменяй этот шаблон тотальной синевой.
-2. Сравни один и тот же экран на нейтральном фоне и в целевой сцене. Проверь цвет исходной текстуры, общий оттенок родителя, цвет текста, альфа-смешивание и декоративные слои. Если жёлтый есть в самих образцах, исправь общие параметры.
-3. Для экранов внутри мира отдельно проверь свет, материал монитора, цветокоррекцию и наложения камеры. Отключай по одному фактору в тестовом варианте. Сравни белую метку и серую шкалу при одинаковой экспозиции. Не компенсируй дефект всего кадра синим оттенком каждого виджета.
-4. Если тёплый свет идёт от лампы, сохрани локальную мотивацию. Для янтарного терминала по референсу проверь границы эффекта, читаемость и отдельное состояние ошибки. Запиши исключение в Art Bible.
-5. **Правило монохромного базового слоя (без "радужного салата").** Не назначай системному интерфейсу (меню, HUD, инвентарь, субтитры, карточки) несколько разных цветных акцентов одновременно. Начинай с чистого монохрома (белый/серый текст с равными RGB-каналами на прозрачной или черной полупрозрачной подложке). Резервируй красный цвет исключительно под критические события (тревога, погоня, ошибка, лимит, опасный таймер, критический ресурс). Цветные заливки выноси внутрь диегетического ПО в мире (радар, ОС ПК, почта, экран телефона), а не в системные рамки HUD.
+1. Set a neutral control reference. When the Art Bible does not request a warm style, start with equal-channel neutral gray swatches (`R == G == B`) to isolate accidental tinting. Do not inject amber, beige, or olive into every neutral by habit, and do not overcorrect by forcing global blue.
+2. Compare the exact same screen over a neutral backdrop and inside the live scene. Inspect source texture tint, parent element color, text color, alpha blending, and overlay layers. If unintended yellow lives inside the swatches themselves, fix the shared tokens rather than patching widgets individually.
+3. For in-world screens and diegetic UI, separate scene lighting, monitor material tint, color grading, and camera overlays. Toggle one factor at a time in a test capture. Compare a white patch and a gray ramp at identical exposure instead of compensating a frame-wide cast by tinting every widget blue.
+4. Keep deliberate warm direction intentional and Art-Bible justified. Warm palettes (parchment fantasy, terracotta cozy UI, desert gold, golden-hour exteriors, retro amber CRT terminals) are valid first-class palettes when roles are documented, boundaries are controlled, error states remain distinct, and contrast passes WCAG `>= 4.5:1` for normal text (avoid unreadable white-on-yellow or low-contrast beige-on-cream).
 
-## Приёмка | Color review
+## System UI Palette Discipline (Anti-"Rainbow Salad")
 
-Сопоставь исходный и исправленный кадры на тёмном, светлом и пёстром фоне. Перепроверь текст, границы фокуса и читаемость без цвета. При заданной тёплой палитре оцени соответствие эталону. Для контроля поверхностей и эффектов открой [[UI Game Feel and Interaction Feedback]].
+Start with a clear value hierarchy, then assign a disciplined, role-mapped palette derived from the project's Art Bible (typically 1-2 primary brand/interaction accents plus distinct semantic status tokens). Reject uncoordinated multi-hue "rainbow salad" where 5+ saturated accents compete with no assigned role.
 
-**Примеры XKoster** · [Ограниченная палитра](https://www.youtube.com/shorts/8wg4x3E-MW8) · [Выбор эстетики](https://www.youtube.com/shorts/5e20sqP-94o)
+- **Named Minimalist Preset (VotV-Style Monochrome HUD)**: White and equal-channel neutral gray (`R == G == B`) text on transparent or neutral translucent dark backing, sharp `0px` corners, critical-only red accents, and color fills kept inside in-world diegetic software (radar, PC OS, mail, phone). This preset fits minimalist horror, tactical sims, or *Voices of the Void*-inspired interfaces, NOT every game.
+- **Other First-Class Genre Presets**: Fantasy RPGs, cozy indies, stylized shooters, sci-fi HUDs, and casual games legitimately use colored panels, warm parchment, faction hues, and multi-state color coding when roles stay distinct and non-competing.
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+## Color Review and Anti-Slop Gate
+
+Compare baseline and revised captures over dark, bright, and visually busy backgrounds. Re-check text contrast, `:focus` visibility, and legibility in grayscale (without color). For deliberate warm palettes, evaluate fidelity against the approved Art Bible reference swatch rather than forcing neutrality. For surface, border, and motion verification, open [[UI Game Feel and Interaction Feedback]].
+
+**XKoster Examples** · [Ограниченная палитра](https://www.youtube.com/shorts/8wg4x3E-MW8) · [Выбор эстетики](https://www.youtube.com/shorts/5e20sqP-94o)
+
+The workflow and checks above are adapted for UnityArtVault. Links point to author observations rather than Unity specifications.

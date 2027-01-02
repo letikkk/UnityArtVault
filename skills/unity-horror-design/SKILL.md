@@ -17,7 +17,7 @@ Read relevant sections using `--read "Title" "heading"`. Use the following guide
 
 ## Workflow
 
-1. Define the ordinary rule of the space, the breach and a safe way to investigate. Plan anticipation, action and relief. Keep meaningful control and purposeful quiet. Separate fear of a door from confusion about how to use it.
-2. Map each sound to a location, state, transition and fallback for muted play. Coordinate breathing, posture and physical details. Respect project audio licensing and recording rules. Do not fetch music.
-3. Test whether the scene still works without a sting or score. Verify approach, retreat, waiting, re-entry and repeat after failure. Keep danger cues accessible with captions, disabled shake and reduced flashes.
-4. Capture the route, the source of the cue, what was heard and what could actually be done. Flag absent audio evidence. Adjust the cue before increasing intensity.
+1. Match horror structure to the sub-genre: for liminal/anomaly horror, define the ordinary rule of the space, the breach, and a safe way to investigate; for survival, stealth/chase, cosmic, or gothic horror, plan resource pressure, vulnerability, sightlines, anticipation, escalation, and release. Separate fear of what waits behind a door from confusion about how to open it.
+2. Treat silence and grounded environmental room tone as primary tension levers, using music deliberately and sparingly rather than drowning dread in nonstop generic loops. Map each sound to a location, state, transition, and muted-play fallback. Respect project audio licensing rules; fetch or integrate cleared, license-verified sparse drones, ambient beds, diegetic music sources, or themes when they match the horror direction or user request.
+3. Test the scene with music muted to verify spatial audio, pacing, and environmental cues carry dread on their own. Verify approach, retreat, waiting, re-entry, and respectful retry pacing after failure. Keep danger cues accessible with captions, disabled shake, and reduced flashes.
+4. Capture the route, the source of each cue, what was heard, and what the player could actually do. Flag missing audio evidence explicitly and refine cues before escalating intensity.

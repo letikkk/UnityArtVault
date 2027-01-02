@@ -5,7 +5,7 @@ status: verified
 ---
 
 <!-- tldr:start -->
-- Build game trees and shrubs from low-poly faceted trunks + crossed/bent alpha-cutout branch cards, never modeled leaf-by-leaf geometry.
+- For realistic/semi-realistic and PSX dense foliage, build trees and shrubs from low-poly faceted trunks + crossed/bent alpha-cutout branch cards rather than leaf-by-leaf geometry. Stylized low-poly, cozy, toon, and voxel games may instead use solid faceted/blob/voxel canopy meshes with zero alpha cards to eliminate cutout overdraw.
 - Bend or transfer foliage card vertex normals outward from a bounding sphere (Data Transfer modifier in Blender) so trees shade like soft fluffy volumes instead of dark sharp X-planes.
 - Use Alpha Clipping (Cutout) instead of Alpha Blending for opaque leaf clusters so depth sorting, shadows, and overdraw behave cleanly in URP.
 - Dilate RGB color pixels into transparent alpha background margins before export to eliminate ugly white or black halos around leaves.
@@ -62,15 +62,13 @@ Paint a Linear vertex color mask on foliage before export:
 
 ## Common Mistakes
 
-- Using `Surface Type = Transparent` (Alpha Blend) on tree canopies: causes broken Z-sorting (back leaves draw in front of front leaves!), no shadows, and massive GPU overdraw spikes.
+- Using `Surface Type = Transparent` (Alpha Blend) on tree canopies: causes broken Z-sorting (back leaves draw in front of front leaves!), no shadows, and massive GPU overdraw spikes. Note: if targeting cozy, toon, or voxel styles (*A Short Hike*, *Firewatch*, *Breath of the Wild*, *Unturned*), solid opaque blob/faceted/voxel canopy meshes are a valid zero-overdraw alternative to alpha cards.
 - Letting Unity recalculate normals on imported foliage (`Normals = Calculate`): overwrites carefully transferred canopy sphere normals and brings back flat black X-planes!
 - Drawing massive empty transparent margins around leaf clusters in the UV card: wastes GPU fill rate evaluating discarded transparent pixels. Trim cards tightly around the alpha silhouette.
 
 ## Checklist
 
-- [ ] Transparent leaf backgrounds dilated with matching leaf RGB (zero white/black halo).
-- [ ] Texture `Wrap Mode = Clamp` and `Alpha Clipping = ON` (`Threshold ~0.5`).
-- [ ] Double-sided rendering (`Render Face = Both`) enabled.
+- [ ] For alpha-card foliage: transparent leaf backgrounds dilated with matching leaf RGB (zero white/black halo), `Wrap Mode = Clamp`, `Alpha Clipping = ON` (`Threshold ~0.5`), double-sided enabled, and cards tightly cropped. (For solid stylized/voxel canopies, confirm zero cutout overdraw and matching Art Bible shading.)
 - [ ] Canopy vertex normals transferred outward and imported (`Normals = Import`) in Unity.
 - [ ] Cards tightly cropped around leaf silhouette to minimize overdraw.
 - [ ] Root/base vertices locked (`R = 0`) if shader wind sway is enabled.

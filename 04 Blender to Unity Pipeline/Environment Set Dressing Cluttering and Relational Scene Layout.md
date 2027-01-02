@@ -5,10 +5,10 @@ status: verified
 ---
 
 <!-- tldr:start -->
-- Reserve 65-75% of walkable area as calm Area of Rest (70/30 detail budget, 60/30/10 material/palette split) and concentrate 25-35% into 2-4 asymmetric clusters with varied radii and gaps to avoid both sterile empty floors and "spotted dog" scatter.
-- Build every scene strictly coarse-to-fine in 6 stages (shell/portals -> functional zones -> anchor furniture -> wall fixtures -> secondary clutter/vignettes -> lighting and visual critique) using typed relational constraints (`against_wall`, `on_top_of`, `point_towards`, `clearance_zone`) instead of raw unanchored XYZ coordinates.
-- Group movable props in odd counts (3 or 5) with >= 1.5:1 height contrast and mixed silhouettes, cap generic crates at <= 20-25% of room props, keep built-in furniture flush while rotating movable props +/- 5-25 deg off-grid, and clear walkways (>= 2x character width) and door swing arcs before dressing.
-- Run deterministic geometric checks (`COL`, `OOB` + wall/ceiling attachment raycasts, support `z_gap == 0`, `NAV`, `ACC`) before VLM visual review, and keep geometric attachment distinct from camera-angle legibility per [[Blender Scene Benchmarks and Visual Decisions]].
+- Target 65-75% calm Area of Rest (70/30 detail budget, 60/30/10 material/palette split) as a starting heuristic for grounded spaces, concentrating 25-35% into 2-4 asymmetric clusters with varied radii and gaps.
+- Default to coarse-to-fine 6-stage assembly (shell/portals -> functional zones -> anchor furniture -> wall fixtures -> secondary clutter/vignettes -> lighting and visual critique; simplify to 3 stages for small single-prop vignettes) using typed relational constraints (`against_wall`, `on_top_of`, `point_towards`, `clearance_zone`) instead of raw unanchored XYZ coordinates.
+- Group movable props in odd counts (3 or 5) with >= 1.5:1 height contrast and mixed silhouettes; as default grounded-room heuristics, keep generic crates around <= 20-25% (unless warehouse/cargo architecture), keep built-in furniture flush while rotating movable props +/- 5-25 deg off-grid, and clear walkways (>= 2x character width, except intentional tight horror corridors) and door swing arcs.
+- Run deterministic geometric checks (`COL`, `OOB` + attachment raycasts, support contact matching intended physics, `NAV`, `ACC`) before VLM visual review, and keep geometric attachment distinct from camera-angle legibility per [[Blender Scene Benchmarks and Visual Decisions]].
 <!-- tldr:end -->
 
 # Environment Set Dressing Cluttering and Relational Scene Layout
@@ -22,7 +22,7 @@ Anthony Vaccaro (Principal Environment Artist, Naughty Dog) stresses clumping an
 - **70/30 Detail Budget** ([N-hance Glossary](https://nhance-school.com/tools/glossary/set-dressing)): keep `65-75%` of walkable floor and wall area as low-frequency **Area of Rest** (clean paths, calm wall planes, grouped color fields) and concentrate `25-35%` into `2-4` dense prop clusters.
 - **60/30/10 Material/Palette Split**: `60%` dominant architectural shell, `30%` secondary structure and anchor furniture, `10%` focal high-contrast accents.
 - **Non-uniform cluster rhythm**: vary both cluster footprint radius and gap distance between neighboring clusters along a wall so spacing never reads as periodic noise.
-- **Floor-center rule**: never drop solitary small props (`radius < 0.4 m`) more than `0.6 m` from a wall, corner, or Macro/Meso anchor unless they belong to an authored directional trail or a dedicated central functional island (rug + table/seating/workbench group). Break large open floors with low-frequency traffic scuffs rather than random pebble scatter ([Dmitrii Kislitsin, 80.lv](https://80.lv/articles/3d-environment-artist-on-what-makes-environments-believable)).
+- **Floor-center heuristic**: in grounded habitable interiors, avoid dropping solitary small props (`radius < 0.4 m`) more than `0.6 m` from a wall, corner, or Macro/Meso anchor unless they form an authored trail, a central functional island, or a deliberate focal pedestal (puzzle/museum/pickup centerpiece). Break large open floors with low-frequency traffic scuffs rather than random pebble scatter ([Dmitrii Kislitsin, 80.lv](https://80.lv/articles/3d-environment-artist-on-what-makes-environments-believable)).
 - **Benchmark alignment**: per [[Blender Scene Benchmarks and Visual Decisions]], raw counts of props, boxes, or grass tufts never measure scene quality. Keep intentional breathing gaps on stocked shelves (`W02`, `W03`) and clean negative space around hero silhouettes.
 
 ## 2. Macro-Meso-Micro Hierarchy, Rule of Odds, and Anti-Cloning
@@ -33,14 +33,14 @@ Anthony Vaccaro (Principal Environment Artist, Naughty Dog) stresses clumping an
 - **Bethesda anti-art-fatigue & anti-cloning rules**: Joel Burgess and Nate Purkeypile ([GDC 2013](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html); [Fallout 4 GDC 2016 summary](https://www.quodsoler.com/blog/the-modular-level-design-of-fallout-4)) found players notice repeated clutter faster than repeated architecture in first-person gameplay. Baseline pieces seen `90%` of the time define perceived quality; hero landmarks appear once per area.
   - Never copy-paste identical sub-clusters across rooms.
   - Keep built-in furniture (shelves, counters, cabinets) flush to walls; rotate movable props off the 90-degree grid (`+/- 5-25 deg` yaw jitter for crates/chairs/bins, `0-360 deg` for cylindrical barrels and buckets).
-  - Cap identical generic crates/boxes at `<= 20-25%` of total room props to avoid artificial "cover box feel" ([LDB Cover](https://book.leveldesignbook.com/process/combat/cover.md)).
+  - As a default interior heuristic, cap identical generic crates/boxes around `<= 20-25%` of total room props to avoid artificial "cover box feel" ([LDB Cover](https://book.leveldesignbook.com/process/combat/cover.md)). Exception: warehouses, shipping docks, and storage yards where crate stacks are authentic architecture.
 
 ## 3. Spatial Gravity, Clearance Lanes, and Surface Transitions
 
 Wear and clutter follow physics ("logic of entropy"): water pools in low spots, dust settles on horizontal tops, foot scuffs follow travel paths, and debris gathers in low-velocity dead spaces such as corners, wall-floor seams (`<= 0.5 m` from walls), alcoves, under stairs, and around static anchor bases ([Dmitrii Kislitsin, 80.lv](https://80.lv/articles/3d-environment-artist-on-what-makes-environments-believable)).
 
 Reserve hard no-clutter volumes BEFORE placing any prop ([LDB Metrics](https://book.leveldesignbook.com/process/blockout/metrics.md), [Burgess GDC 2013](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html), [Emilia Schatz, 80.lv](https://80.lv/articles/defining-environment-language-for-video-games/)):
-- **Walkways**: minimum `2x` character width (`1.5-2.0 m` in Unity/Unreal human scale; Unity capsule `1.0 x 1.8 m`, eye height `1.5-1.7 m`). For tight 1P horror overrides vs standard 1P/3P baselines, see `playbooks/05-gameplay-and-architecture.md`.
+- **Walkways**: default heuristic of `2x` character width (`1.5-2.0 m` in Unity/Unreal human scale; Unity capsule `1.0 x 1.8 m`, eye height `1.5-1.7 m`). Intentional claustrophobic horror passages or vents may narrow below `2x` when verified snag-free with the actual player capsule. For tight 1P horror overrides vs standard 1P/3P baselines, see `playbooks/05-gameplay-and-architecture.md`.
 - **Door swing arcs**: clear a quarter-cylinder of radius `door_width + 0.25 m` (`1.2-1.5 m`) on the swing side and `1.0 m` buffer on the non-swing side.
 - **Eye-level sightline corridor (`Y = 1.2 to 2.0 m`)**: keep unobstructed between room entry threshold and primary objective.
 - **Affordance dead-zones & false affordances**: keep walkable slopes `< 30 deg` (avoid ambiguous `30-45 deg` ramps). In cover games, avoid rectilinear props in `0.5-0.9 m` and `1.25-1.75 m` height bands ([LDB Cover](https://book.leveldesignbook.com/process/combat/cover.md)). Never add decorative unusable ladders or props promising mechanics the game does not support.
@@ -64,16 +64,16 @@ Author rooms in two passes: everyday baseline function first, subtle temporal di
 
 | Style Archetype | Rest / Detail Split | Clutter & Readability Rules |
 | --- | --- | --- |
-| Realistic Narrative / Exploration (`01_Realistic_Parody`, `03_VHS_Domestic`) | `60-70%` rest / `30-40%` detail | Dense micro-clutter in exploration pockets, cleaner traversal lanes; code closed vs enterable buildings consistently (for example, heavy ivy = closed building). |
+| Realistic Narrative / Exploration (grounded PBR / VHS domestic) | `60-70%` rest / `30-40%` detail | Dense micro-clutter in exploration pockets, cleaner traversal lanes; code closed vs enterable buildings consistently (for example, heavy ivy = closed building). |
 | Stylized Competitive | `75-85%` rest / `15-25%` detail | Keep player-height lower walls calm; compress value contrast; separate darker floors from lighter plain walls ([Valorant Dev Blog](https://playvalorant.com/en-us/news/dev/the-art-of-valorant-map-environments/)). |
-| Stylized Indie / Cozy (`02_Party_Toon`, `05_Cozy_LowPoly`) | `70-80%` rest / `20-30%` detail | Chunky readable Macro/Meso silhouettes carry story over micro debris; validate palette and LOD consistency in a prop showcase scene ([Charles Boury](https://charlesboury.fr/articles/scene-setup-for-art-direction.html)). |
-| Low-Poly / PSX / Voxel (`04_PSX`, `06_Block_Voxel`) | `80-90%` rest / `10-20%` detail | Sparse iconic props readable by silhouette alone; replace scattered 3D pebbles/papers with texture/vertex-color detail; keep strict chunky metric parity. |
+| Stylized Indie / Cozy / Party Toon | `70-80%` rest / `20-30%` detail | Chunky readable Macro/Meso silhouettes carry story over micro debris; validate palette and LOD consistency in a prop showcase scene ([Charles Boury](https://charlesboury.fr/articles/scene-setup-for-art-direction.html)). |
+| Low-Poly / PSX / Voxel | `80-90%` rest / `10-20%` detail | Sparse iconic props readable by silhouette alone; replace scattered 3D pebbles/papers with texture/vertex-color detail; keep strict chunky metric parity. |
 
 ## 6. 6-Stage Relational Scene-Graph Pipeline and Hybrid QA for AI Agents
 
 Do not ask an LLM to emit final world-space `(x, y, z)` coordinates directly for unanchored props (Holodeck [arXiv:2312.09067](https://arxiv.org/abs/2312.09067), CVPR 2024; LayoutVLM [arXiv:2412.02193](https://arxiv.org/abs/2412.02193), CVPR 2025). Emit typed relational edges (`against_wall`, `on_top_of`, `point_towards`, `align_with`, `distance`, wall elevation + host binding, `clearance_zone`), separate hard constraints (zero collision, strict containment) from soft preferences (facing, proximity), and solve transforms deterministically (DFS/MILP/backtracking in Holodeck and I-Design [arXiv:2404.02838](https://arxiv.org/abs/2404.02838), or differentiable pose optimization in LayoutVLM). Reuse parametric motif functions for recurring prop clusters (SceneCraft [arXiv:2403.01248](https://arxiv.org/abs/2403.01248)).
 
-**Mandatory 6-stage coarse-to-fine build order** (Infinigen Indoors [arXiv:2406.11824](https://arxiv.org/abs/2406.11824); AnyHome [arXiv:2312.06644](https://arxiv.org/abs/2312.06644); SceneTeller [arXiv:2407.20727](https://arxiv.org/abs/2407.20727); 3D-GPT [arXiv:2310.12945](https://arxiv.org/abs/2310.12945); BlenderGym [arXiv:2504.01786](https://arxiv.org/abs/2504.01786); SceneWeaver [arXiv:2509.20414](https://arxiv.org/abs/2509.20414)):
+**Default 6-stage coarse-to-fine build order** (simplify to shell -> hero/anchor -> lighting for small single-prop vignettes) (Infinigen Indoors [arXiv:2406.11824](https://arxiv.org/abs/2406.11824); AnyHome [arXiv:2312.06644](https://arxiv.org/abs/2312.06644); SceneTeller [arXiv:2407.20727](https://arxiv.org/abs/2407.20727); 3D-GPT [arXiv:2310.12945](https://arxiv.org/abs/2310.12945); BlenderGym [arXiv:2504.01786](https://arxiv.org/abs/2504.01786); SceneWeaver [arXiv:2509.20414](https://arxiv.org/abs/2509.20414)):
 1. Room shell and portals (walls, floor, ceiling, doors, windows, normals, swing volumes).
 2. Functional zones (semantic work/storage/seating budgets).
 3. Anchor floor furniture (Macro objects defining downstream local frames).
@@ -84,7 +84,7 @@ Do not ask an LLM to emit final world-space `(x, y, z)` coordinates directly for
 **Hybrid QA before visual polish** (SceneEval [arXiv:2503.14756](https://arxiv.org/abs/2503.14756), WACV 2026 Oral): run deterministic geometric checks FIRST because symbolic checks beat VLMs on exact 3D metrics:
 - `COL`: pairwise BVH/OBB mesh collision check (excluding intentional parent-child contact).
 - `OOB` & attachment raycasts: downward rays confirm floorplan containment; short horizontal/upward rays confirm flush wall/ceiling attachments (`handrails`, `shelves`, `pendant flanges`, `pipes`). Record **geometric attachment** separately from **camera-angle legibility** (`C06` in [[Blender Scene Benchmarks and Visual Decisions]]: a hidden bracket is not a missing bracket).
-- Support footprint & gap check: verify `z_gap == 0` and sufficient bottom overlap on host surface.
+- Support footprint & gap check: verify `z_gap == 0` and sufficient bottom overlap on host surface for grounded props (exempt intentionally floating zero-G, sci-fi, or fantasy elements).
 - `NAV`: 2D occupancy connected-component check confirming unobstructed doorway-to-zone paths.
 - `ACC`: reserved 2D clearance zone in front of each interactive/storage asset's front face.
 - VLM critique loop: inspect multi-view renders (main eye-level, wide/top-down overview, shaded close-ups) with optional LayoutVLM-style Visual Marks (object IDs, axes, ticks), diagnostic luminance telemetry, and disentangled material-vs-light root-cause patches ([BlenderGym, arXiv:2504.01786](https://arxiv.org/abs/2504.01786); [SceneWeaver, arXiv:2509.20414](https://arxiv.org/abs/2509.20414)).

@@ -1,24 +1,22 @@
-# Playbook 01: Kickoff, Style Lock, Project Memory, and Vault Sync
+# Playbook 01: Kickoff, Visual Direction, Project Memory, and Vault Sync
 
-Read this playbook when starting a new game, locking a visual style, resuming an ongoing game chat, or maintaining UnityArtVault itself.
+Read this playbook when starting a new game, aligning visual direction, resuming an ongoing game chat, or maintaining UnityArtVault itself.
 
-## 1. New Game GDD Interview
+## 1. Proportional New-Game Kickoff Brief
 
-- Before producing a new game, run the detailed interview from `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/templates/GDD.ru.md` using [[Living Game Design Documents]].
-- Read all supplied material first. Mark already known answers with their source; never re-ask settled questions.
-- Ask unanswered questions in manageable thematic rounds, resolving gaps and conflicts, then record the answers yourself.
-- Cover the complete story (opening through every ending) or full session loop, gameplay, visuals, UI, sound, technical constraints, and acceptance criteria.
-- Separate facts, proposals, open items, and decisions explicitly delegated to the agent. Silence never approves a proposal.
-- Confirm the summary and v1 scope with the user before starting production unless explicitly told to proceed with stated assumptions.
-- On resume, ask only about relevant gaps or changes. Never start a GDD interview for a standalone task, read-only review, or connection check.
+- Match kickoff discovery depth to the requested milestone rather than blocking every project behind a massive upfront questionnaire (see [[Living Game Design Documents]]).
+- Default kickoff uses a concise **5-8 question Core Brief** (in English by default, or Russian if requested): player fantasy, core verb, win/fail loop, camera/scale, visual anchor, target platform/constraints, and v1 done-line.
+- For rapid prototypes, game jams, or direct implementation requests, state assumptions clearly and start building right away.
+- The 93-question Russian template `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/templates/GDD.ru.md` is **strictly optional** - use it only when the user explicitly requests a full Russian production GDD interview.
+- Read supplied material first, never re-ask settled facts, and separate confirmed facts, agent proposals, open items, and delegated decisions. Silence never approves a major scope change.
+- Never start an interview for standalone tasks, read-only reviews, bug fixes, or connection checks.
 
-## 2. Single Style ID Lock
+## 2. Project-Specific Visual Direction (Art Bible)
 
-- Pick one primary `Style ID` with the user at kickoff and record it in the GDD, Art Bible, and every row of the asset registry.
-- Read `${UNITY_STYLE_LIBRARY:-$HOME/Documents/Codex/2026-12-29/new-chat/outputs/UnityStyleLibrary}/<Style_ID>/STYLE.md` (especially `Границы подборки` and asset licenses).
-- Create a dedicated folder for any new visual direction. Never copy or import the whole style library into a Unity project, and never combine styles by default.
-- Intentional exceptions or multi-genre hybrids require explicit user approval upfront in GDD/Art Bible, documented purpose and adaptation plan, and a same-camera AND same-light comparison.
-- See [[Visual Identity and Aesthetic Boards]] and `playbooks/03-art-direction-and-styles.md`.
+- Establish visual cohesion through a project-specific **Visual Direction / Art Bible** (2-4 curated real references, silhouette/value/material rules, lighting mood, and explicit out-of-style boundaries) rather than locking every game to a rigid 6-style catalog.
+- Only read a style preset folder if the user explicitly supplies `UNITY_STYLE_LIBRARY` (or names a project-specific style doc); inspect its scope boundaries and asset licenses when supplied.
+- Deliberate multi-style contrasts are valid when they serve gameplay or narrative readability (for example, diegetic CRT UI inside a physical room) and are documented upfront.
+- Validate harmony with a same-camera, same-light Play Mode capture of 3-5 representative assets before mass production. See [[Visual Identity and Aesthetic Boards]] and `playbooks/03-art-direction-and-styles.md`.
 
 ## 3. Cross-Chat Project Memory (`unity-project-memory`)
 

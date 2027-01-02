@@ -5,38 +5,38 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Выбери конкретный физический след события и дай проверить его действием. Продумай, как одна причина отражается в нескольких ощущениях.
-- Не перегружай место повторяющимися подсказками. Подтверди, что детали согласованы после изменения состояния.
+- Communicate world history through causally consistent physical traces bound to unified scene state rather than exposition notes or artificial screen shake.
+- Reinforce primary traces across multiple senses (roughness/decals, contact audio, prop response) without lighting up every prop like a collectable.
 <!-- tldr:end -->
 
 # Sensory Storytelling and Immersion
 
-## От события к следу | Environmental storytelling
+## From Event to Trace | Environmental storytelling
 
-Опиши произошедшее без оценочных слов. Кто был здесь, что сделал и как давно? Что объективно изменилось? Что игрок видит сразу и что сможет обнаружить вблизи? Для ведущей детали выбери дополнительный способ проверки, например звук или реакцию предмета.
+Describe what happened without adjectives: who entered, what they did, how long ago, and what physically changed. Separate what reads immediately from the doorway vs what rewards close inspection. Pair leading clues with a secondary sensory confirmation (surface sound, damp sheen, weight shift).
 
-## После дождя | Example
+**Boundary / Exception**: Stylized, low-poly, or minimalist games can abstract sensory traces into clean graphic decals, crisp color shifts, or stylized audio motifs instead of photoreal wet streaks and PBR roughness maps.
 
-В сухом школьном вестибюле есть мокрые следы только от лифта к посту охраны. Блики проявляются под косым углом, у стола лежит мокрый журнал. При попытке перелистнуть его страницы слипаются. Даты на раскрытом листе связывают след с отсутствующим охранником. Не подписывай разгадку заранее.
+## Worked Example | Rainwater Trail
 
-Сохрани внутреннюю причинность. Если дождя не было, задай иной источник воды. Если игрок переместил журнал, след от него остаётся на столе. Для важных сведений дай другой канал восприятия. Не навязывай сильную тряску или эффект на весь экран ради ощущения прикосновения.
+Inside a dry lobby, wet footprints run only from the exterior entrance or transit bay to a desk: grazing light catches sheen on the floor, a damp logbook sits open with stuck pages, and dated entries tie the trail to a missing staff member - without spelling out the conclusion in a tooltip. Maintain causal consistency: if no storm occurred, establish another water source; if the player picks up the logbook, leave a dry ring or damp outline behind on the desk.
 
-## Реализация в Unity 6 | Implementation Hooks
+## Unity 6 Implementation Hooks | Implementation Hooks
 
-- Связывай визуальный след (мокрая декаль, пятно на паркете) и физический отклик (шаги по воде через AudioSource / surface tag, лёгкая разница Roughness/Smoothness) с одним состоянием сцены, а не отдельными ручными таймерами.
-- Для перемещаемых улик (журнал, ключ, фото) сохраняй как текущую позицию предмета, так и статический отпечаток его прежнего места, чтобы перенос не ломал причинность.
-- Настраивай интенсивность света и декалей через URP Decal Projector / материал так, чтобы след читался под игровым углом камеры и не исчезал на низких пресетах графики.
+- Bind visual traces (URP Decal Projector, wet roughness tweak) and physical response (`AudioSource` footsteps via surface tag) to one authoritative scene state rather than disconnected manual timers.
+- For movable clues (logbook, key, photo), track both the object's live transform and a persistent footprint/mark at its resting spot so picking it up preserves causality.
+- Verify decal visibility and grazing reflections from the real gameplay camera across lower graphics presets so clues do not vanish on medium/low settings.
 
-## Типовые ошибки | Failure Modes
+## Failure Modes | Failure Modes
 
-- Противоречивые сигналы: звук капающей воды без источника, мокрый след внутри сухой зоны с закрытыми дверями или исчезающий при повороте камеры эффект.
-- Информационная перегрузка: каждая деталь кричит контрастом и подсветкой, поэтому игрок перестаёт отличать важную улику от декора.
-- Подмена физики тряской экрана: искусственный дискомфорт вместо читаемого физического контакта и реакции окружения.
+- **Contradictory signals**: dripping audio with zero water source, wet trails behind sealed dry doors, or grazing clues disappearing when the player rotates slightly.
+- **Clutter overload**: every surface shouts with high contrast and rim glow, erasing distinction between narrative clue and background prop.
+- **Shake as tactile substitute**: replacing grounded contact audio, animation, and physical feedback with uncomfortable screen shake.
 
-## Проверка | Evidence
+## Evidence Check | Evidence
 
-Убери поясняющую реплику. Дай рассмотреть место с порога и с обратной стороны. Спроси, что могло произойти и на какие наблюдения человек опирается. Разные версии допустимы, если их поддерживают реальные следы. Для обязательного вывода оставь независимое подтверждение. См. [[Visual Storytelling and Composition QA]] и [[Narrative Through Gameplay]].
+Hide explanatory text and inspect the space from both entry and reverse angles. Ask testers what they think occurred and which details support their theory (multiple consistent interpretations are healthy). Provide an independent cross-channel cue for any mandatory deduction so muted or low-vision players never miss it. See [[Visual Storytelling and Composition QA]] and [[Narrative Through Gameplay]].
 
-**Примеры XKoster** · [Литературный пример в пересказе XKoster](https://www.youtube.com/shorts/NTmozTOHVkM) · [Переход от комикса к действию](https://www.youtube.com/shorts/_pGlh19rZao)
+**Xkoster examples** · [Literary environmental detail](https://www.youtube.com/shorts/NTmozTOHVkM) · [Comic-to-action transition](https://www.youtube.com/shorts/_pGlh19rZao)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+Methodology and checks adapted for UnityArtVault; external links point to attributed observations rather than Unity specifications.

@@ -181,7 +181,7 @@ See also [[Combat and Movement Tuning Frame Data and Jump Curves]], [[UI Toolkit
 - [ ] Interactive rebinding disables the action, excludes `<Mouse>/position` and `<Mouse>/delta`, handles composites, disposes on complete/cancel/destroy, and includes Reset to Defaults.
 - [ ] Binding overrides serialize via `SaveBindingOverridesAsJson()` and reload cleanly on startup before maps enable.
 - [ ] Prompts switch cleanly across Keyboard/Mouse, Xbox, PlayStation, and Switch layouts with a deadzone guard against analog stick flicker.
-- [ ] Action presses feed a zero-GC `InputBuffer` (`100 - 150 ms`) and are consumed safely inside `FixedUpdate` or state transitions.
+- [ ] Timing-sensitive real-time verbs (jump, dodge, melee combos) feed a zero-GC `InputBuffer` (`100 - 150 ms`) consumed safely inside `FixedUpdate` or state transitions (omit input buffering for turn-based, puzzle, or slow menu interactions where queuing causes misinputs).
 
 ## Verified Primary References
 

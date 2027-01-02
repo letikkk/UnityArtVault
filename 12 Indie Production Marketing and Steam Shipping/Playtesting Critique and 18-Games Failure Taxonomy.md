@@ -8,7 +8,7 @@ status: verified
 - Across 26 indie builds played live in Xkoster's 18-Games marathon (`cZh5YN0qjx8`), 69% lacked basic audio/VFX feedback, 65% suffered genre/style/AI-slop mismatch, 54% failed unreadable affordances or first-60-second onboarding, and 46% hit camera/control/soft-lock bugs.
 - Run three verification pillars together: blind human playtests (including non-gamers plus screen recordings), Monte Carlo balance simulations (1,000-10,000 runs), and milestone telemetry (3h/5h/10h, expected boss gear, local crash logs vs firewall-triggering analytics).
 - Never ask players what mechanics to add or cut ("the player is right in their emotions, wrong in their design conclusions"); reject toxic positivity from peers and false-positive conference-booth energy.
-- Treat Steam's 2-hour refund cutoff and 30-minute demo median floor (`N >= 1,000`) as hard retention diagnostics before scaling marketing or pitching publishers.
+- Treat Steam's 2-hour refund cutoff and genre-appropriate demo metrics (`>= 30 min` median at `N >= 1,000` for replayable commercial Steam demos; completion rate + wishlist conversion for short authored horror/narrative/arcade demos) as retention diagnostics before scaling marketing or pitching publishers.
 <!-- tldr:end -->
 
 # Playtesting Critique and 18-Games Failure Taxonomy
@@ -31,7 +31,7 @@ Most indie builds fail not from grand theoretical flaws, but from elementary fri
 
 ### Pre-Share Build Hygiene Audit
 Before sending any build to friends, streamers, or publishers, run the concrete blocker checks derived from those 26 builds (see also [[Automated Unity Asset Verification Checklist]]):
-- Zero 3-5 second instant kills before controls are learned.
+- Zero *unfair, uncommunicated* 3-5 second instant kills or slow restart penalties before controls are learned. (Exception: deliberate high-lethality instant-respawn games such as *Hotline Miami*, *Super Meat Boy*, or *Celeste* may kill rapidly when threats are immediately legible and restart takes `< 0.5-1.0 s` with zero cutscene tax.)
 - Launching preserves multi-monitor layouts and desktop resolution.
 - Cursor orientation is normal, volume sliders never close the app, shooters show crosshairs, and bindings never assume numpads.
 - Instant Restart / Respawn works without wiping saves, with zero dead-end autosave soft-locks.
@@ -47,8 +47,8 @@ Six design laws emerged repeatedly across the `cZh5YN0qjx8` marathon:
 2. **Golden Rule of In-Game Text** (`[02:10:00]`): meaningless filler or generic LLM chatter trains players to skip *all* text. Every line must carry character, lore, mechanics, or genuine humor.
 3. **Empty Bucket Metaphor** (`[03:40:06]`): visuals and mechanics fill the player's expectation bucket; missing both leaves it 80% empty. If you promise rodeo chaos, deliver rodeo spectacle.
 4. **Tedium Is Not Risk** (`[04:15:00]`): wasting player time re-clicking chores does not create tension - it sends players straight to TikTok.
-5. **Gaming Etiquette** (`[01:30:00]`): point-blank shotguns must feel lethal, and bullets must spawn from the muzzle (`#6 Backwat` improved immediately once fixed live).
-6. **Oscillating Difficulty & Eye Comfort** (`[03:00:03]`, `[04:40:01]`, `[05:05:02]`): ramp enemy threat steadily while weaving player power above and below it (pressure -> XP spike -> dominate -> pressure again). Provide a mandatory **CRT / scanline / chromatic OFF toggle** and check regional color meanings (e.g., red checkmarks read as positive/confirmed in China). See [[Game Accessibility WCAG XAG and Unity Accessibility Module]].
+5. **Gaming Etiquette** (`[01:30:00]`): point-blank shotguns should feel decisive, and shooter projectile origin should match genre expectations (eye-ray aim convergence with muzzle-origin tracers for crisp arcade FPS, or true muzzle-origin ballistics with barrel-block cues for tactical/top-down shooters; `#6 Backwat` improved immediately once fixed live).
+6. **Oscillating Difficulty & Eye Comfort** (`[03:00:03]`, `[04:40:01]`, `[05:05:02]`): ramp enemy threat steadily while weaving player power above and below it (pressure -> XP spike -> dominate -> pressure again). Provide **CRT / scanline / chromatic / shake / flash OFF toggles whenever those visual effects exist**, and check regional color meanings (e.g., red checkmarks read as positive/confirmed in China). See [[Game Accessibility WCAG XAG and Unity Accessibility Module]].
 
 ---
 
@@ -93,8 +93,8 @@ Never ask players what features to add or remove. When players complain "this sw
 ### Bucket vs Sieve Onboarding
 Losing 80-90% of incoming players in the first 10 minutes turns marketing into pouring water into a sieve, destroying word-of-mouth ([nvCqoMoFdfc](https://youtu.be/nvCqoMoFdfc) `[01:50:04]`). Check onboarding techniques in [[Player Onboarding FTUE Diegetic Feedback and HUD Clarity]].
 
-### Steam Demo Median Benchmarks (Publisher Screen)
-Panels across `jEFzuT2wx4A` `[00:20:04]-[00:25:02]`, `i4DFelpBalk` `[00:50:00]`, `YhdpZ66Ijo4` `[00:20:01]`, and `0gM6ukYYTOI` `[01:30:00]` converge on clear thresholds:
+### Steam Demo Median Benchmarks (Replayable Commercial Loops / Publisher Screen)
+Panels across `jEFzuT2wx4A` `[00:20:04]-[00:25:02]`, `i4DFelpBalk` `[00:50:00]`, `YhdpZ66Ijo4` `[00:20:01]`, and `0gM6ukYYTOI` `[01:30:00]` converge on these benchmarks **for replayable commercial Steam demos** (roguelikes, strategy, survival, management). **Genre exception**: tight 10-20 minute linear horror, narrative, or arcade demos should measure **completion rate + wishlist conversion** rather than forcing artificial runtime padding to hit 30 minutes:
 
 | Demo Median Playtime | Signal | Action |
 | --- | --- | --- |
@@ -125,13 +125,13 @@ See [[Asset Quality Rubric and Blind Critique]] for scored vertical-slice critiq
 
 ## Checklist
 
-- [ ] Passed all 18-Games blocker checks (audio/VFX feedback, zero 3-5s instant death, multi-monitor safe, cursor/volume sane, Quit + Restart, zero soft-locks, zero DMCA/AI loading screens).
-- [ ] Mandatory CRT / scanline / chromatic OFF toggle verified; regional color semantics reviewed.
+- [ ] Passed 18-Games blocker checks (audio/VFX feedback, zero unfair uncommunicated 3-5s instant deaths with `< 1 s` respawn exception for high-lethality arcade games, multi-monitor safe, cursor/volume sane, Quit + Restart, zero soft-locks, zero DMCA/AI loading screens).
+- [ ] Comfort toggles (`CRT / scanline / chromatic / shake / flash OFF`) verified for any active intense visual effects; regional color semantics reviewed.
 - [ ] All text audited against the Golden Rule (zero filler/LLM chatter); distinct enemies have distinct silhouettes.
 - [ ] Blind tests run on target players *and* non-gamers with silent screen recordings captured.
 - [ ] Local crash/save logs wired for Steam demo (no surprise firewall popup); in-game feedback button added before launch.
 - [ ] Monte Carlo balance pass (1,000-10,000 sims) executed for systemic/card/roguelike numbers.
-- [ ] Demo median `>= 30 min` with flat retention tail verified at `N >= 1,000` before scaling ads or highlighting in pitches.
+- [ ] Demo engagement fits genre: `>= 30 min` median with flat tail at `N >= 1,000` for replayable commercial Steam demos, or completion rate + wishlist conversion for short authored horror/narrative/arcade demos.
 - [ ] Mid-run saves verified for any run lasting `> 30-45 min`, and stale prototype web builds retired.
 
 ## Verified Primary References

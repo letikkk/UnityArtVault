@@ -5,7 +5,7 @@ status: verified
 ---
 
 <!-- tldr:start -->
-- Never substitute procedural synthesis (`AudioClip.Create`, sine/noise buffers) when a project bans synthetic audio; ship silence plus one warning log until a real cleared recording is imported.
+- Match audio sourcing to project policy and genre: never substitute accidental procedural synthesis (`AudioClip.Create`, sine/noise buffers) when a project mandates authentic recorded audio; ship silence plus one warning log until a cleared recording is imported. (Chiptune, synthwave, arcade, and procedural-DSP games may intentionally use synthesis.)
 - Audit every library license before import: free BBC Sound Effects use the non-commercial RemArc license (prohibited in commercial games unless licensed via Pro Sound Effects), and Sonniss GDC bans AI/ML training and raw redistribution.
 - Target Sony ASWG-R001 and EBU R128 game loudness: `-24 LKFS +/-2 LU` integrated for console/PC and `-18 LKFS +/-2 LU` for mobile/handheld, with `-1.0 dBTP` max true peak (browser/WebGL `itch.io` and loud mobile arcade builds may legitimately target `-18` to `-14 LUFS` to match browser volume).
 - Use Unity 6 Audio Random Container for SFX variation, Audio Mixer Send + Duck Volume for sidechain ducking, strict Max Real/Virtual Voices limits, and Unity 6.7 LTS Scriptable Audio Processors / EAF when native audio replaces middleware.
@@ -13,13 +13,14 @@ status: verified
 
 # Real Recorded Audio Pipeline and Licensing
 
-Authentic recorded audio delivers half the immersion of a horror, action, or realistic game. Thin procedural beeps make polished 3D scenes feel cheap, while uncleared recordings create immediate legal ship blockers.
+Authentic recorded audio delivers half the immersion of grounded, realistic, or atmospheric games. Thin placeholder beeps make polished 3D scenes feel cheap, while uncleared recordings create immediate legal ship blockers. Conversely, when synthesis IS the aesthetic - such as 8-bit/16-bit chiptune, synthwave/arcade UI, generative audio puzzles, or custom DSP via Unity 6.7 Scriptable Audio Processors - intentional synthesis is valid and should be documented in the project's audio policy.
 
-## 1. Real-Recording Policy (Strict No-Synthesis Option)
+## 1. Real-Recording Policy (When Project Policy Mandates Recorded Foley)
 
 For projects that mandate authentic recorded audio:
 - Forbidden APIs (when project policy bans procedural synthesis): `AudioClip.Create`, hand-filled PCM float arrays, runtime sine/square/white-noise wave generators.
-- Allowed sources: verified real recordings cleared for commercial use (`CC0 1.0`, `CC BY 4.0`, Sonniss GDC, Pro Sound Effects, or custom field recordings).
+- Valid exceptions (outside strict recorded-only projects): intentional chiptune/retro-electronic soundtracks, synth/arcade UI, generative music/audio puzzles, dynamic DSP via Unity 6.7 Scriptable Audio Processors, or explicitly marked throwaway whitebox prototypes.
+- Allowed recorded sources: verified real recordings cleared for commercial use (`CC0 1.0`, `CC BY 4.0`, Sonniss GDC, Pro Sound Effects, or custom field recordings).
 - Missing clip fallback: stay silent (never synthesize a placeholder beep), log one concise warning stating the expected clip path, and continue safely.
 - Pre-commit audit check:
 
@@ -125,12 +126,31 @@ Replace custom random-clip boilerplate scripts with Unity's native `Audio Random
 
 ### Audio Mixer Routing, Send + Duck Volume, and Voice Limiting
 - Route every `AudioSource` through a clean `AudioMixer` bus hierarchy: `Master -> Music, Ambience, SFX, UI, Voice` (verify with `using-unity` `route-audio-to-mixer-groups`).
-- Expose bus volume parameters (`MasterVol`, `MusicVol`, `SfxVol`) mapped logarithmically: `20f * Mathf.Log10(Mathf.Clamp(slider, 0.0001f, 1f))`.
+- Expose bus volume parameters (`MasterVol`, `MusicVol`, `SfxVol`) mapped using the finite-checked conversion below.
 - Implement sidechain ducking without custom scripts: add a `Send` effect on `Voice` (or heavy explosion SFX) targeting a `Duck Volume` effect on `Music` and `Ambience`. Typical dialogue ducking: `-4 to -8 dB` reduction, `Attack 20 - 50 ms`, `Release 250 - 500 ms`.
 - Configure `Edit > Project Settings > Audio` voice budgets deliberately:
   - `Max Real Voices`: active hardware/DSP mixing channels (`32` mobile, `48 - 64` PC/console).
   - `Max Virtual Voices`: tracked silent/distant sources (`128 - 512`), promoted dynamically by audibility and `AudioSource.priority` (`0` = highest for player/dialogue, `128` default, `200+` distant ambience).
   - Enable `Virtualize Effects` on non-critical 3D sources so distant effects stop burning DSP CPU.
+
+### One-shot voices and managed loops
+
+Build a routing table keyed by every active `MixerBus` enum value. During initialization reject duplicate keys, missing mixer groups, empty one-shot pools on buses that accept one-shots, and voices assigned to more than one owner. A loop-only bus still needs a group and a declared allocation policy. Assign group, gain, priority and spatial settings while its voice is idle. Set `AudioSource.resource` from a Unity 6 `AudioResource` (an `AudioClip` or an authored `AudioRandomContainer`) and call `Play()` to start one controllable voice.
+
+On a one-shot request, scan the bus's preallocated voices for the first idle, unreserved source. `!source.isPlaying` also matches a paused source; track paused and scheduled leases explicitly. If all are busy, apply the bus policy: drop the incoming cue or steal the oldest eligible active voice using its start sequence. Stop that voice, replace its settings and resource, advance its generation, then play. A stale completion or stop handle must match the current generation before touching the slot.
+
+Keep sustained beds, machine hums, and continuous signal blends on dedicated **managed loop handles** outside the stealable one-shot pool. A handle owns its source, routing, fade target and generation until stopped. Crossfade two owned voices when the outgoing tail must outlive the incoming start. Releasing a scene stops its loops and clears its leases; restarting an existing keyed loop updates its parameters without stacking another copy. Test saturation, paused voices, repeated starts, interrupted fades and scene teardown.
+
+```csharp
+private static float LinearToDecibels(float linear)
+{
+    const float floorDb = -80f;
+    if (!float.IsFinite(linear) || linear <= 0f) return floorDb;
+    return Mathf.Max(floorDb, 20f * Mathf.Log10(Mathf.Min(linear, 1f)));
+}
+```
+
+This example maps a normalized volume setting to a finite mixer value. Apply preferences in `Start()` or later and check the return value of `AudioMixer.SetFloat` (missing exposed parameter or an edit in progress can return false).
 
 ### Unity 6.7 LTS Scriptable Audio Pipeline and EAF
 - Unity 6.7 LTS introduces **Scriptable Audio Processors** (author custom C# DSP effects directly inside the native audio pipeline), **Enhanced Audio Foundation (EAF)** for asynchronous low-latency audio device handling, and a **Quad+ Ambisonic Decoder**.
@@ -158,7 +178,21 @@ For PC and console titles, follow Sony ASWG-R001 (ITU-R BS.1770) and EBU R128 ra
 | Unity 6 Workflow | Audio Random Container, Mixer Duck Volume, 6.7 Scriptable Audio Processors/EAF | Native Unity 6 plugin (**FMOD Studio `2.03.x` stable production line**; **`2.04`**, launched `2026-09-29`, is Early Access), live profiler, built-in LUFS/True Peak meters | Verified Unity integration, Loudness Meter view, bank streaming (see upstream `tools-unity-wwise` for C# event/bank patterns) |
 | Memory / Build Overhead | Lowest (built-in engine code only) | Moderate native DSP + bank memory management | Higher runtime footprint and bank pipeline setup; strict `UnloadBank` hygiene required |
 
+## 7. Unity 6 Runtime Audio Pitfalls and Mix Clarity
+
+1. **Mixer initialization order**: Unity advises against calling `AudioMixer.SetFloat` in `MonoBehaviour.Awake()`, `MonoBehaviour.OnEnable()`, or `RuntimeInitializeLoadType.AfterSceneLoad`. These calls can produce unexpected results during initialization. Load persisted volume preferences in `Awake()`, then call `AudioMixer.SetFloat` in `Start()` or later.
+2. **Never mutate `.pitch` or `.outputAudioMixerGroup` on a shared playing `AudioSource`**: `AudioSource.PlayOneShot(clip, volumeScale)` overlaps voices with no per-shot pitch or mixer-group argument. Changing `.pitch` dynamically bends every already-ringing tail on that `AudioSource`, and changing `.outputAudioMixerGroup` reroutes the entire component bus. Maintain a small pool of dedicated `AudioSource` voices per `AudioMixerGroup` so per-shot pitch jitter and bus routing never corrupt active tails.
+3. **`AudioRandomContainer` ignores `AudioSource.pitch`**: when `AudioSource.resource` holds an `AudioRandomContainer` instead of an `AudioClip`, `AudioSource.pitch` is ignored (and assigning values outside `0.0001` to `3.0` logs a warning because pause/reverse playback via pitch is unsupported). Author pitch randomization inside the container asset itself.
+4. **4-band frequency separation for VOIP and hazard clarity**: human voice intelligibility concentrates in `300 Hz - 3 kHz`, with consonant articulation near `3 - 4 kHz`. Separate mix energy into four intentional bands instead of raising master loudness:
+   - **Sub / low rumble (`< ~250 Hz`)**: environmental weight, engines, and distant thunder; high-pass non-bass clutter so low-mids stay clean.
+   - **Voice pocket (`300 Hz - 3 kHz`)**: reserve for VOIP, dialogue, and callouts; route Voice `Send` into `AudioMixer` `Duck Volume` on Music/SFX buses and apply `Audio Param EQ Effect` (`20 Hz - 22,000 Hz`, `0.20 - 5.00` octave bandwidth) to notch competing mid-range beds during active voice traffic.
+   - **Consonant articulation (`3 - 4 kHz`)**: keep continuous ambience and heavy SFX beds recessed here so speech stays intelligible over chaos.
+   - **Alert transients (`> 4 kHz`)**: give urgent hazards and pings distinct rhythmic or upper-frequency signatures, backed by independent Speech/Effects/Music volume sliders and visual cue redundancy per Game Accessibility Guidelines.
+
 ## Common Mistakes
+
+- Calling `AudioMixer.SetFloat` in `Awake()`, `OnEnable()`, or `AfterSceneLoad`: initialization can produce unexpected results; defer to `Start()`.
+- Reusing one `AudioSource` for overlapping `PlayOneShot` calls while mutating `.pitch` or `.outputAudioMixerGroup`: bends or reroutes ringing tails (and `AudioSource.pitch` is ignored on `AudioRandomContainer`).
 
 - Shipping free BBC Sound Effects clips from the BBC Rewind archive in a paid or ad-monetized game: violates the non-commercial RemArc license.
 - Mastering a PC or console living-room game to `-14 LUFS`: crushes dynamic range, fatigues players, and fails console loudness expectations (`-24 LKFS +/-2 LU`; reserve `-18` to `-14 LUFS` for browser/WebGL or loud mobile arcade builds).
@@ -198,6 +232,10 @@ For PC and console titles, follow Sony ASWG-R001 (ITU-R BS.1770) and EBU R128 ra
 - Pro Sound Effects BBC Commercial Licensing Guide: https://blog.prosoundeffects.com/how-to-license-bbc-sound-effects-to-use-in-your-commercial-productions
 - Freesound Terms of Use: https://freesound.org/help/tos_web/
 - FMOD Studio Licensing and Unity Integration Docs (`2.03.x` stable production line; `2.04` Early Access launched `2026-09-29`): https://www.fmod.com/licensing , https://www.fmod.com/docs/2.03/unity/welcome.html , and https://www.fmod.com/docs/2.04/unity/welcome.html
+- Unity 6000.0 ScriptReference - `AudioMixer.SetFloat`, `AudioSource.PlayOneShot`, `AudioSource.pitch`, `AudioSource.outputAudioMixerGroup`: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audio/audiomixer/setfloat , https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audiosource/playoneshot , https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audiosource/pitch , and https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audiosource/outputaudiomixergroup
+- Unity 6000.0 Manual - Audio Param EQ Effect: https://docs.unity.com/en-us/engine/6000.0/manual/audio/reference/effects/class-audio-param-eqeffect
+- Game Accessibility Guidelines - Separate volume controls and audio-to-visual replication: https://gameaccessibilityguidelines.com/provide-separate-volume-controls-or-mutes-for-effects-speech-and-background-music/ and https://gameaccessibilityguidelines.com/ensure-that-all-important-supplementary-information-eg-the-direction-you-are-being-shot-from-conveyed-by-audio-is-replicated-in-text-visuals/
 - Audiokinetic Wwise Pricing and Loudness Metering Docs (2025.1.3): https://www.audiokinetic.com/en/wwise/pricing/ and https://www.audiokinetic.com/library/2025.1.3_9037/?source=Help&id=monitoring_signal_level
 
 **Related production guides** · [[Environmental Audio and Soundscapes]] · [[Silence and Emotional Sound Design]]
+- Unity [AudioResource](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audio/audioresource), [AudioSource.resource](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audiosource/resource), [isPlaying](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audiosource/isplaying), and [SetFloat](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audio/audiomixer/setfloat); Microsoft [Single.IsFinite](https://learn.microsoft.com/en-us/dotnet/api/system.single.isfinite?view=netstandard-2.1).

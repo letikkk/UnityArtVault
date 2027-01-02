@@ -111,7 +111,8 @@ public sealed class PlayerHudViewModel : INotifyBindablePropertyChanged
     public void SetHealth(float current, float max)
     {
         float next = max > 0f ? Mathf.Clamp01(current / max) : 0f;
-        if (Mathf.Approximately(healthNormalized, next)) return;
+        if (!float.IsFinite(next) || next == healthNormalized) return;
+        if (next > 0f && next < 1f && Mathf.Abs(healthNormalized - next) < 0.004f) return;
         healthNormalized = next;
         Notify(nameof(HealthPercent));
     }
@@ -122,6 +123,41 @@ public sealed class PlayerHudViewModel : INotifyBindablePropertyChanged
     }
 }
 ```
+
+For a high-rate HUD, cache localized integer, percent and bearing labels at the display precision when the screen or locale changes. Publish an index or numeric value when its visible bucket changes. Keep localized units, decimal conventions and plural rules in the localization/binding adapter. For circular bearings use the shortest signed angular distance (e.g. `Mathf.DeltaAngle`) before a display deadband such as 0.5 degrees. Match initial text and index to the same snapshot, including a real empty or unknown state; a sentinel of -1 paired with a label for zero can suppress the first update. Use a condition enum for mutually exclusive states and flags for independent modifiers. Profile warmed steady-state samples, view notifications, and formatting separately before claiming zero managed allocations.
+
+### Native custom control binding
+
+Give a reusable control a UXML identity and a bindable property. Designers can place `HudReadout` in the tree in UI Builder. The parent queries the declared element once on mount.
+
+```csharp
+using Unity.Properties;
+using UnityEngine.UIElements;
+
+[UxmlElement]
+public partial class HudReadout : Label
+{
+    [CreateProperty]
+    public string Reading
+    {
+        get => text;
+        set { if (text != value) text = value; }
+    }
+
+    public void BindAmmo(PlayerHudViewModel vm)
+    {
+        dataSource = vm;
+        SetBinding(nameof(Reading), new DataBinding
+        {
+            dataSourcePath = new PropertyPath(nameof(PlayerHudViewModel.AmmoLabel)),
+            bindingMode = BindingMode.ToTarget,
+            updateTrigger = BindingUpdateTrigger.OnSourceChanged
+        });
+    }
+}
+```
+
+With a change-tracked source, the binding can react to `propertyChanged` without formatting the same value every frame. Keep custom display bindings one-way unless the control also has a user-editing and target-notification contract.
 
 ### Unity 6.7 LTS (`6000.7`) Controller Using `PanelRenderer`
 
@@ -156,12 +192,18 @@ public sealed class PlayerHudPanelController : MonoBehaviour
     {
         if (panelRenderer != null)
             panelRenderer.UnregisterUIReloadCallback(OnUiReloaded);
+        UnbindRoot();
     }
 
-    private void OnDestroy()
+    private void UnbindRoot()
     {
-        if (panelRenderer != null)
-            panelRenderer.UnregisterUIReloadCallback(OnUiReloaded);
+        if (Root == null) return;
+        // This presenter owns only these bindings and the HUD subtree's dataSource.
+        Root.Q<Label>("ammo-label")?.ClearBinding("text");
+        Root.Q<VisualElement>("health-fill")?.ClearBinding("style.width");
+        if (ReferenceEquals(Root.dataSource, viewModel)) Root.dataSource = null;
+        Root = null;
+        lastUiVersion = -1;
     }
 
     private void OnUiReloaded(PanelRenderer renderer, VisualElement root, int version)
@@ -170,6 +212,8 @@ public sealed class PlayerHudPanelController : MonoBehaviour
         if (version == lastUiVersion && ReferenceEquals(Root, root))
             return;
 
+        UnbindRoot();
+        if (root == null) return;
         lastUiVersion = version;
         Root = root;
         Root.dataSource = viewModel;
@@ -178,7 +222,8 @@ public sealed class PlayerHudPanelController : MonoBehaviour
         ammoText?.SetBinding("text", new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(PlayerHudViewModel.AmmoLabel)),
-            bindingMode = BindingMode.ToTarget
+            bindingMode = BindingMode.ToTarget,
+            updateTrigger = BindingUpdateTrigger.OnSourceChanged
         });
 
         var healthFill = Root.Q<VisualElement>("health-fill");
@@ -187,7 +232,8 @@ public sealed class PlayerHudPanelController : MonoBehaviour
             var widthBinding = new DataBinding
             {
                 dataSourcePath = new PropertyPath(nameof(PlayerHudViewModel.HealthPercent)),
-                bindingMode = BindingMode.ToTarget
+                bindingMode = BindingMode.ToTarget,
+                updateTrigger = BindingUpdateTrigger.OnSourceChanged
             };
             widthBinding.sourceToUiConverters.AddConverter((ref float pct) => new StyleLength(Length.Percent(pct)));
             healthFill.SetBinding("style.width", widthBinding);
@@ -205,21 +251,55 @@ using Unity.Properties;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+[DefaultExecutionOrder(100)]
 public sealed class PlayerHudDocumentBinder : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
     private readonly PlayerHudViewModel viewModel = new();
 
+    private VisualElement root;
+
     private void OnEnable()
     {
-        VisualElement root = uiDocument.rootVisualElement;
-        root.dataSource = viewModel;
+        // Enable the UIDocument before its binder (also when toggling them separately).
+        root = uiDocument != null && uiDocument.isActiveAndEnabled ? uiDocument.rootVisualElement : null;
+        if (root == null)
+        {
+            Debug.LogError("Enable the UIDocument before mounting its HUD binder.", this);
+            return;
+        }
+        root.RegisterCallback<AttachToPanelEvent>(OnAttach);
+        root.RegisterCallback<DetachFromPanelEvent>(OnDetach);
+        if (root.panel != null) Bind();
+    }
 
+    private void OnAttach(AttachToPanelEvent evt) { if (evt.target == root) Bind(); }
+    private void OnDetach(DetachFromPanelEvent evt) { if (evt.target == root) Unbind(); }
+
+    private void Bind()
+    {
+        root.dataSource = viewModel;
         root.Q<Label>("ammo-label")?.SetBinding("text", new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(PlayerHudViewModel.AmmoLabel)),
-            bindingMode = BindingMode.ToTarget
+            bindingMode = BindingMode.ToTarget,
+            updateTrigger = BindingUpdateTrigger.OnSourceChanged
         });
+    }
+
+    private void Unbind()
+    {
+        root.Q<Label>("ammo-label")?.ClearBinding("text");
+        root.dataSource = null;
+    }
+
+    private void OnDisable()
+    {
+        if (root == null) return;
+        root.UnregisterCallback<AttachToPanelEvent>(OnAttach);
+        root.UnregisterCallback<DetachFromPanelEvent>(OnDetach);
+        Unbind();
+        root = null;
     }
 }
 ```
@@ -228,6 +308,10 @@ Binding mode discipline:
 - Use `BindingMode.ToTarget` for read-only HUD readouts (health, score, cooldowns).
 - Use `BindingMode.TwoWay` only on interactive settings controls (sliders, toggles, dropdowns).
 - Use `BindingMode.ToTargetOnce` for static localized headers or item cards initialized once.
+
+Where the document can be rebuilt independently of its presenter, unbind the old root and remount on each document lifetime. For a pause screen, synchronously release its pause lease in `OnDisable()`. Restoring `Time.timeScale = 1f` is correct only when this screen owns the sole pause and the previous scale was 1; a shared pause controller restores the previous scale after the last holder releases.
+
+For simultaneous X/Y motion, keep both coordinates in one animation state and write the combined `ve.style.translate` once per tick. When reading back an inline translation, read `ve.style.translate.value` in the same units; a concurrent track reading `resolvedStyle.translate` can observe the last layout pass and overwrite the other axis. On reversal, capture the current position and use `baseDuration * remainingRatio`, where the ratio is the clamped remaining distance divided by full distance. Complete immediately for zero distance or reduced motion. Cancel scheduled items and release focus hooks on detach.
 
 ## 4. World-Space UI and PanelInputConfiguration
 
@@ -242,6 +326,19 @@ Unity `6000.3` and `6000.7` LTS natively support **World-Space UI Toolkit** for 
 
 - On **Unity 6.7 LTS**, wire UXML text through the built-in Localization module and Smart Strings rather than string concatenation in C#, and test pseudo-localization (`+35%` expansion) so German/Russian/French labels never clip (`min-width` + `flex-shrink: 1` + `white-space: normal`).
 - For building, restyling, or visually verifying UI Toolkit screens inside a running Unity Editor, route to the official `using-unity` skill `create-ui`.
+
+## 6. Unity 6 UI Toolkit Runtime Footguns
+
+1. **`EventBase.PreventDefault()` is deprecated**: in Unity `6000.0+`, replace `evt.PreventDefault()` (still printed in some older FAQ samples) with `evt.StopPropagation()` plus `panel.focusController.IgnoreEvent(evt)`. `IgnoreEvent` suppresses default focus shifts for `PointerDownEvent`, `MouseDownEvent`, and `NavigationMoveEvent` (no effect on other event types).
+2. **Attach panel-wide traps to `root.panel.visualTree`**: all `UIDocument` trees sharing a `PanelSettings` attach beneath one `IPanel.visualTree`. Register global `NavigationMoveEvent` / `FocusInEvent` traps on `panel.visualTree` with `TrickleDown.TrickleDown` so null-focus backdrop clicks never bypass modal guards; use `BubbleUp` for standard navigation so controls consume their own keys first. (`FocusInEvent`/`FocusOutEvent` fire before focus changes and are not cancellable.)
+3. **Zero CSS box `outline-*` properties in USS**: Unity `6000.0` USS has no `outline`, `outline-width`, `outline-color`, `outline-offset`, or `border-style` box properties (only SDF text effects `-unity-text-outline`, `-unity-text-outline-color`, and `-unity-text-outline-width`). Build dual-ring focus indicators with nested frames, `Painter2D`, or constant-width border color swaps (transparent at rest, colored on `:focus`) so flexbox layout never shifts.
+4. **`resolvedStyle.display` lags one style/layout pass**: `resolvedStyle` reflects computed styles from the last layout pass, not inline edits just made in the same synchronous call. Defer `.Focus()` by one tick (e.g., `schedule.Execute(...)`) after switching `style.display = DisplayStyle.Flex`, and read `resolvedStyle` inside `GeometryChangedEvent`, a scheduled item, or `LateUpdate()`.
+5. **Preserve `Slider` / `SliderInt` scrubbing and 2D spatial modal focus**: keep Left/Right input scrubbing on `Slider`/`SliderInt`, honor `Next`/`Previous` navigation, and preserve 2D spatial modal navigation fallback (never collapse a 2D grid into a 1D DFS tab-wrap list).
+6. **`.Every(0)` + `TimerState.deltaTime` instead of fixed `.Every(16)`**: `Every(16)` skips frames around `15.9 ms` on 60 Hz displays and stutters on 120/144 Hz panels. Chain `.Execute(state => ...).Every(0)` and step via `float dt = state.deltaTime * 0.001f` (always `Pause()` or bound with `Until` when inactive).
+7. **Animation cancellation and detached targets**: if an animated `VisualElement` detaches from its panel before finishing, cancel the scheduled item and invoke its completion callback with `false`. One-shot pulses (such as `SinePulse`) must snap back to their resting value `From` (never peak `To`) on cancel or reduced-motion override.
+8. **Runtime `PanelSettings` cloning and text scaling**: `PanelSettings` is a shared `ScriptableObject`. Before mutating `targetTexture`, `sortOrder`, or `scaleMode` at runtime, clone it with `UnityEngine.Object.Instantiate(basePanelSettings)` and `Destroy()` the clone in `OnDestroy()` (if using `CreateInstance<PanelSettings>()`, assign `themeStyleSheet` and `textSettings` explicitly). **Never multiply `PanelSettings.scale` for accessibility text size** - scale USS typography tokens (`--font-size-*`) instead.
+9. **Non-text contrast on custom `Painter2D` gauges**: verify `>= 3:1` non-text contrast against **both** the gauge track **and** the live world/sky backdrop (per XAG 102 and Game Accessibility Guidelines), adding solid backplates or outer strokes when floating over bright or noisy scenes.
+10. **Idempotent pause toggles and `InputActionMap` cleanup**: make pause open/close handlers idempotent and disable/unbind owned `InputActionMap` callbacks inside `OnDisable()` so screen teardowns never strand gameplay controls or duplicate toggles.
 
 See also [[UI Toolkit vs uGUI Decision Matrix and Gamepad Focus Navigation]], [[Player Onboarding FTUE Diegetic Feedback and HUD Clarity]], and [[Unity 6 CSharp Architecture Assembly Definitions ScriptableObjects DI and Awaitable]].
 
@@ -272,4 +369,9 @@ See also [[UI Toolkit vs uGUI Decision Matrix and Gamepad Focus Navigation]], [[
 - Unity 6.7 LTS What's New & Upgrade Guide (`.tss` override change, USS gradients, built-in Localization): https://docs.unity3d.com/6000.7/Documentation/Manual/WhatsNewUnity67.html and https://docs.unity3d.com/6000.7/Documentation/Manual/UpgradeGuideUnity67.html
 - Unity 6.3 LTS What's New (SVG Vector Graphics, UI Shader Graph, USS visual filters): https://docs.unity3d.com/6000.3/Documentation/Manual/WhatsNewUnity63.html
 - Unity 6.5 What's New (`PanelRenderer` introduced): https://docs.unity3d.com/6000.5/Documentation/Manual/WhatsNewUnity65.html
+- Unity 6000.0 ScriptReference - `EventBase.PreventDefault`, `FocusController.IgnoreEvent`, `IPanel.visualTree`, `UIDocument.rootVisualElement`: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/eventbase/preventdefault , https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/focuscontroller/ignoreevent , https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/ipanel/visualtree , and https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/uidocument/rootvisualelement
+- Unity 6000.0 Manual - USS properties reference (no box `outline-*`): https://docs.unity.com/en-us/engine/6000.0/manual/uitoolkits/uielements/uie-uss/properties/reference
+- Unity 6000.0 ScriptReference - `IVisualElementScheduledItem.Every`, `TimerState`, `IResolvedStyle.display`, `PanelSettings`: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/ivisualelementscheduleditem/every , https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/timerstate , https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/iresolvedstyle/display , and https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/panelsettings
+- Xbox Accessibility Guideline 102 (Contrast) and Game Accessibility Guidelines (High contrast): https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102 and https://gameaccessibilityguidelines.com/provide-high-contrast-between-text-ui-and-background/
 - Xkoster Short: Unity TextMeshPro Material Presets (https://youtu.be/x-FAFUnLKF4)
+- Unity [custom controls](https://docs.unity.com/en-us/engine/6000.0/manual/uitoolkits/uielements/uie-structure-ui/uie-custom-controls/uie-create-custom-controls), [property bags and change tracking](https://docs.unity.com/en-us/engine/6000.0/manual/uitoolkits/uielements/uie-data-binding/uie-runtime-binding/define-data-source), [binding triggers](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/uielements/bindingupdatetrigger), and [panel events](https://docs.unity.com/en-us/engine/6000.0/manual/uitoolkits/uielements/uie-events/reference/uie-panel-events).

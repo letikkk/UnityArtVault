@@ -12,6 +12,8 @@ status: local-guidance
 
 # Blender Scene Benchmarks and Visual Decisions
 
+> **Scope (English note)**: This archive is an optional historical 3-location x 6-style Blender staging reference (`C01`-`W06`, 18 comparative pairs) for diagnosing composition, shadow readability, occlusion-vs-missing-support, and low-res rendering behavior. It is NOT a closed 6-style catalog or a mandatory prop/lighting recipe for unrelated scenes. Russian benchmark pair text, IDs, image links, and exact A/B statistics below are preserved verbatim for lookup parity.
+
 ## Первый кадр | First frame
 
 Перед сборкой выбери **одну пару**. C = подвал, лестница и проход. B = амбар, открытый участок и вход. W = мастерская, рабочая поверхность и хранение. Цифры соответствуют стилю. Для другой локации подбери похожую зрительную задачу. Например, для ночного вокзала с потерянным подходом к кассе годится B04. Не переноси оттуда амбар, оливковый туман или набор реквизита.

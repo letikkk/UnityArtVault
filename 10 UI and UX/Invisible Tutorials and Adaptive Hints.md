@@ -5,32 +5,32 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Покажи простой случай, затем дай применить правило самостоятельно. Подсказывай по типу затруднения.
-- Различай повторную ошибку, чтение, исследование и бездействие. Помощь можно запросить, убрать и вызвать снова.
+- Demonstrate a simple case first, then let the player apply the rule independently. Tailor hints to the specific friction observed.
+- Distinguish repeated input errors, reading, exploration, and idle pauses. Let players request, dismiss, and revisit help at any time.
 <!-- tldr:end -->
 
 # Invisible Tutorials and Adaptive Hints
 
-## Малый пример | Teach by doing
+## Teach by Doing
 
-В разборе REANIMAL первое колесо рядом с тележкой показывает принцип задачи. В собственной сцене сначала дай простой безопасный опыт, затем измени один параметр. Например, на посту уже открыт архив с выбранной камерой. Игрок перематывает запись и замечает время. Позже он сам выбирает нужную камеру и интервал.
+In XKoster's REANIMAL breakdown, the first wheel placed beside the cart demonstrates the task rule visually. In your own scene, give the player one safe, low-friction encounter first, then change a single parameter. For example, at a security station, leave the archive open with a camera already selected so the player scrubs the timeline and notices the timestamp. Later, the player chooses both the camera and the time window independently.
 
-## От наблюдения к помощи | Hint ladder
+## Hint Ladder
 
-| Поведение | Гипотеза | Ответ |
+| Observed Behavior | Hypothesis | Response |
 | --- | --- | --- |
-| Читает журнал или меняет камеры | Исследует | Не перебивать, оставить доступ к помощи |
-| Несколько раз нажимает вместо удержания | Ошибка способа ввода | Показать действие для текущего устройства рядом с целью |
-| Ищет другой раздел, пропускает шкалу | Не найден ориентир | Выделить заголовок шкалы, не указывать ответ |
-| Сам запросил следующий шаг | Нужна более прямая помощь | Показать конкретный пример, дать закрыть и повторить |
-| Действие выполнено | Подсказка устарела | Снять её и сбросить ожидание |
+| Reading logs or switching cameras | Actively exploring | Do not interrupt; keep help discoverable on demand |
+| Pressing repeatedly instead of holding | Input-verb mismatch | Show the current device glyph next to the target |
+| Checking unrelated tabs, skipping the timeline | Missing visual landmark | Highlight the timeline header without giving away the answer |
+| Explicitly requests the next step | Wants direct guidance | Show a concrete example with dismiss and replay options |
+| Target action completed | Hint is stale | Clear it immediately and reset the cooldown timer |
 
-Таймер настраивай по наблюдениям для конкретной задачи. При паузе, потере фокуса, диалоге и чтении приостанови отсчёт. Не накапливай несколько всплывающих окон. Если человек знает решение, но действие заблокировано ошибкой, исправь механику.
+Tune hint timers from live playtests of the specific task. Pause timers during pause menus, lost window focus, dialogue, and active reading. Never stack multiple hint popups. If a player knows the solution but execution is blocked by awkward controls or geometry, fix the mechanic instead of adding another prompt.
 
-## Проверка | Hint test
+## Hint Verification
 
-Проведи быстрый проход, медленное чтение и серию ошибочных действий. Смени устройство ввода при видимой подсказке. Проверь увеличение текста, возврат после загрузки и отсутствие повторного показа устаревшего шага. Если большинству нужна одна и та же подсказка, сначала пересмотри место и форму действия. См. [[Player Onboarding FTUE Diegetic Feedback and HUD Clarity]].
+Playtest three passes: a fast confident run, a slow reading run, and a sequence of repeated mistakes. Swap input devices (mouse/keyboard to gamepad) while a hint is visible. Verify enlarged text scaling, save/load resume, and that stale hints never reappear. If most testers trigger the same hint, redesign the object's placement, silhouette, or affordance first. See [[Player Onboarding FTUE Diegetic Feedback and HUD Clarity]].
 
-**Примеры XKoster** · [Пример REANIMAL](https://www.youtube.com/shorts/_En7jz29fa8) · [Автоматическая подсказка](https://www.youtube.com/shorts/2bLLjHDkHYQ) · [Подсказка при ошибке ввода, 34:59](https://youtu.be/Ggm2MeNvxzU?t=2099)
+**XKoster examples** · [REANIMAL example](https://www.youtube.com/shorts/_En7jz29fa8) · [Automatic hint](https://www.youtube.com/shorts/2bLLjHDkHYQ) · [Input-error hint, 34:59](https://youtu.be/Ggm2MeNvxzU?t=2099)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+The method and checks above are adapted for UnityArtVault. Links point to author observations, not Unity specifications.

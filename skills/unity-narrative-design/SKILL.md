@@ -13,11 +13,11 @@ python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py --sour
 
 Read relevant sections using `--read "Title" "heading"`. Use the following guides as needed.
 
-[[Narrative Through Gameplay]] · [[Sensory Storytelling and Immersion]] · [[Curiosity, Secrets and Discovery]] · [[Meaningful Choices and Consequences]] · [[Invisible Tutorials and Adaptive Hints]] · [[Systemic Content and Mechanics Matrices]]
+[[Narrative Through Gameplay]] · [[Sensory Storytelling and Immersion]] · [[Curiosity, Secrets and Discovery]] · [[Meaningful Choices and Consequences]] · [[Invisible Tutorials and Adaptive Hints]] · [[Systemic Content and Mechanics Matrices]] · [[Story Guidance, Player Pull and Non-Linear Discovery]] · [[Sustainable Content Stretching and Escalation Design]] · [[Boredom Breakers, Tonal Contrast and Social Pacing]]
 
 ## Workflow
 
-1. Identify what the player believes, does, notices and can choose next. Preserve opportunities to investigate. Contrast a playable beat with a staged one. Keep control where it supports discovery.
-2. Build one complete clue chain. Separate world facts, player knowledge and NPC knowledge. Provide a recovery path for required information. Give optional secrets an actual payoff. Teach the first simple case in context.
-3. For each branch record the visible tradeoff, immediate response, later consequence, reversibility and persistence. Let small choices matter. Reuse an existing system when it supports the intended experience.
-4. Test initial discovery, unusual order, skipped dialogue, missed evidence and reload from the same start. Ask what prompted the player's hypothesis. Only report observed playtests as observed. Update related narrative and system decisions after edits.
+1. Identify what the player believes, does, notices, and can choose next. Ground storytelling in playable actions and consistent world/character knowledge; contrast playable beats with staged ones where appropriate.
+2. Separate world facts, player observations, and NPC knowledge in state data. For investigation or mystery arcs, build a complete clue chain with recovery paths for required information and real payoff for optional secrets. For linear thematic arcs, comedy vignettes, or emergent sims, keep internal causality strong without forcing artificial detective boards or branching trees.
+3. When a game includes branches, record visible tradeoff, immediate response, later consequence, reversibility, and persistence; label purely expressive dialogue choices honestly.
+4. Test initial discovery, unusual arrival order, skipped dialogue, missed evidence, and reload from the same state. Report only observed playtests as observed, and update linked narrative/system decisions after edits.

@@ -5,11 +5,11 @@ status: verified
 ---
 
 <!-- tldr:start -->
-- Кооператив и фармилки. Сравни, как R.E.P.O., How to Fish и Content Warning меняют план следующей вылазки через риск, мастерство и последствия потери.
+- Co-op extraction and progression: compare how *R.E.P.O.*, *How to Fish*, and *Content Warning* reshape the next run through haul-vs-survival risk, tool-enabled team mastery, and visible loss consequences.
 - Use MDA, 10-30 second micro-loops, scarcity bands, and balance spreadsheets as complexity-appropriate lenses rather than universal dogma: reactive 1-HP games can tune by feel, horror drops below 15%, and atmospheric indies validate hooks with early look-dev alongside greybox.
 - Replace vague "fun" (`интересно`) and pop-neuroscience "dopamine hooks" (`нейротрэш`) with concrete desired experience (`желаемый опыт`), closed systemic feedback loops (`A -> B -> C -> A`), interaction matrices, and meta-parameter transformers rather than cargo-cult `+5 HP / +5 dmg` picks.
 - For systemic/multi-entity games, collapse stats to `eDPS`/`eHP`, anchor TTK from the weakest enemy using a Player Doll spreadsheet, validate with `1,000-10,000` Monte Carlo runs, and replace raw RNG with pity timers, entropy ramping, or shuffled bag draws.
-- Front-load core excitement inside Steam's 2-hour refund window, deliver rewards in bursts (`рывками`), contain OP synergies per run (`контейнирование`), and expose optional "clean hands" risk bets rather than flat difficulty nerfs.
+- Deliver the game's core hook and distinctive verbs early before typical churn windows (in progression-driven commercial Steam games, front-load major toys inside the 2-hour refund window; exempt slow-burn narrative, cozy, or puzzle games from weapon-dump pacing), contain OP synergies per run (`контейнирование`), and expose optional "clean hands" risk bets rather than flat difficulty nerfs.
 <!-- tldr:end -->
 
 # Core Loops Systems and Risk-Reward Tuning
@@ -96,62 +96,69 @@ Humans misread probability (`50%` feels like `20%`). Sasha calls using raw true 
 - **Bag / deck draw (`стопка / мешочек`)**: Pre-fill exact outcome ratios, shuffle, and draw without replacement so bursts stay bounded.
 - **Calibrated perception tricks**: *Into the Breach* displays `15%-17%` grid resist while secretly raising odds as buildings fall; *Baldur's Gate 3* enables Karmic Dice by default in combat. (Note: speaker recalls *XCOM* double-95%-miss informally; exact independent probability is `0.05^2 = 0.25%`.)
 
-### Steam 2-Hour Refund Front-Loading, Bursty Cadence, and Meta-Progression
-- **Uneven front-loading**: Because Steam allows refunds under **2 hours** and ~20% of players drop at early skill checks (*Elden Ring* first boss cited by Sasha), front-load **3 of 5 core weapons/tools inside the first 2 hours** instead of pacing 1 every 2 hours evenly (`P43KvvisBp0`, `[01:20:00]`-`[01:25:00]`).
+### Early-Session Hook Front-Loading, Bursty Cadence, and Meta-Progression
+- **Uneven front-loading (progression-driven commercial Steam games)**: Because Steam allows refunds under **2 hours** and ~20% of players drop at early skill checks (*Elden Ring* first boss cited by Sasha), front-load **3 of 5 core weapons/tools inside the first 2 hours** instead of pacing 1 every 2 hours evenly (`P43KvvisBp0`, `[01:20:00]`-`[01:25:00]`). Exempt slow-burn narrative, cozy, or puzzle games, where front-loading tone, hook, and core verb clarity matters more than weapon dumps.
 - **Bursty reward cadence (`рывками`)**: Deliver upgrades in exciting clusters rather than flat linear drips - anticipation beats the reward (`UWTk4ljrhYk`, `[01:55:02]`).
 - **Intentional OP synergies & containment**: *"Ideal balance is always boring balance"* (`P43KvvisBp0`, `[01:25:00]`). Contain game-breaking combos per run (`контейнирование`, *Balatro*, *Elden Ring*). Avoid knee-jerk PvE nerfs: in *The King Is Watching*, nerfing an OP king triggered Steam review backlash (`2rZOLxqtkvU`, `[01:45:01]`-`[01:50:02]`).
 - **Meta-progression discipline (`jguUs7Uz1Ro`, `[01:40:00]`-`[01:50:03]`)**: *"Better no meta than bad meta"* (*Spelunky*). Never dump a massive coin-locked stat tree upfront (*King Is Watching* lesson); use **staggered reveals** (*Slay the Spire 2*) and **4 unlock triggers**: (1) passive over time, (2) on **loss**, (3) on **win**, (4) via **challenges**. Keep the pick-two triangle in mind: **`Roguelike / Linear Story / Gameplay`** (rarely excel at all three; *Blue Prince* is a rare exception, `[01:00:00]`, `[02:30:02]`).
 
-## Прогрессия в кооперативе и фармилках | Friendslop and co-op progression
+## Co-op Progression and Friendslop Runs | Friendslop and co-op progression
 
-После вылазки попроси команду закончить фразу «В следующий раз мы...». Ответ «купим удочку» ещё мало говорит о развитии. «Ты подбрасываешь, я стреляю, потом меняемся» уже описывает новый способ играть. Ниже разобраны три источника таких решений. Источники описывают механики. Вопросы, выводы и варианты прототипов принадлежат UnityArtVault.
+After a run, ask the squad to finish the sentence "Next time we will...". An answer like "buy a better rod" says little about gameplay evolution; "you launch it, I shoot it mid-air, then we swap" describes a new way to play. The three case studies below ground those design decisions. Public sources describe the mechanics; the design questions, takeaways, and prototype outline belong to UnityArtVault.
 
-| Игра | Что меняется прямо сейчас | Что переносится дальше | Когда брать за основу |
+| Game | Immediate Run Tradeoff | Carryover Across Runs | Best Used When |
 | --- | --- | --- | --- |
-| R.E.P.O. | Ценный груз может спасти команду ценой части выручки | Внутри забега меняются оснащение и требования к добыче | Нужен спор о том, чем рискнуть на выходе |
-| How to Fish | За эффектный трюк с той же рыбой можно заработать больше | Снаряжение, доступ к островам, коллекция и навык исполнения | Хочется, чтобы старое занятие оставалось интересным после покупки |
-| Content Warning | Опасность одновременно угрожает команде и даёт материал для съёмки | Просмотры за несколько дней, деньги на оснащение, общая запись и иногда повод вернуться | Хочется, чтобы группа помнила конкретную неудачу и придумала новую цель |
+| *R.E.P.O.* | Valuable haul doubles as a weapon, sacrificing payout value to stun threats | Better gear and higher extraction quotas across runs | You want squad debate over what to risk on extraction |
+| *How to Fish* | Trick catches pay extra and change how teammates combo with the same fish | Gear, island progression, collection goals, and execution skill | You want old verbs to stay interesting after upgrades |
+| *Content Warning* | Danger both threatens survival and supplies viral footage | Multi-day view quotas, gear cash, shared replay clip, and recovery runs | You want squads to remember specific failures and plan goals |
 
-### R.E.P.O. | Груз или средство спасения
+### *R.E.P.O.* | Haul as Both Quota and Defense
 
-**Правило.** Команда физически переносит тяжёлые и хрупкие предметы. Выручка позволяет покупать улучшения и оружие. В обновлении Museum v0.2.0 разработчики описали рост размера уровня, числа врагов и цели по добыче. Для оглушения противника предметом важна масса. При нанесении урона врагу ценность предмета снижается на долю исходной стоимости. [Описание semiwork](https://store.steampowered.com/app/3241660/REPO/), [заметки Museum Update, баланс предметов и сложности](https://store.steampowered.com/news/posts/?appgroupname=R.E.P.O.&appids=3241660&enddate=1761829298&feed=steam_community_announcements)
+**Rule.** Players physically carry heavy, fragile valuables; payouts buy gear and weapons. In Museum v0.2.0, semiwork described scaling level size, enemy counts, and extraction quotas, tying stun capability to object mass while enemy hits deduct from an item's cash value ([semiwork store page](https://store.steampowered.com/app/3241660/REPO/), [Museum Update notes](https://store.steampowered.com/news/posts/?appgroupname=R.E.P.O.&appids=3241660&enddate=1761829298&feed=steam_community_announcements)).
 
-**Решение.** Один игрок уже мысленно потратил деньги за тяжёлый груз, второй видит, что этим же грузом можно отбиться. При запасе сверх цели удар может спасти вылазку. Когда едва хватает на сдачу, даже успешная защита способна отправить команду искать замену. В обеих ситуациях руки заняты одним и тем же предметом. Обсуждение возникает из разной оценки его ближайшей пользы.
+**Design lesson.** One player mentally spent the haul value; the other sees a blunt stun tool right now. With quota surplus, spending value saves the run; near the quota edge, surviving can force a desperate replacement search.
 
-**Перенос.** Покажи остаток до цели и ущерб от удара обоим игрокам. Дай возможность опустить груз, отступить или позвать помощника. Для проверки оставь тот же коридор и ту же угрозу, меняй лишь запас ценности. Если выгодно всегда бить, проверь цену потери. Если никто не пробует, проверь, успевают ли игроки понять, что удар возможен. Различай развитие внутри попытки и постоянные разблокировки профиля.
+**Transfer.** Show remaining quota and impact damage cost clearly to both players. Allow dropping the haul, retreating, or calling a teammate. Separate in-run upgrades from permanent profile unlocks. Test the same corridor across surplus and razor-thin quota states: if hitting is always optimal, raise value loss; if nobody tries it, improve affordance clarity.
 
-### How to Fish | Мастерство, экспедиция и коллекция
+### *How to Fish* | Mastery, Expedition, and Collection
 
-**Правило.** У Dazed Games ловля и продажа финансируют снасти и оружие. Трюковые попадания дают больше денег. Задания и боссы открывают острова с более опасными существами и новым оснащением. Отдельная цель для собирателей состоит в поиске редких вариантов. Игроки описывают парный трюк, где один подбрасывает рыбу, а второй стреляет в полёте. В одиночку можно самому сменить инструмент после рывка. [Описание How to Fish](https://store.steampowered.com/app/4001890/), [руководство Discipline, Killscore и Early Game](https://steamcommunity.com/sharedfiles/filedetails/?id=3786923803)
+**Rule.** Fishing and sales fund gear and weapons; trick shots boost payouts; quests and bosses unlock riskier islands and gear, while rare variants reward collectors. Players describe co-op tricks where one launches a fish and another shoots it mid-air (solo players swap tools after launch) ([How to Fish store page](https://store.steampowered.com/app/4001890/), [Steam community guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3786923803)).
 
-**Решение.** Покупка оружия меняет даже то, как игрок работает удочкой. Теперь имеют значение направление запуска и момент, когда напарник готов. У пары появляется короткая совместная задача внутри каждого улова. На уровне путешествия можно остановить привычный заработок и пойти выполнять условие перехода. Коллекционер получает причину вернуться.
+**Design lesson.** Buying a weapon transforms how the rod itself is used, creating a tiny cooperative timing beat inside every catch.
 
-**Перенос.** Разведи три цели. Дай заработать обычным способом, ускорить заработок с помощью трюка и перейти в новую область после понятного испытания. Для побочной коллекции оставь самостоятельную награду. Если редкая находка обязательна для прохода, игрок без неё может застрять уже после того, как освоил механику. Проверь обычный путь без трюков и редких выпадений, затем дай опытной паре переиграть первый участок с новым инструментом.
+**Transfer.** Separate three goals: baseline income, mastery-accelerated income, and boss/quest progression, keeping rare collectibles optional so bad RNG never blocks progression. Test both the baseline solo route and an experienced pair replaying the starter zone with new tools.
 
-### Content Warning | Вчерашняя потеря задаёт цель на сегодня
+### *Content Warning* | Yesterday's Loss Shapes Today's Plan
 
-**Правило.** Кислород и заряд камеры ограничивают съёмку. Группа возвращается, публикует ролик и смотрит его вместе. Просмотры определяют, пройдена ли трёхдневная цель. Доход от рекламы идёт на снаряжение, спонсорские контракты дают отдельную валюту для острова и головных уборов. [Описание Content Warning](https://store.steampowered.com/app/2881650/Content_Warning/)
+**Rule.** Oxygen and camera battery cap each dive. Returning squads upload and watch the recording together; views decide the 3-day quota, ad cash funds gear, and sponsor contracts unlock cosmetics ([Content Warning store page](https://store.steampowered.com/app/2881650/Content_Warning/)). If the camera is lost with a day remaining, squads can return to recover it and extract the prior recording ([Lost & Found](https://contentwarning.wiki.gg/wiki/Achievements), [camera recovery guide](https://www.charlieintel.com/games/content-warning-how-to-get-camera-back-315611/)).
 
-**Поворот.** Если камера потеряна и в текущем цикле остался день, можно вернуться за ней и извлечь старую запись. На последнем дне такого запаса уже нет. [Lost & Found](https://contentwarning.wiki.gg/wiki/Achievements), [описание возврата за камерой](https://www.charlieintel.com/games/content-warning-how-to-get-camera-back-315611/)
+**Design lesson.** Risk-tolerance clashes arise organically (operator stays for footage while teammate wants to extract), and shared playback turns one player's panic into a squad artifact.
 
-Возникают два разных решения. При встрече с опасностью оператору выгодно задержаться, когда товарищ уже хочет уйти. На следующий день приходится выбирать между новым маршрутом и местом вчерашней гибели. Совместный просмотр возвращает группе момент, который во время паники видел лишь один из участников. Это самостоятельная награда даже при скромной выручке.
+**Transfer.** Even in a lightweight prototype, save the last-loss coordinates, item ID, and brief timestamps to display a route recap showing where plans split. Note that a static map recap tests recovery motivation, not the social impact of watching captured video together.
 
-**Перенос.** Для недорогого прототипа сохрани место последней потери, имя предмета и пару отметок времени. Покажи группе схему маршрута с моментом, где планы разошлись. Это проверяет, возникнет ли желание вернуться за потерей. Эффект совместного просмотра видео такая схема проверить не может.
+### Generalized Co-op Prototype Exercise | Extraction Terminal
 
-### Прототип кооператива | Бюро потерянного багажа
+Using the baggage-tag premise from [[Narrative Through Gameplay]], test one change at a time inside the same terminal room (two primary items, one spare order, moving conveyor):
 
-Авторский эксперимент с бирками из [[Narrative Through Gameplay]]. Игроки ищут в закрытом терминале потерянные чемоданы и возвращают их владельцам. На испытании каждой версии оставь один и тот же зал, выдачу, два основных чемодана, один запасной заказ и движущуюся ленту. Сначала проверь базу, затем добавляй по одному изменению, чтобы понять, что именно сработало.
-
-| Вариант | Что добавить | Решение и цена | Что наблюдать |
+| Variant | Single Addition | Decision and Cost | Playtest Question |
 | --- | --- | --- | --- |
-| База | Пульт вызывает писк нужной бирки, световой индикатор дублирует направление | Проверить ближнюю сумку или идти по сигналу за дорогим заказом | Могут ли игроки найти и сдать хотя бы один заказ без подсказки |
-| Риск груза | Ворота закрываются. Чемодан можно оставить в проёме как упор, помяв корпус | Пожертвовать частью выплаты, чтобы успеть с двумя сумками, или сделать второй круг | Кто предложил риск, кто его увидел и как повлиял остаток до цели |
-| Мастерство | За первую сдачу доступен переносной приёмник для посылок с ленты | Один выставляет угол сброса, второй ловит на ходу. Промах отправляет сумку на ещё один круг. В одиночку приёмник можно закрепить | Поменялись ли позиции и момент запуска после покупки, пробуют ли смениться ролями |
-| Последствие | Оставленный при закрытии чемодан на следующей смене попадает в дальний отстойник. На доске остаётся его бирка | Сделать крюк за старым заказом или взять два новых поближе. Через смену заказ уходит на центральный склад | Обсудила ли группа вчерашнюю потерю до выхода, можно ли отказаться без тупика |
+| Baseline | Console pings the matching tag with audio + visual direction | Check nearby item or chase higher-value ping | Can players complete one order without text instructions? |
+| Haul Risk | Closing gates let players jam an item inside the gap, denting payout (`-20` on `110` pair vs `100` quota) | Sacrifice value to finish early or run a safer second loop | Who suggested the risk and how did remaining quota alter choices? |
+| Team Mastery | First payout unlocks a portable catch chute (solo players can mount it) | One sets launch angle, partner catches; miss loops around | Did upgrades change player positioning and role swaps, not just earn rate? |
+| Recovery Consequence | Lost item moves to a distant holding bay next shift with its tag still posted | Detour for old haul or grab two closer orders | Did the squad discuss the prior loss before departing, without creating a dead end? |
 
-**Пример расчёта для варианта риска.** Условные числа для прототипа. Цель смены 100, две сумки вместе стоят 110, за вмятину вычитают 20. Без запаса быстрый путь даёт 90 и требует ещё одной сдачи. Если уже сдано на 15, тот же манёвр даёт 105 и позволяет уйти. Медленный путь сохраняет полную стоимость, когда хватает времени. Покажи цену вмятины заранее. Сравни решения при одинаковом времени и разных накоплениях.
+**Verification.** Test without voice chat, swap roles, reload after payout (verify single payout only), and confirm solo mount/unmount works. If upgrades only speed up currency gain without changing team execution, track economy speed separately from new gameplay skill.
 
-**Проверка следующей попытки.** Перед покупкой и после неё записывай маршрут, распределение действий, причину возврата и первую идею на следующую смену. Проверь пару без голосовой связи, смену ролей, потерю груза и повторную загрузку после выдачи. Заказ должен оплачиваться один раз. В соло проверь, что переносной приёмник можно установить и снять самостоятельно. Если один участник всё время ждёт команды, дай ему собственную информацию или управление, влияющее на общую задачу. Если изменилась лишь скорость заполнения кошелька, зафиксируй ускорение заработка отдельно от нового навыка.
+## 6. Multi-Horizon Escalation and Persistence Curves
+
+When extending playtime without filler maps or repetitive grind, stack complementary progression horizons inside compact reusable spaces:
+
+- **Three-curve persistence ecosystem (IO Interactive, *Hitman: Freelancer*, 2023)**: separate slow linear `Mastery` (retained even on death), steady `Gear Wall` (items lost only if carried into a mission and abandoned), and a sharp `Shark-Fin` pool of generous utility tools wiped on campaign failure to restart improvisation ([IOI Blog, 2023](https://ioi.dk/hitman/blogs/2023/freelancer-difficulty-and-the-persistency-rules-of-freelancer-tools)). Label persistence rules plainly so losses feel systemic rather than unfair.
+- **Discrete rule constraints over stat bloat**: layer new systemic requirements rather than flat HP/damage multipliers - *Slay the Spire*'s Ascension 1-20 tiers alter AI patterns, healing, and economy while segmenting telemetry ("data is evidence, not a conclusion", [GDC 2019 Vault](https://www.gdcvault.com/play/1025731/-Slay-the-Spire-Metrics)); *Balatro* scales `Chips x Mult` across five mutation vectors and embeds delayed mechanical teachers like late-run Joker shuffling ([Game Developer, 2024](https://www.gamedeveloper.com/design/balatro-creator-unveils-a-few-slick-signposting-strategies)); *Papers, Please* stacks one new verification rule per workday while weaving scripted beats into procedural queues ([Game Developer, 2014](https://www.gamedeveloper.com/design/road-to-the-igf-lucas-pope-s-i-papers-please-i-)).
+- **Action-coupled time and variety-weighted quotas**: advance clocks only when players act or sail so push-your-luck greed feels self-authored (*Dredge*, [Game Developer, 2023](https://www.gamedeveloper.com/design/trawling-in-the-deep-how-black-salt-games-made-spooky-fishing-rpg-i-dredge-i-)), or reward distinct captured events with diminishing returns per repeat (*Content Warning*, [Press Kit](https://landfall.se/content-warning-press-kit)).
+- **Genre boundary**: sharp reset curves and rising quotas suit roguelikes, extraction runs, and mastery sandboxes; exempt meditative or cozy games, where forgiving micro-completion thresholds (`95-98%` auto-clear with crisp audio chime in *PowerWash Simulator*) sustain calm flow better than punishment.
+
+Deep dives: [[Sustainable Content Stretching and Escalation Design]], [[Story Guidance, Player Pull and Non-Linear Discovery]], and [[Boredom Breakers, Tonal Contrast and Social Pacing]].
 
 ## Common Mistakes
 
@@ -168,8 +175,8 @@ Humans misread probability (`50%` feels like `20%`). Sasha calls using raw true 
 - [ ] Core loop creates closed `A -> B -> C -> A` feedback (verified with an Interaction Matrix or Meta-Parameter producer/consumer map, avoiding cargo-cult `+5` picks).
 - [ ] Economy faucets, sinks, and scarcity caps match the target genre (20%-70% starting action band; lower for survival horror, bursty spikes for power-fantasy roguelikes).
 - [ ] Complex/multi-entity games maintain a living `eDPS`/`eHP` Player Doll sheet, weakest-enemy TTK anchor, and `1,000-10,000` Monte Carlo check (with `x1,000,000` time-skip cheat for incrementals).
-- [ ] Single-player randomness uses pity timers, entropy ramping, or shuffled bag draws instead of raw unsmoothed RNG.
-- [ ] Core excitement and major toys front-loaded inside the first 2 hours; rewards arrive in bursts with optional "clean hands" risk bets.
+- [ ] Single-player randomness uses pity timers, entropy ramping, or shuffled bag draws when unlucky streaks cause frustration (exempt transparent tabletop/probability sims and classic roguelikes that promise unrigged math, or expose an explicit toggle like *BG3* Karmic Dice).
+- [ ] Core hook and distinctive verbs appear early before typical churn windows (for progression-driven commercial Steam games, front-load major toys inside the 2-hour refund window; exempt slow-burn narrative, cozy, or puzzle games).
 - [ ] Tuning constants live in `ScriptableObject` assets, and meta-progression uses staggered reveals / 4 triggers (or is intentionally omitted).
 
 ## Verified Primary References
@@ -184,3 +191,9 @@ Humans misread probability (`50%` feels like `20%`). Sasha calls using raw true 
 - Xkoster (2024), *ПУТЬ ИНДИ* (critique of dogmatic core-mechanics-only thinking): https://youtu.be/2WEPJV0AIYA (`[41:00]`-`[43:00]`)
 - Xkoster & Mikhail Cheprakov (2025), *Potion Craft* interview (prototype-to-GIF, Google Sheets + Nuclino): https://youtu.be/eUIA3dBx160 (`[02:10:00]`, `[03:30:01]`)
 - Xkoster (2025), *Dicewood* launch retrospective (local logs vs network analytics firewall popup): https://youtu.be/PWAOlEbDFQo (`[01:45:03]`)
+- IO Interactive (2023), *Freelancer Difficulty and The Persistency Rules of Freelancer Tools*: https://ioi.dk/hitman/blogs/2023/freelancer-difficulty-and-the-persistency-rules-of-freelancer-tools
+- Anthony Giovannetti (2019), *'Slay the Spire': Metrics Driven Design and Balance*, GDC 2019 Vault: https://www.gdcvault.com/play/1025731/-Slay-the-Spire-Metrics
+- Justin Carter / LocalThunk (2024), *Balatro creator unveils a few slick signposting strategies*, Game Developer: https://www.gamedeveloper.com/design/balatro-creator-unveils-a-few-slick-signposting-strategies
+- Game Developer (2014), *Road to the IGF: Lucas Pope's Papers, Please*: https://www.gamedeveloper.com/design/road-to-the-igf-lucas-pope-s-i-papers-please-i-
+- Chris Kerr (2023), *Trawling in the deep: How Black Salt Games made spooky fishing RPG, Dredge*, Game Developer: https://www.gamedeveloper.com/design/trawling-in-the-deep-how-black-salt-games-made-spooky-fishing-rpg-i-dredge-i-
+- Landfall Games, *Content Warning Official Press Kit*: https://landfall.se/content-warning-press-kit

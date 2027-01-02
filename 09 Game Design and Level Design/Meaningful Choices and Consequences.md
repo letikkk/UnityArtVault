@@ -5,42 +5,59 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Сравни доступные действия из одного сохранения. Покажи игроку цену, ближайший отклик и последствие, которое он сможет связать с решением.
-- Проверяй и малый выбор. Ранняя демонстрация последствий полезна, универсального срока нет.
+- Compare available options from the same save state: make costs understandable, immediate feedback clear, and delayed consequences recognizable.
+- Label purely expressive roleplay choices honestly rather than disguising identical flags as mechanical dilemmas.
 <!-- tldr:end -->
 
 # Meaningful Choices and Consequences
 
-## Варианты | Choice matrix
+## Choice Matrix | Choice matrix
 
-Для каждой альтернативы укажи, что игрок знает до действия, что приобретает, чем рискует и можно ли передумать. Одна и та же концовка совместима с разными затратами, отношениями или знаниями. Честно обозначай чисто выразительный выбор, если его цель в характере реплики.
+For each non-trivial choice, record what the player knows beforehand, immediate gain, risk/cost, and reversibility. Different costs, alliances, or knowledge can still converge onto the same ending cleanly when tradeoffs feel real.
 
-| План | Немедленный результат | Позже |
+**Boundary / Exception**: Expressive dialogue or cosmetic flavor choices without systemic divergence are completely valid for character voice and tone - simply frame them honestly as expression rather than promising false branching outcomes.
+
+Illustrative two-resource dilemma (power allocation):
+
+| Option | Immediate Result | Delayed Consequence |
 | --- | --- | --- |
-| Оставить камеры включёнными | Можно проследить перемещение дежурного | Придётся искать лестницу |
-| Сразу запитать лифт | Откроется панель, сигнал камер пропадёт | Путь короче, встреча менее предсказуема |
-| Сначала сделать копию | Нужно дождаться записи, затем можно переключиться | Сохраняется улика, текущего изображения уже нет |
+| Keep cameras powered | Track patrols remotely in safety | Must take the longer stair route |
+| Route power to transport | Unlocks direct transit panel immediately | Cameras go blind; encounter becomes unpredictable |
+| Copy archive clip first | Brief wait to secure evidence, then reroute | Evidence persists, live feed is gone |
 
-## Понятность цены | Consequence signals
+### Legal order, player order | Deferred decisions
 
-Рядом с рычагом покажи направления линий. Дай игроку увидеть, как гаснет монитор. Для отложенного эффекта верни узнаваемую деталь, например сохранённый кадр в следующем разговоре. Не раскрывай заранее весь сюжет. Избегай единственной комбинации, которая всегда лучше по всем признакам, если заявлена дилемма.
+Separate a prerequisite that makes an action impossible from a recommendation about which feasible action to do first. Apply real physical, resource and rule constraints when the player commits; a list's sorting rule should not silently become an eligibility rule. If the premise allows uncertainty, an incomplete result can be an honest outcome. Preserve whether a fact is unobserved, contradictory or observed rather than turning a preferred answer or an expired hint into mandatory evidence. Price deferment in the world only when time, resources or another character would actually change.
 
-## Реализация в Unity 6 | Implementation Hooks
+Small illustrative fixture: a puppet stage has two backdrop clips, a safe temporary support for its unfinished frame, two movable silhouettes and a performance switch. The switch requires both clips attached; silhouette layout is independent and optional. Start with both clips loose and one silhouette already arranged. Exercise both paths:
 
-- Храни ключевые решения в явных перечислениях или флагах сохранений (схема версии в save JSON), а не в скрытых состояниях объектов активной сцены; при загрузке старого сейва применяй миграцию значений по умолчанию.
-- Связывай немедленное последствие с видимым состоянием мира (переключатель `Light`, состояние камеры, строка журнала), а отложенное - через общий реестр фактов, который читают диалоги, NPC и концовки.
-- Для выборов с необратимой ценой явно разделяй входную активацию, подтверждение/точку невозврата и отмену (если действие допускает передумывание).
+- Attach one clip, park the supported frame, rearrange the silhouettes, return and attach the second clip, then start the performance.
+- Keep the original silhouette layout, attach both clips, then start. The different scene on the screen is a visible consequence, not another required task.
 
-## Типовые ошибки | Failure Modes
+Attempt to start after only one clip: reject without changing the layout or consuming the incomplete attachment. Save and restore that partial state if saving is supported. Resume using ordinary controls; the player must not need a developer reset. If there is a real time budget, test ending early or with incomplete optional work using the same rules as the full sequence. A committed irreversible action can still need a genuine order constraint; the example does not require adding undo everywhere.
 
-- Ложная развилка: три кнопки ведут к одному флагу, а текст отличается лишь одной репликой без изменения риска, информации или маршрута.
-- Доминирующий вариант: одна опция всегда выгоднее по всем ресурсам и рискам, поэтому дилемма исчезает после первого чтения.
-- Скрытые штрафы без связи с решением: последствие срабатывает спустя час без узнаваемой отсылки к тому, что именно его вызвало.
+## Signaling Tradeoffs | Consequence signals
 
-## Проверка ветвей | Replay
+Trace physical conduits/lines from the control to affected equipment so players predict outcomes before flipping a switch. Echo delayed effects with recognizable callbacks (such as referencing the saved clip in later dialogue). Avoid spoiling the entire twist, and verify no single choice strictly dominates every resource and risk axis when presenting a genuine dilemma.
 
-Прогони все варианты из одного состояния, включая бездействие, отмену и повторное переключение. Сравни доступные действия, знания NPC, ресурсы и флаги после загрузки. Проверь, может ли игрок назвать цену принятого решения. На коротком прототипе попробуй дать ранний пример последствий и оцени результат. См. [[Systemic Content and Mechanics Matrices]].
+If a consequence is supposed to affect the next decision, make it appear there. Present the decision from the same world state and with real eligible options before commitment. A preview is an observation of the proposed action, not an early commit. On acceptance resolve against the current state; if circumstances changed, keep the old selection available with an explanation or offer a newly valid choice. On refusal or cancellation, preserve all unspent resources and prior progress. Test again after saving, after an interruption, and when one option has become unavailable. In a system whose state is intentionally uncertain, show what the character could reasonably know, including uncertainty, rather than every hidden outcome.
 
-**Примеры XKoster** · [Значимый выбор](https://www.youtube.com/shorts/-UJ1yq-8NcA) · [Повторяющиеся варианты, 2:00:43](https://youtu.be/89bhqEnBrFQ?t=7243)
+## Unity 6 Implementation Hooks | Implementation Hooks
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+- Store major decisions in versioned save schema enums/flags rather than transient scene-object states; migrate legacy saves with explicit defaults.
+- Bind immediate feedback to visible world state (lights, camera feeds, journal entry) and delayed callbacks to a shared facts registry read by dialogue, NPCs, and endings.
+- For irreversible choices, separate initial activation, clear point-of-no-return confirmation, and cancel cleanly.
+
+## Failure Modes | Failure Modes
+
+- **False fork**: multiple buttons flip the same flag with only cosmetic line swaps while promising a real dilemma.
+- **Strictly dominant choice**: one option beats all others on every resource and risk axis, collapsing the decision.
+- **Unconnected penalties**: consequences arrive hours later with zero recognizable tie back to the decision that caused them.
+
+## Replay Verification | Replay
+
+Run every branch (including inaction, cancel, and toggle-back) from one shared save. Compare reachable paths, NPC knowledge, resources, and persisted flags after reload. Confirm testers can state the tradeoff they paid. On short prototypes, demonstrate one small consequence early to prove the world remembers choices. See [[Systemic Content and Mechanics Matrices]].
+
+**Xkoster examples** · [Meaningful choice](https://www.youtube.com/shorts/-UJ1yq-8NcA) · [Redundant options, 2:00:43](https://youtu.be/89bhqEnBrFQ?t=7243)
+
+Methodology and checks adapted for UnityArtVault; external links point to attributed observations rather than Unity specifications.

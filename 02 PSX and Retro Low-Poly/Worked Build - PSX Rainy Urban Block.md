@@ -25,7 +25,7 @@ Use this end-to-end blueprint whenever building a retro low-poly rainy night env
 
 ## Stage 2: Blender 1:1 Blockout and Tessellation
 
-1. Set Scene Units to `Metric`, Scale `1.0`. Build along real elevations (`0.15 m` curbs, `2.1 m` doorways, `3.0 m` floor heights).
+1. Set Scene Units to `Metric`, Scale `1.0`. Build along real elevations (`0.15 m` curbs, `2.1 m` doorways as a tight 1:1 / horror override vs Pillar 09's `2.4 m` comfortable 1P baseline, `3.0 m` floor heights).
 2. Model hero building recesses (`0.4-1.0 m` porches, protruding balconies, triangular pediment or roof cornice).
 3. Cut loop subdivisions every `3.0-4.0 m` across roads, retaining walls, and long facades.
 4. Add `Col` vertex color layer:
@@ -76,7 +76,7 @@ Capture 6 views at actual gameplay resolution (`480x270` upscaled): spawn corrid
 
 ## Checklist
 
-- [ ] 1:1 scale verified against doorway (`2.1 m`) and eye height (`1.7 m`).
+- [ ] 1:1 scale verified against player capsule traversal, doorway (`2.1 m` tight 1:1 horror override; use `2.4 m` baseline for standard 1P/3P action), and eye height (`1.7 m`).
 - [ ] All walls and road ribbons subdivided every `3-4 m`.
 - [ ] Damp plinth and alcove AO baked in Blender `Col` layer.
 - [ ] Zero affine warp on ground roads; `0.25-0.40` on architecture.

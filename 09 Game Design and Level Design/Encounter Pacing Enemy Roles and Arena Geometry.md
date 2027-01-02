@@ -47,7 +47,7 @@ Compose enemies like chess pieces that react with each other and geometry:
 
 ### Practitioner Rules from Xkoster and *REPLACED*
 - **Rule of 2-3 active archetypes per fight**: Introduce 1 new role safely in isolation before pairing it with 1-2 learned roles.
-- **Visual/mechanical readability symmetry (`cZh5YN0qjx8`, `[01:35:01]`)**: Distinct enemy behaviors MUST have distinct silhouettes/colors. Two different sprites sharing identical behavior confuse players just as badly as two behaviors sharing one sprite.
+- **Visual/mechanical readability symmetry (`cZh5YN0qjx8`, `[01:35:01]`)**: Pair distinct enemy combat roles with distinct silhouettes/colors for instant tactical readability (two sprites sharing identical behavior confuse players just as badly as two behaviors sharing one sprite). Exception: deliberate disguise, mimic, or paranoia mechanics (*Prey*, *The Thing*, *Among Us*) intentionally subvert visual identity, substituting subtle behavioral, audio, or investigative tells.
 - **Mirrored player rules (`cQIXAOPGdV4`, `[10:00]`-`[11:00]`)**: Mirror player mechanics onto enemies - in LD52, a bug inspired enemies that harvest resources, grow visually larger as priority targets, shoot back, and burst accumulated loot on death.
 - **Anti-camping Pac-Man chaser & auto-aim balance (`cQIXAOPGdV4`, `[11:00]`-`[15:01]`)**: Add one dedicated player-chasing archetype (inspired by Pac-Man's ghosts) to ban standing still in a safe corner. If nearest-target auto-aim makes defending one side trivial, pair randomized target spread across the screen with a resource-charged AoE release valve.
 
@@ -59,7 +59,7 @@ From the *REPLACED* interview citing Batman Arkham / Insomniac *Spider-Man* GDC 
 
 ## 4. Arena Geometry Rules (3D Action-Shooter / Brawler Pattern)
 
-For **3D action-shooters and brawlers**, apply these *Level Design Book* layouts during greyboxing (workstation override: author blockouts in Blender, or Sculta for simple solids, instead of ProBuilder; see [[Level Design Metrics ProBuilder Greyboxing and Spatial Flow]]). **Do NOT force these rules onto cramped horror corridors, stealth rooms, boss set-pieces, or turn-based grids**:
+For **3D action-shooters and brawlers**, apply these *Level Design Book* layouts during blockout (choosing ProBuilder, Blender, or Sculta by workflow fit; see [[Level Design Metrics ProBuilder Greyboxing and Spatial Flow]]). **Do NOT force these rules onto cramped horror corridors, stealth rooms, boss set-pieces, or turn-based grids**:
 1. **Entry Observation Perch (Safe Preview)**: Let players scan silhouettes, patrols, and high-ground threats for `2-4 s` from a doorway or balcony before triggering aggro.
 2. **Circulation Loops (No Dead-End Boxes)**: Build ring or figure-8 loops with `3.5 - 5.0 m` flanking lanes so players and `NavMesh` agents kite and flank without corner-trapping.
 3. **Flankable Cover (`4 - 8 m` spacing)**: Place cover one sprint/dodge interval apart, always leaving at least one vulnerable flank angle to punish camping.

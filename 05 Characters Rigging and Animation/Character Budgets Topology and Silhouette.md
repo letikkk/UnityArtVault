@@ -19,7 +19,7 @@ A sculpted hero character that looks great in a static ZBrush turntable falls ap
 
 | Style Tier | Total Triangles | Bone Count | Texture Set |
 | --- | --- | --- | --- |
-| PSX / Retro Horror NPC | `300 - 1,200 tris` | `18 - 32` | Single `128x128` or `256x256` atlas |
+| PSX / Retro Low-Poly Character | `300 - 1,200 tris` | `18 - 32` | Single `128x128` or `256x256` atlas |
 | Stylized Indie Hero | `4,000 - 15,000 tris` | `45 - 70` | One `1024` or `2048` body + optional hair/prop |
 | Semi-Realistic PBR Hero | `12,000 - 35,000 tris` | `70 - 120` (w/ facial/cloth; `45 - 70` base) | `2048` head/skin + `2048` clothes/gear |
 | Background Crowd / Distant NPC | `150 - 3,000 tris` | `15 - 30` | Shared low-res texture atlas |
@@ -55,7 +55,7 @@ Every hinge joint (elbow, knee, finger, ankle, wrist) needs **3 dedicated loops*
 
 ## Checklist
 
-- [ ] Character built to real human proportions (`1.65 - 1.85 m` tall, feet planted at `Z = 0`).
+- [ ] Character built to Art Bible proportions (`1.65 - 1.85 m` realistic humanoid baseline; stylized chibi/toon, creatures, animals, and bosses follow their own Art Bible scale), feet/base planted at `Z = 0`.
 - [ ] Joint topology matches style tier: `3` clean quad loops for mid/high-poly characters, or collapsible diamond/triangle joints (`2` inner / `3` outer edges) for PSX low-poly (`300-1,200 tris`).
 - [ ] Rest pose includes slight natural elbow/knee bend.
 - [ ] Hidden inner body polygons deleted under solid clothes.

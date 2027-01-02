@@ -5,45 +5,45 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Храни подтверждённые решения, ссылки и следующий проверяемый шаг в документах конкретного проекта. Перед продолжением сверяй их с актуальными файлами.
-- Обновляй только затронутые записи после содержательной работы. Память работает через чтение и запись файлов агентом.
+- Store confirmed decisions, relative paths, verification status, and the single next reproducible step inside the target game project's docs, verified against the live working tree.
+- Update only affected entries after substantive work; never write documentation files for read-only reviews or quick questions.
 <!-- tldr:end -->
 
 # Persistent Project Memory
 
-## Вход в проект | Resume
+## Resuming a Project | Resume
 
-Определи корень нужной игры, правила репозитория и существующие документы. Вначале прочти краткий статус и связанные решения. Открой только относящиеся к задаче сцены, материалы и тесты. Проверь версии редактора и пакетов конкретного проекта. Сверь изменения рабочей копии. При расхождении отметь дату, ожидаемое поведение и наблюдаемый факт. Не объявляй баг новым замыслом.
+Locate the target game root, repo instructions, and existing docs. Read the short status summary and relevant decision entries first, then open only the scenes, scripts, assets, and tests tied to the current task. Verify editor/package versions and working-tree changes directly. If code disagrees with docs, record date, expected behavior, and observed fact rather than relabeling a bug as intentional design.
 
-Если есть своя структура, используй её. Для новой игры начни с интервью по [[Living Game Design Documents]] и занеси ответы в GameVision.md или существующий GDD. Для продолжающейся разработки без документации начни со страницы статуса. Для консультации, проверки соединения или чтения ничего не создавай. Записи принадлежат конкретной игре и не переносятся в общую базу.
+Reuse existing project documentation conventions whenever present. For new games without docs, start lightweight with a concise Core Brief in `GameVision.md` (see [[Living Game Design Documents]]). For active ongoing projects without docs, create only `DevelopmentStatus.md`. Never scaffold docs for read-only reviews, questions, or connection checks, and never copy game-specific facts into the shared UnityArtVault.
 
-## Восемь шаблонов | Files
+## Eight Optional Templates | Files
 
-| Файл в GameDocumentation | Когда нужен |
+| File under `GameDocumentation/` | Use When Needed |
 | --- | --- |
-| GameVision.md | Стартовое интервью, полный сюжет или цикл партии, Style ID, интерфейс, решения и границы |
-| ArtBible.md | Эталонные кадры, палитра, формы, UI, характер движений и исключения |
-| Narrative.md | Мир, события, известные факты, порядок получения улик |
-| GameSystems.md | Правила, состояния, связи и проверка механик |
-| AssetRegistry.md | ID, исходник, путь в игре, статус замены и лицензия |
-| DesignDecisions.md | Решение, альтернатива, причина, последствия, условие пересмотра |
-| DevelopmentStatus.md | Что работает, как проверено, где продолжить |
-| KnownIssues.md | Как повторить, что ожидалось, что произошло, следующий тест |
+| `GameVision.md` | Proportional Core Brief (default) or full living GDD, loop, visual direction, UI, decisions, and scope line |
+| `ArtBible.md` | Curated references, silhouette/palette/material rules, UI tone, motion feel, and out-of-style boundaries |
+| `Narrative.md` | World facts, story beats, player observations, and clue recovery order |
+| `GameSystems.md` | Rules, state machines, transitions, and verification checks |
+| `AssetRegistry.md` | ID, source/author, project path, placeholder status, and verified license |
+| `DesignDecisions.md` | Choice, rejected alternative, rationale, dependencies, and revisit condition |
+| `DevelopmentStatus.md` | Current working state, verified evidence, blockers, and next step |
+| `KnownIssues.md` | Repro steps, expected vs actual behavior, and next check |
 
-Инструмент `_tools/project_memory.py` принимает корень Unity-проекта. По умолчанию он показывает состояние шаблонов. Пример создания только отсутствующей страницы при работе над игрой:
+`_tools/project_memory.py` accepts a Unity project root and reports template status without writing by default. Pass `--create` strictly for missing pages needed during active implementation:
 
 ```bash
 python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/project_memory.py "/path/to/game" --create DevelopmentStatus
 ```
 
-Заполни созданную страницу конкретными фактами в том же сеансе. Список шаблонов не заменяет проверку других папок с документацией. Не добавляй секреты, личные данные, содержимое переписки и абсолютные пути с другой машины.
+Populate newly created pages with real verified facts in the same session. Never store secrets, personal data, raw chat dumps, or machine-specific absolute paths in project docs.
 
-## Завершение | Handoff
+## Session Handoff | Handoff
 
-Запиши дату, принятое решение и причину, затронутые пути относительно проекта, проверку и результат, незакрытый риск и ближайший воспроизводимый шаг. Обновляй действующую запись вместо дублирования одинаковых сводок. Сохраняй ручные заметки. Прежнее решение при смене курса помечай заменённым. Убедись, что ссылки доступны и следующий чат сможет понять, что осталось проверить.
+Record date, decision + rationale, affected relative paths, verification command/capture + result, open risks, and the single next reproducible verification step. Update active entries in place instead of cloning duplicate summaries, keep human notes intact, and mark superseded decisions clearly. Verify a fresh session can read the status doc and execute the next step without seeing the prior chat.
 
-Пример. Управление в лифте оставлено ради возможности отступить. Проверен обычный вход. Пропуск пути с открытой панелью ещё не проверен. Далее открыть панель, пропустить поездку, проверить фокус и выход. См. [[Living Game Design Documents]].
+Example: "Manual control kept on interactive transit panel to preserve retreat choice (`Assets/Scripts/TransitPanel.cs`). Verified normal entry and cancel in Play Mode. Unverified: triggering skip while panel focus is open. Next step: open panel, trigger skip, verify UI focus return and exit collider." See [[Living Game Design Documents]].
 
-**Примеры XKoster** · [Способы организации Dicewood, 40:03](https://youtu.be/PWAOlEbDFQo?t=2403) · [Назначение документа, 49:19](https://youtu.be/89bhqEnBrFQ?t=2959)
+**Xkoster examples** · [Dicewood organization, 40:03](https://youtu.be/PWAOlEbDFQo?t=2403) · [Doc purpose, 49:19](https://youtu.be/89bhqEnBrFQ?t=2959)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+Methodology and checks adapted for UnityArtVault; external links point to attributed observations rather than Unity specifications.

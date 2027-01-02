@@ -5,37 +5,40 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Give the player the meaningful verbs of an in-world device. Если задача в работе за компьютером, игрок сам открывает программу, выбирает файл и запускает загрузку.
-- Храни состояние устройства отдельно от окна. Проверь уход, возвращение, отказ, повторное действие и последствия в игровом мире.
+- Give the player the meaningful verbs of an in-world device. When a task involves a computer, let the player open the app, select the file, and trigger the action directly.
+- Store device state outside the UI window. Verify stepping away, returning, failure recovery, repeat actions, save/load parity, and real world consequences.
+- Match OS and device chrome to the setting's era; add CRT/scanline/flicker OFF toggles only when the device or scene uses retro display effects.
 <!-- tldr:end -->
 
 # Diegetic Computers, Operating Systems and Interactive Devices
 
-## Сколько ОС нужно игре | Device scope
+## Device Scope
 
-Сначала опиши задачу, доступную информацию и риск. Для одного переключения хватит панели с индикатором. Для расследования полезны рабочий стол, окна, почта, файловый менеджер и история работы. Реализуй один сквозной сценарий до добавления второстепенных приложений. Декоративные окна не должны выглядеть рабочими.
+Start by writing down the player's task, the information available on the device, and the stakes or risk. A single toggle needs only a switch panel with a clear indicator. An investigation or simulation justifies a desktop, windows, email, file manager, and activity log. Ship one end-to-end interactive flow before adding secondary apps. Decorative windows should never look clickable if they do nothing.
 
-## Рабочий стол и загрузка | Desktop walkthrough
+Match the hardware and OS visual language strictly to the game's setting and era. Retro settings may call for 1980s monochrome CRT terminals or 2000s beveled Windows XP / Windows 2000 Classic chrome and keypad LCD phones; modern or futuristic settings should use contemporary flat/mobile interfaces or sci-fi holo-slates. Do not force retro chrome or CRT shaders onto settings that do not call for them, and provide an OFF toggle whenever screen-space CRT, scanline, or flicker effects are active.
 
-1. Игрок садится за ПК. Видны экран, способ выйти и текущий фокус. Курсор управляет рабочим столом. Нажатие, открывшее ПК, не запускает первую иконку.
-2. В письме есть номер записи и время. В приложении архива игрок выбирает папку и сверяет превью двух файлов. Ошибочный выбор можно исправить до отправки.
-3. Кнопка «Скачать» запускает одну операцию по идентификатору файла. Статус показывает получателя и прогресс. Для занятого диска есть конкретная причина отказа и доступный выход.
-4. Игрок может отойти. Если по замыслу работа продолжается в фоне, прогресс живёт в устройстве. После возвращения приложение показывает актуальный результат. Прерывание питания имеет явное правило возобновления.
-5. Готовый файл появляется на носителе. Другой терминал проверяет фактическое содержимое носителя. Само открытие окна не завершает квест.
+## Desktop Walkthrough
 
-## Разные устройства | Interaction patterns
+1. The player sits at the PC. The screen, exit control, and current focus target are immediately visible. Mouse cursor or gamepad navigation drives the desktop. The input that opens the PC must not immediately click the first icon underneath.
+2. An email specifies a record ID and timestamp. Inside the archive app, the player browses to a folder and compares previews of two files. Wrong selections remain reversible before confirmation.
+3. Clicking Download starts a single operation keyed by file ID. Status shows the target destination and progress. A full disk or denied permission prints a specific reason and leaves an obvious exit path.
+4. The player can step away. If the design lets background tasks run, progress lives inside the device state rather than the window widget. Returning displays the current status. Power loss follows an explicit resume or restart rule.
+5. The finished file lands on the target storage medium. A second terminal inspects the actual medium contents. Merely opening a window never completes the objective.
 
-| Устройство | Решение | Обратная связь |
+## Interaction Patterns
+
+| Device | Player Decision | Feedback |
 | --- | --- | --- |
-| Телефон | Ответить сейчас или прочесть сообщение позже | Непрочитанное остаётся доступным |
-| Командный терминал | Выбрать команду и аргумент | История, подсказка синтаксиса и исправимая ошибка. Только игровые команды |
-| Камеры наблюдения | Выбрать канал и заметить движение | Номер канала, время кадра, явная потеря сигнала |
-| Панель оборудования | Включить питание и открыть шлюз | Переключатель, лампа и дверь согласованы даже при отказе |
+| Phone | Answer now or read the message later | Unread state persists until opened |
+| Command terminal | Choose a command and argument | History, syntax hint, recoverable error. Game commands only |
+| Security cameras | Switch channels and spot motion | Channel ID, frame timestamp, explicit signal-loss state |
+| Equipment panel | Restore power and open the airlock | Switch, indicator lamp, and door stay synced even on failure |
 
-## Проверка фокуса и сохранения | Focus and persistence
+## Focus and Persistence
 
-Мышью и геймпадом пройди вход, смену окна, потерю фокуса, отмену и выход. Первое нажатие «Назад» закрывает верхний диалог, затем возвращает игрока в мир. Проверь возможность прочесть экран при реальной дистанции и без CRT. При необходимости предложи приближение экрана и масштаб текста.
+Walk through entry, window switching, focus loss, cancel, and exit with both mouse and gamepad. The first Back/Cancel press closes the top-most dialog; the next returns the player to world control. Check legibility at real camera distance and with retro display effects turned off. Offer camera zoom and text scaling if needed.
 
-Сохранись в середине загрузки. Загрузи игру, открой то же приложение и запроси тот же файл повторно. Проверь, что операция продолжается по принятому правилу, экземпляр награды один и камера снова управляется после выхода.
+Save midway through a download. Reload, reopen the same app, and request the same file again. Confirm the operation resumes or restarts per the design rule, only one reward instance is created, and camera control returns cleanly after exit.
 
-См. [[UI Art Direction, Reference Analysis and Visual Fidelity]] и [[Interaction Depth and Systemic Object Design]].
+See [[UI Art Direction, Reference Analysis and Visual Fidelity]] and [[Interaction Depth and Systemic Object Design]].

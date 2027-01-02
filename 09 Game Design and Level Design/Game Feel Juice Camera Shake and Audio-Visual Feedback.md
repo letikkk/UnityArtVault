@@ -8,7 +8,7 @@ status: verified
 - Missing feedback, juice, audio, or animation is the #1 indie failure mode (`69%`, `18/26` builds in Xkoster's 18-Games stream `cZh5YN0qjx8`); treat input-to-outcome confirmation as clarity first and decoration second.
 - Scope hitstop (`33-100 ms`) and squash-and-stretch (`8%-20%`) to stylized action/arcade genres - dial them down or omit them in grounded PSX horror, tactical sims, or quiet narrative/puzzle titles.
 - **Never use `MaterialPropertyBlock` for URP hit-flashes**: it BREAKS SRP Batcher and GPU Resident Drawer batching. Swap to a shared pre-warmed flash `Material`, use pooled per-enemy material instances (disposed on destroy), or use GPU instancing instead.
-- Budget polish (`полишинг`) honestly: it can consume up to **80% of dev time**, costs far more in action/crowd games than turn-based/card games, and requires aiming **110%-150%** past your perceived finish line.
+- Budget polish (`полишинг`) honestly by genre: heavier in real-time action/physics/crowd games (where practitioner estimates cite up to **80% of dev time** and **110%-150%** past the perceived finish line) than in turn-based/card games; cap polish strictly on rapid validation prototypes so feel work never blocks proving the core loop.
 <!-- tldr:end -->
 
 # Game Feel Juice Camera Shake and Audio-Visual Feedback
@@ -97,7 +97,7 @@ Layer three synchronized channels on every key action:
 - [ ] Hit-flashes preserve URP SRP Batcher (shared pre-warmed flash `Material` swap or pooled instances; ZERO `MaterialPropertyBlock` on SRP-Batched renderers).
 - [ ] Camera shake uses `trauma^2`/`trauma^3` + Perlin noise (or Cinemachine 3 Impulse) with `0%-100%` accessibility scaling and Reduce Screen Flash support.
 - [ ] High-frequency tweens/VFX are pooled/zero-alloc (`LitMotion`), and clustered SFX enforce playback cooldowns.
-- [ ] Production schedule accounts honestly for polish (up to 80% of dev time; heavier in action/crowds than turn-based/card games).
+- [ ] Production schedule budgets polish honestly by genre (heavier in real-time action/crowds than turn-based/card games; tightly capped during rapid validation prototypes) and delivers baseline hit confirmation alongside core mechanics.
 
 ## Verified Primary References
 

@@ -22,7 +22,7 @@ Saying "looks good" does not raise project quality. Use concrete, evidence-backe
 An asset, level block, or playable vertical slice fails immediately and returns to work if ANY applicable gate triggers:
 - Pink/magenta missing shader or broken material reference (`Hidden/InternalErrorShader`).
 - Inverted backface normals visible from the player route.
-- Floating ground prop (> 2 cm air gap), disconnected architectural joinery (balusters stopping short of handrails, floating rails/brackets, detached hanging lamp rods lacking roof attachment, unseated newel/fence posts, workbenches buried half inside walls, doors clipping solid walls), or buried doorway blocking the player capsule.
+- Floating ground prop (> 2 cm air gap when meant to sit grounded), unintended disconnected structural joinery (parts stopping short of their mount/support, floating fixtures lacking ceiling/wall anchors, unseated posts/foundations, furniture clipping inside solid walls), or blocked doorway impeding the player capsule.
 - Non-uniform or unapplied Transform scale != `(1, 1, 1)` on root prefab causing physics/collider bugs.
 - Console compilation errors or repeating Play Mode `NullReferenceException`s.
 - Uncredited third-party audio/textures, copyrighted test brands/DMCA music, or `AudioClip.Create` procedural synthesis (when project policy bans procedural synthesis).
@@ -58,7 +58,7 @@ When all 10 criteria apply, `sum(weight_i) = 10.0`. Cross-check Doorway, Corrido
    - Spawn / approach shot at eye height (`1.7 m`).
    - Grazing-angle shot checking reflections, wet puddles, or bevel highlights.
    - Close-up seam shot (ground plinth contact, corner UV seam, doorway frame).
-   - Architectural joinery close-up (baluster-to-handrail top sockets, tread-to-stringer seams, door jamb/hinge/swing depth, barrel hoop clearance).
+   - Structural joinery and ground-contact close-up inspecting the scene's most complex joints, mounts, seams, or clearances (e.g., stair/railing sockets, ceiling/wall fixture anchors, door hinge/swing depth, sci-fi bulkhead seams, or prop-ring clearances - whatever exists in the scene).
    - High overview / grayscale readability check.
 2. Inspect shots **without** reading the commit description or defending why a shortcut was taken.
 3. For every criterion below `8.5`, cite a specific visible pixel region (for example: "lower wall plinth at corner lacks damp darkening and floats visually against pavement").
@@ -75,9 +75,9 @@ Visual craft inside Unity does not guarantee player retention or storefront clic
 | Missing feedback, juice, audio, or animations | 18 / 26 | 69% | Impact audio, hit/pickup confirmation, muzzle spawns, death/win banners |
 | Genre, theme, AI-slop, asset-pack, or copyright mismatch | 17 / 26 | 65% | Unified pack style, zero telltale AI/Claude UI, no copyrighted cars or DMCA tracks |
 | Unreadable affordances, missing goal, or hidden stakes | 14 / 26 | 54% | Visible HP, currency, spins/stakes, core verbs, and active Continue buttons |
-| First-60s onboarding or instant confusion/death | 14 / 26 | 54% | Zero 3-5s instant deaths, no unskippable text walls, replayable tutorial hints |
-| Camera, controls, soft-locks, crashes, or tech bugs | 12 / 26 | 46% | Multi-monitor safety, cursor direction, Quit/Restart access, zero autosave dead-ends |
-| UI clutter, tiny fonts, unreadable text, or forced CRT | 11 / 26 | 42% | Readable contrast/sizes, no debug-log combat spam, mandatory CRT OFF toggle |
+| First-60s onboarding or instant confusion/death | 14 / 26 | 54% | Clear early controls and stakes; no confusing/slow-recovery instant deaths (exempt intentional high-lethality instant-respawn twitch/arcade games like *Hotline Miami* / *Super Meat Boy* where `< 0.5 s` retry teaches timing) |
+| Camera, controls, soft-locks, crashes, or tech bugs | 12 / 26 | 46% | Multi-monitor safety, cursor direction, platform-idiomatic Quit/Restart access, zero autosave dead-ends |
+| UI clutter, tiny fonts, unreadable text, or forced CRT | 11 / 26 | 42% | Readable contrast/sizes, no debug-log combat spam, CRT/scanline OFF toggle whenever retro FX are used (`N/A` if absent) |
 | Pacing dead air, tedium, slow respawn, or info dumps | 8 / 26 | 31% | Fast respawn, cut empty walking turns, zero heavy opening exposition dumps |
 
 See [[Playtesting Critique and 18-Games Failure Taxonomy]] for the full per-build breakdown and retention thresholds (target demo median `>= 30 min`, `N >= 1,000` before pitching publishers).
@@ -87,7 +87,7 @@ See [[Playtesting Critique and 18-Games Failure Taxonomy]] for the full per-buil
 Use these falsifiable go/no-go checks on vertical slices, pitch builds, and Steam screenshots:
 - **AI-Slop Perception Gate**: Reject any capsule, card, icon, character, or loading screen that reads as cheap AI slop (extra fingers, melting upscales, generic candle-hat tropes, default Claude loading UI, or bland LLM prose). In publisher roasts (`i4DFelpBalk`), *perceived* slop destroys trust just as hard as literal AI slop. See [[AI Pragmatism Craft and Avoiding AI Slop in Game Dev]].
 - **Focal Point, Contact Shadows, and VFX Containment**: From Xkoster's live *Mr. Bill* screenshot teardown (`h1xl0lxzE4s`), verify every key screenshot has ONE unmistakable focal point, grounded character shadows, clean SSAO (no dirty halos on fence planks or nails), contained smoke/fire particles (never escaping barrel bounds), and cohesive store-asset palettes.
-- **First-3-Seconds Capsule and 200 ms Trailer Check**: Players scan Steam visually and judge icon/capsule + title in ~3 seconds (`z_mz3VvpIsg`, `Qn0rv2aRiXM`). Trailers must hook within the first 200 ms - 5 s (never open on a black screen or slow static map; `jEFzuT2wx4A`). See [[Steam Store Page Capsules Next Fest and Indie Marketing]].
+- **First-3-Seconds Capsule and 200 ms Trailer Check**: As high-conversion Steam storefront heuristics, players scan icon/capsule + title in ~3 seconds (`z_mz3VvpIsg`, `Qn0rv2aRiXM`), and cold-feed trailers benefit from hooking within 200 ms - 5 s rather than opening on a black screen (`jEFzuT2wx4A`). Prestige atmospheric teasers or festival reels may open slower when audience intent is already captured. See [[Steam Store Page Capsules Next Fest and Indie Marketing]].
 - **Screenshot-vs-Motion Parity**: Ensure 3rd-person angles, inventories, and static menus match the polish bar shown in hero action GIFs (`i4DFelpBalk`). Clean and align HUD elements before capturing trailers.
 
 ### Anti-Toxic-Positivity Critique Discipline
@@ -102,15 +102,15 @@ Use these falsifiable go/no-go checks on vertical slices, pitch builds, and Stea
 - Penalizing an isolated static prop for Audio/VFX or LODs instead of re-normalizing N/A rubric weights.
 - Changing 12 things randomly per pass without comparing exact matched before/after camera angles.
 - Trusting friends' polite praise instead of silent blind playtests and harsh storefront eye tests.
-- Missing disconnected balusters/railings, detached hanging lamp rods, protruding stair treads, 2-leg wall-buried workbenches, or parallax tangents by reviewing only wide shots without an architectural joinery close-up.
-- Accepting glossy plastic toon furniture, blown-out over-lit tabletops, mixed stepped-voxel barrels beside plain smooth slabs/empty stands, or un-fogged floating black PSX doorway cutouts.
+- Missing disconnected structural joints, detached hanging fixtures, wall-clipping furniture, or parallax tangents by reviewing only wide shots without a contact/joinery close-up.
+- Accepting unintended shader/finish clashes against the project Art Bible (e.g., accidental glossy default sheen inside matte sets, blown-out surfaces, smooth high-poly shapes accidentally mixed into stepped voxel scenes, or un-fogged floating doorway cutouts).
 
 ## Checklist
 
 - [ ] All applicable hard fail gates pass with zero exceptions.
 - [ ] For hero/vertical-slice reviews: minimum 4 matched Play Mode screenshots captured, applicable rubric weights re-normalized cleanly, and weighted score `>= 8.5 / 10` (`>= 7.5` background shells).
 - [ ] For solo prototypes/static props: lightweight hard-gate pass/fail check completed without busywork `QA/` archiving overhead.
-- [ ] Vertical-slice/demo builds audited against 18-Games top blockers (feedback, style/AI-slop, affordances, first-60s, soft-locks, CRT OFF toggle).
+- [ ] Vertical-slice/demo builds audited against 18-Games top blockers (feedback, style/AI-slop, affordances, first-60s clarity with instant-respawn exceptions noted, soft-locks, CRT OFF toggle when retro FX exist).
 - [ ] Key screenshots checked for one clear focal point, clean SSAO/contact shadows, contained VFX, and 3-second capsule/trailer readability.
 - [ ] Before/after frames saved under `QA/` for milestone regression tracking.
 

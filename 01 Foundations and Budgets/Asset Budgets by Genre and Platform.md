@@ -19,7 +19,7 @@ An asset is only "high quality" if it hits the art direction AND ships at stable
 
 All triangle, SetPass, CPU/GPU, and RAM/VRAM figures below are **starting production heuristics**, not hard Unity 6.7 engine ceilings. Real scenes running GPU Resident Drawer on `Forward+` or `Deferred+` vary heavily based on material consolidation, shadow casters, and overdraw.
 
-| Asset Class | PSX / Retro Horror | Stylized Indie | Semi-Realistic PBR | Realistic AA |
+| Asset Class | PSX / Retro Low-Poly | Stylized Indie | Semi-Realistic PBR | Realistic AA |
 | --- | --- | --- | --- | --- |
 | Hero building / landmark | 400 - 1,800 tris | 2,000 - 8,000 tris | 8,000 - 25,000 tris | 25,000 - 80,000 tris |
 | Repeating background shell | 40 - 250 tris | 200 - 1,200 tris | 1,000 - 4,000 tris | 4,000 - 15,000 tris |
@@ -55,9 +55,9 @@ Platform RAM, VRAM, and build-size guardrails before shipping:
 
 Measure every budget on a standalone Development build on target hardware rather than the Unity Editor. See [[Unity 6 CPU GPU Profiling Frame Debugger and RenderDoc Triage]], [[Unity 6 Memory Management GC Elimination and Addressables Budgets]], and [[Unity 6 Automated Testing Performance CI Screenshot Regression and Build QA]].
 
-## Worked Example: Budgeting a Wet Rainy Street Block
+## Worked Example: Budgeting a Wet Rainy Street Block (PSX / Retro Low-Poly)
 
-Suppose you build a 120 m urban street corridor at 1:1 scale in Unity 6 URP:
+This example covers a dark urban street; the same rendering-tier budgets apply equally to daylight platformers, cozy towns, or retro racers. Suppose you build a 120 m urban street corridor at 1:1 scale in Unity 6 URP:
 
 - 4 hero buildings (1,200 tris each) = 4,800 tris; shared 256 px atlas or 512 px panel tiles.
 - 10 background shells (150 tris each) = 1,500 tris.

@@ -6,9 +6,9 @@ status: verified
 
 <!-- tldr:start -->
 - Lock character movement metrics in a `Gym_Metrics.unity` scene using **comfortable 1P/3P baselines** (`1.2-1.5 m W x 2.4 m H` 1P doors, `2.5-3.5 m` corridors, `3.0-3.5 m` ceilings); treat Pillar 07's narrower `1.0-1.2 m W x 2.1 m H` / `1.8-2.4 m` dimensions strictly as claustrophobic horror / grounded realistic overrides.
-- On this workstation create blockout models inside Blender or Sculta, then import into Unity. For other workflows allowing in-engine modeling, use Unity 6 **`com.unity.probuilder`** with native Editor **Grid and Snap** tools (`ProGrids` is obsolete/removed), a `1x1x1` `Unity-meter` cube, `Ctrl+Shift` collider surface snapping, and inverted-normals box rooms for fast interiors.
+- Choose blockout tooling by workflow fit: **ProBuilder** (`com.unity.probuilder`) for rapid in-Unity collision/NavMesh/camera playtest iteration (with native Editor **Grid and Snap**; `ProGrids` is obsolete/removed), **Blender** for complex/organic kits evolving into production art, or **Sculta** for watertight programmatic CAD/mechanical/architectural meshes.
 - For atmosphere- or hook-driven indies, pair iterative greyboxing (`грейбоксинг`) with a **1-room vertical-slice look-dev check** rather than blocking out the entire game untextured first; exempt puzzles, mazes, and tension corridors from mandatory 2-second exit sightlines.
-- Audit playable levels with a live **2:30 semantic-load timer** (`смысловая нагрузка`), alternate tight corridors and open vistas (`пейсинг`), follow the spatial guidance ladder, ban blind leaps of faith, and prune duplicate meaningless map paths.
+- Audit traversal stretches for intentional experiential value (`смысловая нагрузка`) rather than accidental dead air (use a **2:30 semantic-load timer** and `10-20 s` beat check on action/platformer levels; exempt contemplative traversal and horror buildup). Alternate tight corridors and open vistas (`пейсинг`), follow the spatial guidance ladder, ban blind leaps of faith, and prune duplicate meaningless map paths.
 <!-- tldr:end -->
 
 # Level Design Metrics ProBuilder Greyboxing and Spatial Flow
@@ -33,11 +33,17 @@ Build a reusable `Gym_Metrics.unity` scene containing ruler blocks, stairs, ramp
 
 Keep 1 Unity unit = 1 meter (`1:1` scale) so blockouts hand off cleanly to modular art kits in [[Asset Budgets by Genre and Platform]].
 
-## 2. Unity 6 ProBuilder Greyboxing + 1-Room Look-Dev Slice
+## 2. Blockout Tooling Choice (ProBuilder, Blender, Sculta) and 1-Room Look-Dev Slice
 
-Local override: import blockouts authored inside Blender or Sculta. Use Unity for placement and testing. Skip the ProBuilder modeling steps below on this PC. See [[From Blockout to Production-Ready Assets]].
+Select blockout tooling by workflow fit and honor explicit project preferences when a target repository standardizes on one tool:
 
-For projects permitting in-engine modeling, use Unity's official **`com.unity.probuilder`** package (verified for **Unity 6.7 LTS** and **Unity 6.3 LTS**; avoid archived CSG plugins like `SabreCSG`). **Do NOT install `ProGrids`** (`com.unity.progrids` is obsolete/removed) - use Unity Editor's native Scene View **Grid and Snap** tools integrated directly with ProBuilder:
+| Tool | Best For | Key Strength |
+| --- | --- | --- |
+| **ProBuilder** (`com.unity.probuilder`) | Rapid in-Unity greyboxing | Instant collision, NavMesh, sightline, and camera playtest iteration inside Unity 6 |
+| **Blender** | Complex, curved, or organic spaces | Evolves directly into modular UV-mapped production kits |
+| **Sculta** | Deterministic CAD, mechanical, or architectural solids | Pure-Rust watertight booleans, lofts, gears, brackets, and fast multi-view studio checks |
+
+When using Unity's official **`com.unity.probuilder`** package (verified for **Unity 6.7 LTS** and **Unity 6.3 LTS**; avoid archived CSG plugins like `SabreCSG`), **do NOT install `ProGrids`** (`com.unity.progrids` is obsolete/removed) - use Unity Editor's native Scene View **Grid and Snap** tools integrated directly with ProBuilder:
 1. **Enable Unity Editor Grid and Snap** at `0.5 m` or `1.0 m` increments (`0.25 m` only for fine stairs/trim).
 2. **Speed up rough blockouts**: use `Ctrl+Shift` dragging to snap props onto collider surfaces (`vdBbZVYzzgw`), and use a ProBuilder box with **inverted normals** to prototype quick interior rooms (`3SGzSTaTqtc`).
 3. **Semantic greybox materials**: mid-grey = floor/walls; bright orange/yellow = climbable/interactive; deep blue/red = hazards/locked; warm emissive = light shafts/leading cues.
@@ -47,7 +53,7 @@ For projects permitting in-engine modeling, use Unity's official **`com.unity.pr
 
 ## 3. Fractal Scope Trap, 2:30 Audit, and Spatial Flow
 
-- **Fractal level-design trap (`2WEPJV0AIYA`, `[00:00]`-`[03:01]`, `[14:05]`-`[21:01]`)**: In platformers/action adventures, "~10 story sections" explode fractally into 50+ micro-beats. Audit playable slices with a live **2:30 semantic-load timer (`смысловая нагрузка`)** tracking points of interest per second (swaying grass, lever, puzzle, wildlife, vista). Dead empty corridors lasting `> 10 - 20 s` without experiential payoff trigger cuts or micro-beats.
+- **Fractal level-design trap (`2WEPJV0AIYA`, `[00:00]`-`[03:01]`, `[14:05]`-`[21:01]`)**: In platformers/action adventures, "~10 story sections" explode fractally into 50+ micro-beats. Audit action/platformer slices with a live **2:30 semantic-load timer (`смысловая нагрузка`)** tracking points of interest per second (swaying grass, lever, puzzle, wildlife, vista). Flag accidental empty corridors lasting `> 10 - 20 s` without experiential payoff; exempt deliberate quiet traversal (*Journey*, *Shadow of the Colossus*, *Death Stranding*, liminal horror, contemplative walking sims) where sustained stillness is the intended aesthetic.
 - **Spatial guidance ladder (`nvCqoMoFdfc`, `[02:05:02]`)**: Escalate subtlety intentionally: `0 = nothing -> 1 = yellow paint/explicit markers -> 2 = lighting pools -> higher = architectural walls, framing, and composition`.
 - **Visual pacing (`визуальный пейсинг`, `5hzVJAaysxE`)**: Following *101 Things I Learned in Architecture School*, alternate tight corridors and open vistas - how a player *arrives* shapes the emotional impact of the reveal.
 - **Real-world grounding and megastructures**: Ground impossible spaces in real architectural photo references (*Dark Souls* Anor Londo, Duke's Archives; `3E5hhwDa20w`). Use non-human-scale **megastructures** (*NaissanceE*; `ITZwL_iwpL4`) when targeting awe, existential dread, and curiosity.
@@ -72,10 +78,10 @@ For projects permitting in-engine modeling, use Unity's official **`com.unity.pr
 ## Checklist
 
 - [ ] `Gym_Metrics` scene includes a `1x1x1` `Unity-meter` cube and locks comfortable 1P/3P baselines (or explicitly documented Pillar 07 horror/realistic overrides).
-- [ ] Where permitted, ProBuilder greyboxing uses native Unity Editor **Grid and Snap** (`ProGrids` NOT installed), semantic colors, `Ctrl+Shift` snapping, and inverted-normals interiors where helpful.
+- [ ] Blockout tool matches workflow fit (ProBuilder with native Editor **Grid and Snap** and no `ProGrids`, Blender, or Sculta) and honors any project-level pipeline preference.
 - [ ] Room connectivity graph confirms zero soft-locks and prunes meaningless identical parallel paths.
 - [ ] Atmosphere/hook-driven projects run a **1-room vertical-slice look-dev check** alongside iterative greyboxing instead of deferring all art to the end.
-- [ ] Live **2:30 semantic-load audit** verifies zero unintentional dead stretches (`> 10-20 s`), and visual pacing alternates tight vs open spaces.
+- [ ] Traversal audited for intentional experiential value (2:30 semantic-load / `10-20 s` beat check on action/platformer levels; meditative/horror buildup explicitly exempted), alternating tight vs open spaces.
 - [ ] Critical rooms use the spatial guidance ladder (architecture/lighting before yellow paint), zero blind leaps of faith, and exempt mazes/horror corridors from mandatory 2 s exit sightlines.
 
 ## Verified Primary References

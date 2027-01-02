@@ -6,9 +6,8 @@ status: verified
 
 <!-- tldr:start -->
 - Run `ПРОГРЕВ` (Warmup) before coding: actively play current hits in your target genre until hooked and log every UI element, choice, and feature in a journal to calibrate real scope instead of building "cold."
-- Scope to 20-30% of perceived strength (100% becomes 300%), budget polish as up to 80% of dev time (aiming 110-150% past your mental finish line), and schedule an explicit Point of No Return (`точка невозврата`) to defeat `"нужно подумать"` paralysis.
-- Recognize the 3-Phase Drop Rubicon (most devs quit in Phase 1 architecture or Phase 2 art before ever reaching Phase 3 real game design) and estimate schedules empirically via 2-month velocity plus 50-100% buffer.
-- Protect sustainability and team focus: avoid romanticizing poverty or working casually with friends, cap core teams at 3-5, and motivate small teams by putting builds in front of real players early.
+- Calibrate scope to team maturity: treat `20-30%` of intuitive estimate as a solo/beginner de-risking heuristic (experienced teams calibrate from empirical 2-month velocity plus `50-100%` buffer), budget polish honestly by genre, and schedule a Point of No Return (`точка невозврата`) to defeat `"нужно подумать"` paralysis.
+- Recognize the 3-Phase Drop Rubicon (many devs quit in Phase 1 architecture or Phase 2 art before reaching Phase 3 real game design), keep lightweight living docs instead of Waterfall GDDs, and formalize written roles/ownership/equity before commercial collaboration (especially with friends).
 <!-- tldr:end -->
 
 # Indie Production Discipline Warmup and Finishing Games
@@ -31,8 +30,8 @@ Treat gamedev as craft work first: sometimes professionals must study genres the
 
 ## 2. Scope Math: 20-30% Rule, 4 Jam Postulates, and Empirical Scheduling
 
-### The 20-30% Scope Rule
-Beginners budget 100% of perceived capacity assuming zero friction, ignoring illness, harder bugs, hidden coupling, and motivation decay. In practice, **100% expands into 300%** (echoing the programmer `pi = 3.14x` joke and Parkinson's Law). Plan a project you believe you could easily finish **2-3 times over** ([un09YfxH51Q](https://youtu.be/un09YfxH51Q) `[02:01]-[04:01]`).
+### The 20-30% Scope Heuristic (Uncalibrated Solo / Debut Teams)
+Beginners often budget 100% of perceived capacity assuming zero friction, ignoring illness, harder bugs, hidden coupling, and motivation decay; in practice, **100% expands toward 300%** (echoing `pi = 3.14x` and Parkinson's Law). For first-time or uncalibrated solo teams, Xkoster recommends planning a scope you believe you could finish **2-3 times over** ([un09YfxH51Q](https://youtu.be/un09YfxH51Q) `[02:01]-[04:01]`). Experienced teams with historical sprint/milestone velocity should calibrate directly from measured throughput plus explicit risk buffers instead of applying a flat percentage.
 
 ### Ludum Dare 52 Postmortem and 4 Jam Postulates
 In a 15h/day LD52 sprint placing **3rd / 424 qualified games** (`>= 20` ratings), Xkoster formalized four postulates from earlier jam failures ([cQIXAOPGdV4](https://youtu.be/cQIXAOPGdV4) `[01:02]-[19:01]`):
@@ -111,10 +110,10 @@ Pair this with **Dream Game vs Dream Process**: Xkoster calls the "dream game" m
 ## 5. Micro-Teams, Hiring Red Flags, Burnout Tells, and Living Docs
 
 ### Micro-Team Sizing and the Hypnohead Model
-- **Core team cap**: keep indie teams at **3-5 core developers** (*KLETKA*, [YhdpZ66Ijo4](https://youtu.be/YhdpZ66Ijo4) `[02:10:01]`; Pavel can manage ~3 personally before needing middle management, [z_mz3VvpIsg](https://youtu.be/z_mz3VvpIsg) `[01:05:00]`).
+- **Micro-team cap (indie heuristic)**: many lean indie studios stay at **3-5 core developers** to avoid middle-management overhead (*KLETKA*, [YhdpZ66Ijo4](https://youtu.be/YhdpZ66Ijo4) `[02:10:01]`; Pavel manages ~3 personally, [z_mz3VvpIsg](https://youtu.be/z_mz3VvpIsg) `[01:05:00]`); funded AA/larger teams scale beyond 5 with explicit production management.
 - **Hypnohead multi-team model** (Semyon, 2024; [asJzla_IXyY](https://youtu.be/asJzla_IXyY) `[00:05:01]-[01:10:00]`): 4 micro-teams (~15 total: 1 funded, 1 pitching, 2 paused), **one creative decider** breaking ties, ~1-in-20 interview pass rate (50-100 people cycled over 4 years), jams as stress tests, and 1-4 months of taste-sync before `"make it cool"` works.
 - **Top PM interview question**: `"во что ты играешь?"` ("what are you actively playing?") to verify real `насмотренность`.
-- **Hybrid compensation**: combine modest pay with small rev-share rather than pure "enthusiasm" promises. **Never build commercial games casually with friends** - disputes destroy both friendship and ship dates.
+- **Hybrid compensation and written agreements**: combine modest pay with small rev-share rather than pure "enthusiasm" promises. **Never build commercial games *informally* with friends** without written roles, ownership, equity vesting, and decision authority - clear contracts let friend-founded studios succeed (*Supergiant*, *Team Cherry*, *Playdead*) without destroying friendships or ship dates.
 
 ### Hiring, Equity, and Volunteer Morale Rules
 - **Instant coding red flag**: reject hires demanding *"2 weeks upfront to comb and refactor your code"* (*The King Is Watching*, [2rZOLxqtkvU](https://youtu.be/2rZOLxqtkvU) `[01:10:01]`).
@@ -141,11 +140,10 @@ Cross-link your pre-production scope with [[Idea Validation Hooks and Rapid Prot
 ## Checklist
 
 - [ ] Completed `ПРОГРЕВ`: played current genre hits past friction and logged UI/features/locations in a scope journal.
-- [ ] Scoped project to 20-30% of perceived capacity with a scheduled `точка невозврата` feature-lock date.
-- [ ] Classified polish tier (cheap turn-based/card vs expensive action/crowd) and budgeted 110-150% of perceived polish.
-- [ ] Calculated empirical finish date from 2 months of real content velocity plus +50% to +100% buffer.
+- [ ] Calibrated scope to team maturity (`20-30%` heuristic for uncalibrated solo debuts, or empirical 2-month velocity plus `+50% to +100%` buffer for experienced teams) with a scheduled `точка невозврата` feature-lock date.
+- [ ] Classified polish tier (cheap turn-based/card vs expensive action/crowd) and budgeted polish realistically for target stage.
 - [ ] Closed the playable loop end-to-end early (goal, win/fail, restart) before adding secondary content or bosses.
-- [ ] Kept core team at 3-5 with clear creative decider, code reviews for all contributors, and responsibility-linked equity.
+- [ ] Defined team structure matching scope (often 3-5 core for lean indies, with clear creative decider, code reviews for all contributors, written agreements/vesting even among friends, and responsibility-linked equity).
 - [ ] Set up lightweight living docs (Sheets + wiki/daily board) and exposed builds to real players to sustain team momentum.
 
 ## Verified Primary References

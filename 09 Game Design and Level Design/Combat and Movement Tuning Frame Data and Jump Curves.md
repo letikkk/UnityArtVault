@@ -8,7 +8,7 @@ status: verified
 - Scope 60 fps frame-data budgets, `1.3x-2.0x` asymmetric fall gravity, and `500-1,000 ms` post-hit i-frames explicitly to **real-time action, platformer, and fighting games** (tactical sims, horror, stealth, and deckbuilders intentionally diverge).
 - Derive jump velocity and gravity from designer metrics (`h`, `t_h`) using Kyle Pittman's equations; treat the snippet below as **constant-acceleration kinematic displacement** for custom/`CharacterController` movers only (PhysX `Rigidbody.linearVelocity` uses symplectic Euler).
 - Keep Unity 6.7 LTS package naming accurate: MonoBehaviour `UnityEngine.CharacterController` stays built-in (`UnityEngine.PhysicsModule`) on both 6.3 and 6.7 LTS; `com.unity.charactercontroller` is the **DOTS/ECS** Entities core package.
-- Responsiveness means clear input-to-screen causality (not raw speed): use bisection (`x2` / `/2`) tuning, derived projectile speeds, blue-ring i-frame hidden mercy, muzzle-spawned lethal shotguns, and GD-owned combat timing.
+- Responsiveness means clear input-to-screen causality (not raw speed): use bisection (`x2` / `/2`) tuning, derived projectile speeds, generous hidden-mercy grace windows in single-player action, genre-fit projectile origin (eye-ray convergence or muzzle-origin with barrel-block cues), and GD-owned combat timing.
 <!-- tldr:end -->
 
 # Combat and Movement Tuning Frame Data and Jump Curves
@@ -30,14 +30,14 @@ For real-time melee/action games, structure swings, projectiles, dodges, and ene
 ### Telegraphing, Hitboxes, and Animation Authority
 - **Human reaction floor**: Visual reaction under gameplay load sits around `220 - 280 ms` (plus `30 - 60 ms` latency). Attacks expected to be parried or dodged on reaction should telegraph `>= 300 - 450 ms` (`18 - 27` frames) before active frames, with a 3-5 frame windup pause/anticipation cue (GDC 2007 *First Person Melee Combat*).
 - **Tip-scaled hitboxes**: Reward range mastery with distance-scaled damage zones, as in Sephiroth's blade in *Super Smash Bros* (illustrative contrast: weaker near hilt vs stronger sweet-spot tip; `CKMvVJWQPmY`).
-- **Combat etiquette**: In shooters, bullets MUST spawn from the weapon muzzle (not camera floor or behind cover), and point-blank shotgun blasts must feel lethal (`cZh5YN0qjx8`, `[01:30:00]`).
+- **Shooter projectile origin (genre-fit)**: Choose ballistic origin to match player expectation (`cZh5YN0qjx8`, `[01:30:00]`). Use **camera eye-ray aim convergence with muzzle-origin visual tracers** for crisp arcade/competitive FPS (avoiding frustrating waist-high cover self-hits), or **true muzzle-origin ballistics with clear barrel-obstruction indicators** for tactical/realistic sims and top-down shooters. Point-blank shotguns should feel decisive rather than wispy.
 - **GD owns timing, Art owns style**: During *REPLACED*'s 7 combat iterations (`P43KvvisBp0`, `[00:20:02]`, `[02:15:01]`, `[02:50:01]`), Sasha notes game design must retain authority over startup/active/recovery/telegraph timing and redo animations "to the ground" whenever pretty visuals break combat feel.
 - **Never bind hitboxes solely to blended `Animator` transitions**: Drive active windows via normalized time or authoritative state machines so short 2-frame windows are never skipped at low FPS.
 
 ### Knockback, Hitstun, and Hidden Mercy I-Frames
 - **Hitstun vs recovery**: For combos to connect, `Hitstun >= Attacker Remaining Recovery + Next Startup`; cap stun-locks so neither player nor boss gets trapped infinitely.
 - **Action/platformer post-damage i-frames**: Grant `500 - 1,000 ms` of immunity after taking a hit in arcade/action/platformer games so overlapping hitboxes do not instant-kill in two frames.
-- **Blue-ring hidden mercy (`cQIXAOPGdV4`, `[16:00]`-`[18:00]`)**: Make actual invulnerability frames **slightly longer than the visible blue-ring telegraph**, and add `~2 s` of post-cutscene invulnerability whenever narrative takes control away. Analogous mercy tricks from Sasha (`P43KvvisBp0`, `[01:10:01]`, `[02:50:01]`): *Assassin's Creed* fattened the final HP pip, and *Uncharted* drains a hidden "luck" bar before bullets actually land.
+- **Hidden-mercy i-frames (single-player action; e.g., Xkoster's LD52 blue-ring example `cQIXAOPGdV4`, `[16:00]`-`[18:00]`)**: Keep actual protective grace frames **slightly more generous than visual warning cutoffs**, and add `~2 s` of post-cutscene grace when narrative takes control away. Analogous mercy tricks from Sasha (`P43KvvisBp0`, `[01:10:01]`, `[02:50:01]`): *Assassin's Creed* fattened the final HP pip, and *Uncharted* drains a hidden "luck" bar before bullets land. Exempt competitive PvP, tactical milsims, and strict precision games where symmetric, transparent hitboxes matter.
 
 ## 2. Designer-Metric Jump Arcs (Kyle Pittman Kinematics)
 
@@ -92,9 +92,9 @@ velY += g * dt;
 
 - [ ] Genre scope confirmed (real-time action/platformer/fighting vs tactical/sim/narrative exemptions).
 - [ ] Every action-combat move records explicit 60 fps Startup, Active, Recovery, and Cancel/I-frame windows (with GD timing authority).
-- [ ] Reactable enemy attacks telegraph `>= 300 - 450 ms` with distinct audio + silhouette cues; projectiles spawn from the muzzle.
+- [ ] Reactable enemy attacks telegraph `>= 300 - 450 ms` with distinct audio + silhouette cues; projectile origin matches genre expectation (eye-ray convergence with muzzle tracers for arcade FPS, or true muzzle-origin with barrel-block cue for tactical/top-down) and verified from waist-high cover.
 - [ ] Action/platformer jumps derive `v0` and `g` from `h` and `t_h`, bracketed via `x2` / `/2` bisection tuning, with derived projectile speeds.
-- [ ] Hidden mercy verified: actual i-frames slightly outlast blue-ring visual telegraph, plus `~2 s` post-cutscene grace.
+- [ ] Single-player action hidden mercy verified: protective grace windows slightly outlast visual warning cutoffs (plus `~2 s` post-cutscene grace); symmetric transparent rules kept for PvP/milsims.
 - [ ] Physics runs in `FixedUpdate` via `linearVelocity` (or custom kinematic displacement), using the right `CharacterController` module (`UnityEngine.PhysicsModule` vs ECS `com.unity.charactercontroller`).
 
 ## Verified Primary References

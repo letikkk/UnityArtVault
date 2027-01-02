@@ -5,59 +5,80 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Inspect several real screenshots of the named UI before styling. Отдели геометрию, типографику и плотность от эффектов дисплея.
-- Реализуй один рабочий экран с состояниями, сравни в Play Mode и исправь расхождения до тиражирования.
-- Проверь желтизну, однообразные заливки, градиенты и обводки. Рассмотри fade и блик в конкретном состоянии.
+- Follow the **Visual-Language-First UI Principle**: derive palette, shape language, corner radii, borders, typography, and density directly from the target game's genre, tone, and Art Bible. Treat the Voices of the Void monochrome minimal HUD as one optional preset, never a universal default.
+- Inspect multiple real screenshots of any named reference across states, separating layout geometry, typography, and density from screen-space display effects.
+- Build one vertical-slice screen across interactive states, verify in Play Mode, diagnose unintended warm/amber AI casts (желтизна), uncoordinated rainbow clutter, and redundant `UIStroke`/gradient box stacks, and treat `ui_style_audit.py` strictly as a read-only candidate inventory.
 <!-- tldr:end -->
 
 # UI Art Direction, Reference Analysis and Visual Fidelity
 
-## Если названа только игра | Named reference
+## Visual-Language-First UI Principle
 
-Например, для запроса «интерфейс в духе Voices of the Void» сначала установи, какой экран нужен по задаче. Для рабочего стола ищи кадры рабочего стола и открытого приложения, для HUD ищи обычный геймплей. Самостоятельно открой несколько изображений по [[Visual Research and Reference Gathering]]. Зафиксируй источники и версии. Название игры не подтверждает ни цвет, ни шрифт, ни наличие конкретного эффекта.
+Every game's UI belongs to its own visual language. Derive UI palette, shape language (corner radii, borders, bevels, elevation), typography, and density directly from the project's **genre, tone, and Art Bible**:
 
-## Таблица параметров | Style tokens
+- **Stylized, cozy, fantasy parchment, sci-fi, arcade, and RPG UIs** may freely use intentional color palettes, warm tones, rounded shapes, illustrated panels, themed borders, subtle gradients, and multi-state semantic tokens when documented in the Art Bible and tested for readability.
+- **Anti-slop guardrail (what to avoid across every genre)**: prevent uncoordinated rainbow-accent clutter (5-7 competing saturated hues with no semantic role), habitual SaaS card stacks slapped over unrelated games, unreadable low-contrast text, and unmotivated gradients or stacked strokes (`UIStroke` bloat). Limit active semantic accents per screen, build hierarchy through spacing, typography, and alignment first, and prove `>= 4.5:1` normal text contrast plus non-color state redundancy (shape, icon, value contrast, or label).
 
-Заполни для каждого признака четыре поля. Что видно на изображении, как измерено, какое правило принято для оригинального интерфейса и где оно проверяется.
+### Optional Preset: Voices of the Void Monochrome Minimal HUD
 
-| Признак | Что извлечь | Где сверить |
+When a project specifically calls for a grounded minimalist horror, sim, tactical, or **Voices of the Void (VotV)**-style interface, use this **optional preset** (do NOT apply it as a global default for other genres):
+
+- System UI (menus, pause, settings, HUD, inventory, map, subtitles, toasts) uses neutral monochrome white and gray text (`R == G == B`) on transparent or translucent black backing with sharp `0px` corners.
+- Reserve one restrained red strictly for critical danger, chase, alarm, error, low resource, or recording markers.
+- Keep color fills inside in-world diegetic software (radar, mail, PC, phone) so the outer HUD disappears against the scene.
+
+### Era-Matched Diegetic Hardware (Scoped to Setting)
+
+Apply era-matching OS and hardware rules **only** to games that include in-world computers, phones, or retro display FX. Match chrome to the fiction's era: 1980s monochrome CRT terminals, 2000s beveled Windows XP / Windows 2000 Classic windows and keypad LCD phones, 2020s flat/mobile screens, or sci-fi holo-slates. Do not force retro OS bezels or CRT/scanline shaders onto modern or stylized games, and provide an OFF toggle whenever retro screen-space FX, flicker, or motion bob exist.
+
+## Unintended Warm/Amber AI-Cast Diagnostics
+
+Do not ban warm palettes by habit. Separate **accidental warm/amber/yellow AI tint** (default LLM beige/cream/yellow UI styling or uncalibrated scene post-FX bleed, often called `желтизна`) from **intentional warm Art Bible palettes** (sunlit, cozy, terracotta, fantasy parchment, gold currency, or amber CRT terminals):
+
+- When UI is meant to be neutral, test neutral gray control swatches and isolate UI rendering from scene lighting, bloom, or LUT color grading.
+- When UI is intentionally warm, record the exact token hex values in the Art Bible and verify `>= 4.5:1` normal text contrast (avoiding white-on-yellow or low-contrast beige-on-cream).
+
+## Named Reference Analysis
+
+When a brief names only a game (for example, "UI inspired by Voices of the Void"), first clarify which screen state the task needs: gameplay HUD, inventory, or in-world desktop. Open multiple real screenshots using [[Visual Research and Reference Gathering]] and log sources and versions. A game title alone never verifies exact colors, fonts, or display shaders.
+
+Fill four fields per visual token: what is visible in the screenshot, how it was measured, the rule adopted for your original UI, and where it is verified.
+
+| Token | What to Extract | Where to Verify |
 | --- | --- | --- |
-| Типографика | Пропорции букв, регистр, вес, интерлиньяж, цифры | Длинный русский текст, похожие символы, масштаб |
-| Палитра | Роли фона, текста, выделения и ошибки | Светлая и тёмная сцена, различимость без цвета |
-| Композиция | Доля рабочей области, сетка, выравнивание | Узкий и широкий экран |
-| Плотность | Видимые строки, высота заголовка, поля | Реальный список файлов вместо пустого окна |
-| Рамки | Толщина, направление фаски, разделители | Соседние и вложенные окна |
-| Формы | Прямые углы, радиусы, тень, ритм | Окно, кнопка и диалог |
-| Иконки | Сетка, силуэт, детализация, подпись | Фактический размер и состояние выбора |
-| Движение | Порядок появления и длительность по записи | Открытие, закрытие, снижение движения |
-| Состояния | Наведение, фокус, нажатие, блокировка, ошибка | Мышь, клавиатура и геймпад |
-| Дисплей | Свечение, шум, перспектива, граница экрана | Эффекты включены и выключены |
-| Навигация | Возврат, вложенность, модальность | Отмена, возврат фокуса и повторный вход |
+| Typography | Letter proportions, casing, weight, leading, tabular numerals | Long localized strings, confusable glyphs, text scaling |
+| Palette | Roles for surface, text, selection, and error/status | Bright and dark backdrops, grayscale readability |
+| Composition | Safe working area share, grid axes, alignment | Narrow and wide aspect ratios (e.g., `1280x800`, `16:9`) |
+| Density | Visible rows, header height, padding rhythm | Populated real data list instead of an empty panel |
+| Borders | Stroke weight, bevel direction, divider lines | Adjacent and nested containers |
+| Shapes | Sharp corners, radii, shadows, visual rhythm | Windows, buttons, dialogs |
+| Icons | Grid size, silhouette clarity, detail level, labels | Actual runtime pixel size and selected state |
+| Motion | Reveal order and duration from recorded frames | Open, close, interrupt, reduced motion |
+| States | Idle, hover, focus, pressed, disabled, error, complete | Mouse, keyboard, and gamepad |
+| Display FX | Glow, noise, scanlines, perspective, bezel | Effects enabled and disabled (when applicable) |
+| Navigation | Back stack, nesting, modality | Cancel, focus restoration, repeat entry |
 
-## Первый экран | Vertical slice
+## Vertical Slice
 
-Собери собственное окно архива с заголовком, списком, выбранной строкой, действием и сообщением об ошибке. Назначь общие параметры тексту, отступам, границам и состояниям. Сначала сравни чистую компоновку. Добавляй CRT, шум и свечение только после проверки читаемости. Предусмотри отключение эффектов.
+Build one original key screen first (for example, an archive window with title, populated list, selected row, primary action, and error state). Drive text, spacing, borders, and states from shared tokens. Validate the clean layout over real gameplay backgrounds before adding optional CRT, noise, or glow FX, and expose OFF toggles for any retro screen-space effects.
 
-Не добавляй автоматически округлые карточки, стекло, градиенты, неон, крупные поля, декоративные панели и типовую компоновку SaaS. Для каждого сильного приёма нужен видимый ориентир или конкретная задача. Создай собственные иконки и оформление, сохраняя наблюдаемые принципы.
+Avoid dropping in unmotivated SaaS card stacks, generic glassmorphism, neon glow, or oversized padding that fight the Art Bible. Author original icons and styling that express the extracted principles rather than copying another game's assets.
 
-Сделай снимки нормального состояния, фокуса и ошибки с реальной камеры. Проверь, что выделение сохраняется при отключении эффектов и длинная локализация не закрывает кнопку. Прогони [[Visual Fidelity and Reference Comparison]]. Исправь системные расхождения в общих параметрах, затем расширяй интерфейс на остальные окна.
+Capture `idle`, `focused`, `pressed`, `disabled`, `error`, and `complete` states from the gameplay camera. Verify selection stays legible with optional FX disabled and that long localized copy never clips buttons. Run [[Visual Fidelity and Reference Comparison]], fix systemic issues in shared tokens, and only then scale to other screens.
 
-Для поведения см. [[Diegetic Computers, Operating Systems and Interactive Devices]].
+For device behavior and persistence, see [[Diegetic Computers, Operating Systems and Interactive Devices]].
 
-## Монохромный базовый слой | Monochrome HUD and VotV rule
+## Surface audit
 
-Если референс минималистичный или указан Voices of the Void, системный UI (меню, пауза, настройки, HUD, инвентарь, карта, субтитры, тосты) строится строго в монохроме: белый и нейтрально-серый текст (`R == G == B`) на прозрачном или нейтрально-черном полупрозрачном фоне с углами `0px`. Не выдумывай набор из 5-7 конкурирующих акцентов (мятный, лайм, циан, оранжевый, желтый, коралловый, синий).
+Before scaling across screens, inspect a bare layout pass with optional decorative layers stripped, then explain the functional or Art Bible role of every fill, border, gradient, and glow you restore. Cross-check [[Color Psychology and Palette Design]], [[UI Game Feel and Interaction Feedback]], and [[Visual Storytelling and Composition QA]].
 
-Единственный системный цветной акцент - сдержанный красный для действительно критичных состояний (опасность, погоня, тревога, ошибка, нехватка ресурса, низкий заряд/выносливость, точка записи, маркер игрока/угрозы). Заливка и собственные цвета допускаются только внутри диегетического ПО и устройств внутри мира (радар, почта, ПК, телефон). Для диегетических ПК и телефонов соблюдай эпоху сеттинга: в постсоветских и нулевых сценах не ставь современный плоский Windows 10 и скругленный iOS-хром, а делай ретро-ОС (Windows XP / Windows 2000 Classic с фасками 3D) и кнопочный LCD-телефон.
-
-## Слои и движение | Surface audit
-
-До тиражирования собери вариант без декоративных слоёв. Объясни функцию каждой возвращённой заливки, рамки и подсветки. Не подгоняй все экраны под один цвет. Прогони [[Color Psychology and Palette Design]] · [[UI Game Feel and Interaction Feedback]] · [[Visual Storytelling and Composition QA]].
-
-Если в проекте есть USS, дополнительно проверь выбранные файлы:
+For UI Toolkit USS files, you can run the optional read-only candidate scanner:
 
 ```bash
-python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/ui_style_audit.py "Assets/UI/Archive.uss"
+python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/ui_style_audit.py" "Assets/UI/Screen.uss"
 ```
 
-Отчёт показывает номера строк и селекторы с явными поверхностями, толщиной границ, записью gradient(...) и возможными тёплыми цветами HEX или RGB. Сверь подозрительные повторы с кадром. Это приблизительный поиск по тексту. Он не разрешает переменные, состояния, наследование, изображения, цвета шейдера, динамический код или uGUI. Не считай частоту объявлений долей пикселей. Строка gradient(...) сама по себе не подтверждает поддержку синтаксиса движком. Отсутствие совпадений не означает, что экран прошёл проверку.
+Treat `ui_style_audit.py` strictly as a **read-only candidate inventory**, never a pass/fail gate. Review flagged lines against the live screenshot:
+
+- **Expected reviewable hits (NEVER automatic defects to delete)**: `:focus` and `:focus-visible` accessibility borders, icon sprite `background-image` rules (`url(...)`/`resource(...)`), deliberate Art Bible warm hues (parchment, gold, amber CRT, `--color-warning`), and purposeful panel fills or gradients.
+- **Scanner limitations**: it performs approximate text matching only. It does not resolve CSS/USS variables, runtime states, inheritance, image contents, shader colors, dynamic C# styling, or uGUI. Declaration counts do not equal screen pixel coverage, `gradient(...)` text does not prove engine syntax support, and zero matches never prove the screen passed visual QA.

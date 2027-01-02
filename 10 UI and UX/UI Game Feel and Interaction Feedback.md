@@ -5,55 +5,55 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Сначала собери иерархию из текста, ритма, выравнивания и свободного места. У каждой заливки, обводки и градиента должна быть понятная роль.
-- Для ключевого действия сравни статический вариант с выразительным откликом. Попробуй fade, локальный блик, проявление маской или движение индикатора. Сохрани читаемость и управление.
+- Build hierarchy with typography, spacing, alignment, and contrast first. Every fill, border (`UIStroke`), and gradient should serve a clear functional or Art Bible role rather than blanket-wrapping every row.
+- Compare a static control pass against one purposeful, non-looping response (fade, masked reveal, moving indicator, or single clipped glint). Preserve legibility, input responsiveness, visible focus, and reduced motion comfort.
 <!-- tldr:end -->
 
 # UI Game Feel and Interaction Feedback
 
-## Поверхности без лишних рамок | UIStroke and fills
+## UIStroke, Fills, Gradients, and Warm-Cast Hygiene
 
-Пожелание пользователя для UnityArtVault. Избегай сплошной желтизны и конструкции, где фон, карточка, строка, иконка и подпись получают одинаковые заливку, градиент и обводку. Под UIStroke здесь понимается внешний вид повторяющегося контура, не имя класса Unity.
+Diagnose unintended uniform **yellow** / amber AI casts and habitual box-in-box clutter where background, card, row, icon, and label all receive identical fills, **gradients**, and outlines (**UIStroke** here describes repetitive visual contour clutter, not a Unity class name). This is an anti-slop diagnostic, not a ban on intentional warm palettes, stylized RPG/cozy cards, ornamental frames, or purposeful panel fills grounded in the Art Bible.
 
-Посмотри один реальный экран с длинными текстами. Собери контрольный вариант без декоративных слоёв. Раздели группы близостью, отступом, начертанием, привязкой к общей оси, силуэтом и свободными участками фона. Верни только то, без чего теряется функция или художественная идея.
+Open one real screen populated with long copy. Inspect a minimal baseline pass without decorative wrappers. Separate groups using proximity, whitespace, type weight, shared alignment axes, silhouette, and open background areas. Re-add only the fills, borders, or gradients that serve readability, interaction affordance, or the game's documented visual style.
 
-| Элемент | Сначала попробуй | Когда добавить слой |
+| Element | Start With | Add a Layer When |
 | --- | --- | --- |
-| Заголовок и подпись | Размер, вес, контраст и выравнивание | Локальная подложка для текста поверх непредсказуемого мира |
-| Список | Общая поверхность, открытые строки, интервалы | Выбранная строка, смена группы, сравнение столбцов |
-| Кнопка | Текст или узнаваемый знак и достаточная область ввода | Чёткая поверхность главного действия или физическая клавиша по референсу |
-| Обводка | Положение и контур самого знака | Фокус клавиатуры, доступность, явная граница ввода |
-| Градиент | Плоское поле или видимый мир | Маска читаемости у края кадра, материал или направленный свет |
+| Heading and label | Size, weight, contrast, alignment | A local scrim or backing is needed over busy/unpredictable gameplay |
+| List | Shared open plane, row rhythm, alignment | Selected row highlight, group break, or column comparison |
+| Button | Label or clear icon plus full hit target | Distinct primary-action fill or tactile keycap style from the Art Bible |
+| Outline (`UIStroke`) | Position and icon silhouette | Keyboard/gamepad **focus** ring, accessibility contrast, explicit input field boundary |
+| Gradient | Flat token or visible scene | Edge readability scrim, intentional material sheen, or Art Bible lighting feel |
 
-Полностью заполненная поверхность уместна для модального окна, если мир мешает чтению. Удаление заливки не должно сокращать область клика. Не убирай полезные границы полей и фокус ради минимализма.
+Solid filled panels remain completely valid for modal dialogs, inventories, deckbuilder cards, or RPG frames over busy 3D worlds. Removing a decorative fill must never shrink the interactive click target. Never delete useful input boundaries or high-contrast accessibility **focus** borders just to look minimal.
 
-## Движение и свет | Fade and glint
+## Fade and Glint Motion
 
-Выбери одно главное событие экрана. Сделай две короткие пробы на одних данных. Первая показывает смену состояния сразу. Вторая объясняет её движением или светом. Это варианты для сравнения, эффекты не нужно складывать.
+Pick the primary state change on a screen and build two short probes using identical data: one instant state swap, and one version driven by purposeful motion or light. Compare them rather than stacking every effect together.
 
-| Приём | Пример и начальная настройка для пробы | Когда убрать |
+| Technique | Starting Probe Example | Remove When |
 | --- | --- | --- |
-| Fade | Затухание подсказки после действия за 100-180 мс. Важная информация видна сразу | Быстрое перемещение по списку вызывает мерцание |
-| Локальный блик (glint) | Однократный узкий отблеск по грани вставленной флешки. Ограничить маской предмета, текст оставить чистым | Каждая строка блестит при наведении или блик похож на тревогу |
-| Проявление маской | Архивный кадр открывается по направлению сканирования | Эффект откладывает доступ к файлу |
-| Смещение и возврат | Вкладка меняет положение указателя, утопленная кнопка возвращается после отпускания | Сдвигается цель под курсором или вся раскладка |
-| След действия | Индикатор накопителя отзывается на копирование, счётчик обновляется при подтверждении | Визуальный ответ опережает реальную запись |
+| Fade | Hint fade-out over `100-180 ms` after completion while critical info appears immediately | Rapid list navigation triggers distracting flicker |
+| Local glint | One clipped sheen across a newly inserted keycard or metal badge; keep text clean | Every hovered row glints or the glint mimics an alert |
+| Masked reveal | Archive image reveals along a brief scan sweep | The animation delays access to the underlying file |
+| Offset and settle | Tab indicator slides or pressed button rebounds on release | The click target shifts under the pointer or reflows the whole layout |
+| Progress trace | Drive LED reacts to copying; counter updates strictly on confirmation | Visual feedback runs ahead of actual committed state |
 
-Переходы должны прерываться. При новом событии двигайся из текущего состояния к новому, отмени устаревший финальный обработчик. При закрытии убери фокус и перехват указателя, восстанови предыдущую цель. Не полагайся только на нулевую непрозрачность. Состояние игры меняется по команде и результату операции, независимо от длительности эффекта. При снижении движения замени проходящий блик на статическую отметку или короткую смену состояния. Для API сверяй версию проекта с источником unity-official.
+Every transition must be interruptible: redirect from the current interpolated state toward the new target and cancel stale completion callbacks. On close, release focus and pointer capture and restore the prior focus target. Never rely on `opacity: 0` alone to hide interactive elements from input. Gameplay state updates immediately from command completion regardless of animation duration. Under **reduced motion**, replace sweeping glints or sliding motion with static markers or crisp instant/short fades. Verify exact APIs against the project's Unity version (`unity-official`).
 
-## Разбор экрана | Worked example
+## Worked Examples
 
-**Экран архива.** Слева названия камер, по центру изображение, снизу одна временная шкала. У подписей нет плашек. Активную камеру отмечают маркер и более насыщенный текст. Клавиатурный фокус виден отдельно. Время уверенно читается на любом кадре благодаря одной подложке под шкалой. При смене источника короткий переход гасит старое изображение, номер камеры меняется без задержки. Ошибка остаётся до исправления. Для чистого цифрового терминала блик на каждой строке лишний.
+**Minimal archive screen (grounded preset).** Camera names sit on the left, live feed centered, one timeline across the bottom. Labels have no redundant boxes; active selection uses a marker and higher-contrast type, with keyboard **focus** visually distinct. A single scrim keeps timecodes legible over any frame. Switching feeds runs a short cross-fade on the video image while the camera ID updates instantly. Errors persist until resolved. Blanket row glints would distract in a plain digital terminal.
 
-**Меню на фоне сцены.** Название и команды образуют открытую колонку на спокойном участке кадра. Маска затемняет только область текста, если меняется освещение. Фокус двигает указатель между командами. Если меню стилизовано под металлическую табличку, рассмотри один отражённый блик при её открытии.
+**Styled menu over a live scene.** Title and commands sit in an open column over a calm screen area. A directional gradient scrim darkens only the text lane when scene lighting fluctuates. Moving **focus** shifts a clear indicator across entries. If the menu is styled as an engraved brass plaque or fantasy crest, a single clipped glint on open fits the material.
 
-## Проверка в игре | UI review
+## UI review
 
-1. Сравни покой, фокус, нажатие, блокировку, ошибку и результат на реальном фоне. Проверь [[Color Psychology and Palette Design]]. Зафиксируй, какой слой удалось убрать, а какой защищает читаемость.
-2. Запиши короткий прогон или серию кадров начала, середины и конца. Быстро переводи фокус, открой, закрой и сразу снова открой меню. Проверь, что устаревшая анимация не скрывает новый экран и невидимые элементы не ловят ввод.
-3. Повтори мышью, клавиатурой и геймпадом по поддержке проекта, при увеличенном тексте и снижении движения. Проверь видимость состояния при отключённых эффектах. Статичный кадр не подтверждает тайминг.
-4. Сравни с [[UI Art Direction, Reference Analysis and Visual Fidelity]]. Если собрана очередь эффектов, сохрани тот, который лучше объясняет действие. Исправь повторяющиеся проблемы в общем стиле и сними тот же экран заново.
+1. Compare `idle`, `focused`, `pressed`, `disabled`, `error`, and `complete` states over real gameplay backgrounds. Cross-check [[Color Psychology and Palette Design]]. Record which decorative layers were removed and which protect legibility or Art Bible identity.
+2. Record a short clip or sequence of frames (серия кадров) showing start, mid, and settle states. Rapidly move **focus**, open, close, and immediately reopen the menu. Confirm stale animations never hide the new screen and hidden widgets never intercept input.
+3. Repeat with mouse, keyboard, and gamepad (per platform scope), enlarged text scaling, and **reduced motion** enabled. Confirm state clarity remains intact when optional display FX are off. A single static screenshot never proves animation timing.
+4. Compare against [[UI Art Direction, Reference Analysis and Visual Fidelity]]. If multiple motion cues were tested, keep only the one that clarifies the action best. Fix systemic issues in shared style tokens and recapture the same screen.
 
-**Примеры XKoster** · [Стрим №194, инструмент и награда, 45:18](https://youtu.be/Ggm2MeNvxzU?t=2718) · [Движение жидкости](https://www.youtube.com/shorts/oo-d6urEm9Q)
+**XKoster examples** · [Stream #194, tool and reward, 45:18](https://youtu.be/Ggm2MeNvxzU?t=2718) · [Liquid motion](https://www.youtube.com/shorts/oo-d6urEm9Q)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+The method and checks above are adapted for UnityArtVault. Links point to author observations, not Unity specifications.

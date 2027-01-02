@@ -4,7 +4,7 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 
 ## What Is Inside
 
-1. Native curated vault (89 guides across 12 pillars plus `00 Start Here.md`, 90 searchable native notes):
+1. Native curated vault (92 guides across 12 pillars plus `00 Start Here.md`, 93 searchable native notes):
    - 01 Foundations and Budgets (6)
    - 02 PSX and Retro Low-Poly (4)
    - 03 PBR Realistic and Semi-Realistic (5)
@@ -13,7 +13,7 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
    - 06 Shaders Lighting VFX and Audio (7)
    - 07 Quality Scoring and Multi-Genre QA (6)
    - 08 Gameplay and CSharp Architecture (8)
-   - 09 Game Design and Level Design (14)
+   - 09 Game Design and Level Design (17)
    - 10 UI and UX (9)
    - 11 Profiling Optimization and Build QA (3)
    - 12 Indie Production Marketing and Steam Shipping (12)
@@ -26,7 +26,7 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 3. In-place read-only integration with the official installed Unity Antigravity plugin (`using-unity`, 33 reference skills with nested non-SECURITY headings folded into search).
 4. Optional in-place read-only lookup into engine-agnostic folders of a local LihFolk Vault V2 installation (351 notes; zero files copied; strictly respects LihFolk's license; pass `--no-lihfolk` to disable).
 
-Total indexed documents across all four sources: **673**.
+Total indexed documents across all four sources: **676**.
 
 Seven Pillar 12 research guides are grounded in 151 harvested Russian transcripts (497,395 words: 7/7 main Videos, 22/25 curated Streams, and 122/448 newest Shorts; 326 older Shorts stopped on YouTube HTTP 429/bot check without bypassing; 3 Streams lacked captions).
 
@@ -65,7 +65,7 @@ python3 -m unittest discover -s ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault
 
 ## Codex Standalone Installation (3.0.0)
 
-The Codex plugin package `unity-art-vault@local-vaults` uses `.codex-plugin/plugin.json` and the 15 portable skills under `skills/` with zero personal absolute paths. Install or refresh it anywhere with:
+The Codex plugin package `unity-art-vault@local-vaults` uses `.codex-plugin/plugin.json` and the 16 portable skills under `skills/` with zero personal absolute paths. Install or refresh it anywhere with:
 
 ```bash
 git clone https://github.com/letikkk/UnityArtVault.git
@@ -75,18 +75,22 @@ codex plugin add unity-art-vault@local-vaults
 
 If you clone the vault outside `~/Documents/UnityArtVault`, export `UNITY_ART_VAULT=/path/to/UnityArtVault` in your shell profile. Run `python3 _tools/install_codex.py --verify` after updates to confirm versions, skills, and zero `/home/<user>/` leaks.
 
-The 17 new guides extend the 11 local creative guides from 2.1.0. Four new skills cover narrative, psychological horror, art direction and project memory. See `00 Start Here.md` for links. The original seven Pillar 12 research guides retain their 151-transcript scope. For 2.2.0, 19 further Shorts, three streams and one xk vods clip supplemented that archive. The resulting 174 transcripts were available for selective review with sampled frames, not a complete viewing of every recording. Each new note links the relevant observations. Prescriptions and examples are local design guidance.
+In `3.0.0`, the seven core Pillar 12 research guides retain their 151-transcript scope (497,395 words), while the 30 `local-guidance` craft notes selectively cite examples from the expanded 174-transcript pool (19 extra Shorts, 3 streams, and 1 xk vods clip, reviewed via sampled frames rather than exhaustive viewing of every recording). Local prescriptions and examples are distinct from attributed practitioner claims. See `00 Start Here.md` for links.
 
 Two optional standard-library helpers are available. `_tools/project_memory.py /path/to/game` reports existing template files without writing. Append `--create DevelopmentStatus ArtBible` only for pages needed in a target project during implementation. Existing files are preserved. The agent maintains the contents. `_tools/ui_style_audit.py file.uss` lists explicit style declarations for manual review. Counts are per selector block. It cannot infer the final screen, material, cascade or motion.
 
 ```bash
+python3 _tools/vault.py "player agency interactive devices"
 python3 _tools/vault.py "желтизна UIStroke заливки блики fade"
 python3 _tools/vault.py "память проекта новый чат"
-python3 _tools/vault.py "кнопки лифта вместо катсцены"
-python3 _tools/vault.py "скучная поездка на самокате"
-python3 _tools/vault.py "интерфейс в стиле Voices of the Void"
-python3 _tools/vault.py "лист ассетов для школьного кабинета"
+python3 _tools/vault.py "co-op progression risk reward"
+python3 _tools/vault.py "cutscene pacing travel compression"
+python3 _tools/vault.py "concept art asset sheet turnaround"
 ```
+
+## Capture a mechanic
+
+Ask for `/straighttothevault` (or `$straighttothevault` in a Codex client with skill mentions): `Analyze a lever that charges while held and refunds half on cancel. Draft only.` Text, authorized local images/video and public URLs are supported when the source can actually be inspected. It proposes an English note with a player loop, Unity 6 implementation and tests, its destination and RU/EN search terms. Confirm to save; to skip the confirmation, explicitly say e.g. `Save directly to the Vault.`
 
 ## Antigravity Plugin Wiring
 
@@ -94,7 +98,7 @@ Symlinked into `~/.gemini/config/plugins/unity-art-vault/` with:
 - `plugin.json` (v3.0.0, symlinked)
 - `rules/AGENTS.md` (pure task-routing index `< 2,600` chars; `AGENTS.md` inside `rules/` is symlinked)
 - `playbooks/` (6 focused domain rulebooks loaded on demand per task; NOT auto-injected into every chat)
-- `skills/` (15 focused skills, including `unity-indie-production`)
+- `skills/` (16 focused skills, including `unity-indie-production` and `straighttothevault`)
 - `agents/` (2 read-only specialist agents: `unity-art-lookup` and `asset-critic`)
 
 ## Attribution and Licenses

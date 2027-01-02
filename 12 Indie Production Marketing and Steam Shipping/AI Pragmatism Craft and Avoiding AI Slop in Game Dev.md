@@ -58,18 +58,15 @@ Audiences do not punish AI itself nearly as harshly as outputs that *look* like 
 
 ## 3. Pragmatic Allowed Uses vs Hard No-Go Zones (Decision Matrix)
 
-| Domain | Verdict | Practical Workflow / Guardrail |
+- **Human-steered AI collaboration vs raw slop**: distinguish **shipping unedited mean-averaged LLM outputs as final game content** (slop) from **human-steered AI analysis and tooling** (stress-testing design tradeoffs, writing Monte Carlo balance scripts, auditing color casts, red-teaming edge cases, and drafting structured variant comparisons).
+- **Allowed pragmatically (with human ownership)** -> C# / tooling / internal utilities, algorithm visualizers, open balance JSON analysis, proofreading, internal rough-sketch proportion refs redrawn by hand, and explicit AI-gameplay premises.
+
+| Unedited Shipped Output (BAN) | Human-Steered Collaboration (ALLOW) | Guardrail |
 | --- | --- | --- |
-| C# / tooling / internal utilities | **USE (human-steered)** | Boilerplate, poll tools, Jira-to-test agentic flows; senior engineer owns architecture & code review ([DRgfii2j4S4](https://youtu.be/DRgfii2j4S4), [0AKgURfKyWw](https://youtu.be/0AKgURfKyWw), [nvCqoMoFdfc](https://youtu.be/nvCqoMoFdfc) `[01:00:00]`). |
-| Interactive algorithm visualizers | **USE** | Extract complex math/mapgen into step-by-step web visualizers with sliders to study code ([sb4-gwyams0](https://youtu.be/sb4-gwyams0), [h1xl0lxzE4s](https://youtu.be/h1xl0lxzE4s) `[00:40:03]`). |
-| Open balance JSON analysis | **USE** | Feed public datasets (e.g., *Vampire Survivors* GitHub JSON) to study real curves ([_O1L9o4kfB4](https://youtu.be/_O1L9o4kfB4)). |
-| Grammar & spelling check | **USE** | Proofread only; do *not* let LLMs rewrite voice or dialogue ([nvCqoMoFdfc](https://youtu.be/nvCqoMoFdfc) `[00:35:01]`). |
-| Proportion / sketch references | **USE internal only** | Fix rough paper sketches, then **redraw 100% by hand** so zero raw AI pixels ship ([w2q_gHAG4o8](https://youtu.be/w2q_gHAG4o8) `[00:25:00]`). |
-| Diegetic core gameplay AI | **USE (explicit premise)** | Voice/LLM interaction *is* the game (e.g., *Scam Simulator*; [w2q_gHAG4o8](https://youtu.be/w2q_gHAG4o8) `[02:15:00]`). |
-| Steam capsules, key art, UI, loading screens | **AVOID** | #1 instant slop tell and review-bomb magnet. Commission human artists or unify clean packs. |
-| Writing, lore, dialogue, brainstorming | **AVOID** | Collapses into "Elias Thorn" cliches and erodes player trust in all text. |
-| Economy balance, art direction, unsupervised QA | **AVOID** | Treat AI "like a junior" on tests; keep human judgment in command. |
-| Strategic / objective advice | **AVOID blindly** | Run the **Sycophancy Test**: argue the opposite stance in the same chat and watch it flip ([fuw4VRhOM7I](https://youtu.be/fuw4VRhOM7I)). Keep executive decisions human ([7Ic4gDj1Y0U](https://youtu.be/7Ic4gDj1Y0U)). |
+| Steam capsules, key art, UI, loading screens (`нейрообложки`) | Internal layout studies, asset audits, or code-driven UI styling | Zero raw AI pixels in commercial storefront/game assets unless explicitly disclosed and intentional |
+| Unedited AI lore, dialogue, and filler prose ("Elias Thorn" cliches) | Brainstorm red-teaming, structural critique, variant matrices, grammar checks | Human authors/rewrites every player-facing line and owns final voice |
+| Unverified LLM-guessed balance numbers or unsupervised QA passes | Monte Carlo simulation scripts, spreadsheet tooling, checklist triage | Empirical playtests and simulations validate every shipped number and build |
+| Blindly trusting strategic/objective advice | Devil's-advocate counter-analysis and unit-economics math checks | Run the **Sycophancy Test** ([fuw4VRhOM7I](https://youtu.be/fuw4VRhOM7I)); human owns executive calls ([7Ic4gDj1Y0U](https://youtu.be/7Ic4gDj1Y0U)) |
 
 ---
 
@@ -94,8 +91,8 @@ Audit shipped builds with [[Asset Quality Rubric and Blind Critique]], validate 
 ## Checklist
 
 - [ ] Zero raw AI art, capsules (`нейрообложки`), melting upscales, extra fingers, or default LLM UI/loading screens anywhere in build or store page.
-- [ ] All player-facing prose, lore, and dialogue written or fully rewritten by humans (zero Elias Thorn cliches or filler chatter).
-- [ ] Economy/balance curves validated by human spreadsheets + Monte Carlo sims, not LLM guesses.
+- [ ] All player-facing prose, lore, and dialogue reflects deliberate human voice and editing (human-steered AI critique/brainstorm red-teaming is allowed; zero unedited Elias Thorn cliches or filler chatter).
+- [ ] Economy/balance curves validated by human-reviewed spreadsheets and Monte Carlo simulation scripts (AI may write the sims, never guess shipped numbers unsupervised).
 - [ ] Internal AI sketch references redrawn completely by hand before shipping.
 - [ ] AI coding restricted to human-reviewed architecture, boilerplate, tooling, or algorithm visualizers; threads reset before drift.
 - [ ] Sycophancy test applied before trusting AI on design/business trade-offs; human owns all executive decisions.

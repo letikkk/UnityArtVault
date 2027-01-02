@@ -5,33 +5,35 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Map route decisions before building the full journey. Удержание кнопки на пустой дороге можно заменить монтажом, сокращённым маршрутом или переходом.
-- Сохрани первый интересный выбор, понятный ориентир прибытия и управление там, где игрок снова может что-то сделать.
+- Audit every traversal segment at real movement speed for active decisions, kinesthetic joy, landmarks, or tension.
+- Compress empty repeat stretches via shortened maps, montage, or optional fast travel while preserving arrival state parity.
 <!-- tldr:end -->
 
 # Meaningful Traversal and Travel Compression
 
-## Разбор маршрута | Traversal audit
+## Route Audit | Traversal audit
 
-Пройди путь с реальной скоростью персонажа. Для каждого участка запиши начальный и конечный ориентир, длительность, действие, новое наблюдение и последствия обхода. Учитывай удовольствие от самого движения, если повороты, разгон или свободное исследование важны для игры. Сравни дорогу туда, обратно и после загрузки.
+Walk or drive the route at actual gameplay speed. For each segment record start and end landmarks, duration, player actions, new observations, and bypass consequences. Account for the intrinsic feel of movement when steering, drifting, momentum, or open exploration is part of the game's appeal. Compare outbound, return, and post-reload trips.
 
-## На самокате до школы №14 | Scooter example
+**Boundary / Exception**: Keep long continuous travel when movement mechanics, scenery, solitude, or atmospheric dread ARE the core gameplay (*Death Stranding*, *Journey*, *Euro Truck Simulator*, slow-burn liminal horror). Compress travel only when a stretch holds neither player decision nor experiential payoff.
 
-Пример проектного решения для пустого прямого участка. Перед правкой проверь, что на дороге нет обязательной встречи, скрытой развилки и значимого управления скоростью.
+## Compression Options | Commute example
 
-| Часть | Что оставить | Когда вернуть длинную версию |
+Consider a routine commute (such as riding a scooter down a flat straight street toward a destination landmark) where no mandatory encounter, hidden fork, or interesting speed challenge sits on the straightaway:
+
+| Segment | Keep Playable | When to Keep the Long Version |
 | --- | --- | --- |
-| Двор | Взять самокат, разогнаться и выбрать выезд | Если игрок может сменить транспорт или исследовать двор |
-| Прямая дорога | Склейка по направлению движения, короткий план узнаваемого перекрёстка | Если движение даёт испытание, выбор пути, атмосферу или ценную находку |
-| Школьная улица | Показать номер школы, вернуть управление до поворота и парковки | Если к школе ведут разные подходы, вернуть управление до развилки |
+| Departure zone | Pick up mount/gear, accelerate, choose exit | Player can swap vehicles, inspect clues, or explore |
+| Empty straightaway | Direction-matched cut or brief landmark crossroads montage | Movement poses real skill, branching choices, mood, or finds |
+| Arrival approach | Show recognizable destination landmark; return control before final turn/parking | Multiple distinct approaches exist; restore control before the fork |
 
-**Четыре варианта для сравнения.** Свободная поездка подходит игре про управление самокатом. Укороченная карта сохраняет непрерывный контроль. Монтаж передаёт расстояние и смену района. Мгновенный переход подходит знакомому маршруту без событий. При наличии опционального исследования дай выбор ехать самому или пропустить освоенную дорогу.
+**Four options to compare**: Free traversal fits games where riding/driving itself is fun. A shortened map keeps continuous spatial control. A montage conveys distance and district shift without tedium. Instant fast travel fits mastered, event-free return trips. Where optional exploration matters, let players choose between riding manually or skipping a mastered route.
 
-## Проверка прибытия | Arrival parity
+## Arrival Parity | Arrival parity
 
-- Сопоставь время мира, расход ресурсов, инвентарь, транспорт, положение спутников и сюжетные флаги после каждого варианта. Различия должны вытекать из выбора игрока.
-- Не выдавай автоматически предметы с пропущенного пути. Не закрывай единственный доступ к ним. Останавливай перенос до обязательной встречи.
-- Проверь пропуск при зажатом газе, смене устройства ввода и загрузке на границе районов. Игрок должен успеть увидеть препятствие и затормозить.
-- Сравни два прохождения. Попроси указать, где находится школа, что случилось по дороге и какой отрезок хочется пройти ещё раз. Если после монтажа место непонятно, верни ориентир или последний управляемый поворот.
+- Match world time, resource drain, inventory, mount/vehicle state, companion positions, and story flags across all travel modes. Differences must stem strictly from player choices.
+- Never auto-grant items skipped along a bypassed segment, and never permanently lock out the sole path to required items. Stop compression ahead of mandatory encounters.
+- Test skipping while holding throttle/accelerate, switching input devices, and saving/reloading near zone boundaries. Ensure players can spot obstacles and brake safely after control resumes.
+- Compare two playtests: ask players where the destination sits relative to home, what happened on the way, and which stretch they would replay. If a montage leaves them disoriented, restore a clear landmark or the final steered turn.
 
-См. [[Gameplay Pacing, Dead Time and Cinematic Transitions]].
+See [[Gameplay Pacing, Dead Time and Cinematic Transitions]].

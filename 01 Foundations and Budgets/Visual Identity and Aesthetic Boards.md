@@ -5,59 +5,63 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Библиотека стилей. Scawy Game, Gamble With Your Friends, Fears to Fathom и ещё три направления. В проекте используй один выбранный профиль и его папку.
-- Определи, по каким формам, материалам и контрастам игрок узнает эту игру без логотипа. Сначала собери доску эстетики.
-- Зафиксируй в Art Bible выбранное направление, допустимые исключения и кадр, по которому можно повторить результат.
+- Define visual identity from a project-specific Art Bible and aesthetic board (silhouettes, material language, value key, typography, lighting) - no fixed catalog ID is required.
+- Enforce cross-asset cohesion by placing every candidate asset next to an approved project benchmark frame under identical camera and lighting.
+- Keep optional style archetypes (*Scawy Game*, *Gamble With Your Friends*, *Fears to Fathom*, *Paratopic*, *A Short Hike*, *Unturned*) strictly as reference examples; consult `UNITY_STYLE_LIBRARY` only when explicitly supplied by the user.
 <!-- tldr:end -->
 
 # Visual Identity and Aesthetic Boards
 
-## От коллекции к решению | Aesthetic board
+## From Collection to Decision | Aesthetic Board
 
-Собери понравившиеся источники по настроению, устройству предметов, свету и графике экрана. От каждого оставь конкретное наблюдение и ссылку. Для уже заданного стиля приоритет имеют примеры пользователя и утверждённые кадры проекта. Для открытой задачи сравни две разные трактовки одного места при одинаковой камере и содержании.
+Gather curated references across mood, prop construction, lighting, and UI presentation. Attach a concrete observation and source link to each item. When a visual direction is already locked, prioritize user-provided references and approved project frames. When the brief is still open, compare two distinct treatments of the same space using identical camera framing and content.
 
-Школа после закрытия может напоминать тихий документальный снимок с рассеянным светом или запись с камеры наблюдения с грубой экспозицией. В первом случае внимание держат вещи учеников, во втором видимость и слепые зоны. Выбор зависит от того, чьи следы игрок ищет.
+An after-hours school corridor can read like a quiet documentary photograph under diffused daylight or like a gritty security-camera feed with harsh exposure. The first focuses attention on personal student items; the second foregrounds sightlines and blind spots. The choice follows what clues the player is meant to read.
 
-## Библиотека стилей | Style library
+## Optional Reference Archetypes (Not a Closed Catalog)
 
-Локальные ориентиры включают Scawy Game, Gamble With Your Friends, Fears to Fathom, Paratopic, A Short Hike и Unturned. Это разбор по опубликованным кадрам и рекомендации для собственных проектов.
+Any genre or aesthetic (sci-fi, anime/cel-shaded, pixel 2.5D, dark fantasy, stylized realistic, abstract, or an intentional hybrid) defines its own Art Bible directly. The six archetypes below (*Scawy Game*, *Gamble With Your Friends*, *Fears to Fathom*, *Paratopic*, *A Short Hike*, *Unturned*) are optional reference examples illustrating distinct cohesive grammar:
 
-Локальный корень на этом ПК хранится вне Unity Assets. Путь `${UNITY_STYLE_LIBRARY:-$HOME/Documents/Codex/2026-12-29/new-chat/outputs/UnityStyleLibrary}`. Открой index.html для просмотра или library.json для поиска. Внутри каждой папки есть STYLE.md с разбором и источниками. Наборы служат кандидатами, их совместимость нужно проверить в целевой сцене.
-
-| Style ID | Ориентир | Что удерживает стиль |
+| Reference Archetype | Example Game | Core Cohesion Drivers |
 | --- | --- | --- |
-| 01_Realistic_Parody | Scawy Game | Бытовой масштаб и убедительные материалы, абсурд в действиях |
-| 02_Party_Toon | Gamble With Your Friends | Чёткий жест, крупные силуэты, цвет игрока, действия внутри мира |
-| 03_VHS_Domestic | Fears to Fathom | Обыденный интерьер, локальный свет, окна, техника и сдержанная обработка |
-| 04_PSX | Paratopic | Угловатые формы, короткая палитра, видимые тексели |
-| 05_Cozy_LowPoly | A Short Hike | Крупные пятна цвета, мягкие силуэты, узнаваемый маршрут |
-| 06_Block_Voxel | Unturned | Размер ячейки, ступенчатые силуэты, согласованная палитра |
+| Realistic parody / grounded | Scawy Game | Everyday scale and believable materials contrasted with absurd actions |
+| Party / stylized toon | Gamble With Your Friends | Clear gestures, chunky silhouettes, player color coding, diegetic action |
+| Retro / VHS domestic | Fears to Fathom | Ordinary interiors, local practical light, era-authentic devices, restrained FX |
+| PSX / retro low-poly | Paratopic | Faceted angular shapes, short palette, visible texels |
+| Cozy low-poly | A Short Hike | Broad color masses, soft silhouettes, readable navigation routes |
+| Block / voxel | Unturned | Consistent cell pitch, stepped silhouettes, harmonized palette |
 
-В начале игры спроси об одном основном стиле. Запиши ID и путь в GDD и Art Bible, ставь тот же ID в каждой строке реестра ассетов. Выбирай только соответствующую папку. Единство Style ID имеет приоритет над использованием несовместимого бесплатного пака с `itch.io`: несовместимый ассет адаптируется по [[Blender Scene Assembly Style Harmonization and Spatial QA]] или отклоняется в пользу моделирования в Blender. Для нового стиля создай отдельный профиль. Не копируй общую папку в проект. При обоснованном согласованном исключении запиши объект, причину и правки. Сравни силуэт, масштаб, размер текстурных деталей, свет и палитру рядом с утверждённым образцом при одной камере и свете до повторного использования. При переносе библиотеки обнови путь в правилах и этой заметке.
+If and only if the user explicitly supplies an external reference library via `UNITY_STYLE_LIBRARY`, you may inspect its `index.html`, `library.json`, or per-folder `STYLE.md` outside Unity `Assets/` as optional candidate references. Never hardcode a personal filesystem path or force a project into a 6-ID taxonomy.
 
-## Проверка окружения по замечаниям владельца | Environment review
+## Project Cohesion Gate (Anti-Asset-Flip Check)
 
-- Сопоставь несколько кадров разных локаций. Отдели общие свойства игры от декора конкретной комнаты. В тестах окружения по умолчанию исключи декоративные надписи, вывески и персонажей. Добавляй их по задаче.
-- Для мультяшного кооператива начни с силуэта, крупных скруглений, окрашенных материалов и мест для общего действия. Избегай неона и светящихся контуров без причины. Для бытового VHS выдели один главный источник и проверь кадр до обработки. В реализме проверь назначение двери, крепёж и трассы коммуникаций.
-- Поставь лучший готовый предмет и сравни с ним главные объекты, лестницу и трубы на целевом расстоянии. Если соседний стул выглядит проработаннее предмета действия, замени или доработай предмет. У лестницы проверь опоры, ступени и поручни. У труб проверь повороты и крепления, у проводов точки подвеса и провис.
-- Проверь опору на реальную поверхность, включая перекладины под столом. Осмотри сбоку и из камеры. Проверяй пересечения геометрии, зазоры, тени и свободный проход отдельно. Видимый контакт из одного ракурса может скрывать ошибку.
+- Record one primary cohesive aesthetic direction (or intentional documented hybrid) in the project Art Bible before scaling production.
+- Place any candidate asset (bespoke or third-party pack) beside an approved project benchmark asset under identical camera and lighting before mass reuse. Reject or harmonize mismatches in silhouette scale, texel density, roughness response, outline treatment, or palette.
+- Document intentional local exceptions (object, reason, harmonization edits) so one-off hero pieces do not cause mid-production style drift.
 
-## Что хранить в Art Bible | Art direction
+## Environment Review Guidelines
 
-| Решение | Как воспроизвести | Когда отступить |
+- Compare at least two distinct locations from any named reference to separate game-wide style grammar from single-room props.
+- During pure look-dev environment tests, omit unrequested decorative signage, logos, or characters; include signage, neon, or NPCs whenever the location brief calls for them (shopfronts, cyberpunk streets, arcades, populated hubs).
+- Match finish to the Art Bible: for grounded matte/cozy toon scenes, lead with silhouette, clean rounded forms, and matte painted surfaces without unrequested neon or outlines; for domestic VHS interiors, test one dominant motivated fixture before adding post-FX; for realistic spaces, confirm door purpose, hardware, and utility routing.
+- Place the strongest finished asset next to hero props, stairs, and utility lines at gameplay distance. If a background chair reads sharper than the primary interactive prop, refine or replace the weaker hero asset. Inspect structural joints, pipes, cable anchors/sag, and ground contact from both gameplay camera and side/low angles (single-angle contact can hide floating or clipping).
+
+## What to Store in the Art Bible
+
+| Decision | How to Reproduce | Valid Deviations |
 | --- | --- | --- |
-| Форма | Повтор длинных горизонталей окон, табличек и списков архива | Вертикальный номер шахты выделяет лифт |
-| Свет и цвет | Контрольный кадр при рабочем освещении, нейтральная бумага, обозначенные акценты | Аварийный свет меняет комнату, индикация сохраняет смысл |
-| Материалы и детализация | Потёртая краска у ручек, гладкая поверхность вдали от рук | Объект исследования выдерживает крупный план |
-| Типографика и UI | Иерархия надписей, образец цифр, способ выделения строки, характер переходов | Увеличение текста и высокий контраст имеют приоритет |
-| Ограничения | Что выбивается из эпохи, какие украшения не подкреплены образом | Запиши причину локального отклонения |
+| Form language | Repeat long horizontal lines on windows, plaques, and archive lists | A vertical shaft number highlights the elevator |
+| Lighting and color | Neutral working-light control frame, role-mapped swatches and accents | Emergency lighting shifts the room while indicators retain meaning |
+| Materials and detail | Worn paint near handles, calmer surfaces away from touch zones | Close-up inspection objects hold higher micro-detail |
+| Typography and UI | Label hierarchy, numeral sample, row selection, transition feel | Accessibility text scaling and high contrast take priority |
+| Boundaries | Era-breaking items and unmotivated decorative clutter | Document the reason for any intentional local break |
 
-Включи отдельный пример персонажа, предмета, экрана и среды. Укажи путь к исходному кадру и игровой дистанции. Не переноси в каждую игру один и тот же визуальный почерк.
+Include one approved example each for a character, prop, UI screen, and environment, recording source path and gameplay camera distance. Do not stamp the same visual signature onto unrelated games.
 
-## Проверка серии | Identity check
+## Series Identity Check
 
-Поставь рядом три небольших кадра без названия проекта. Где теряется родство? Проверь размер деталей, характер контуров, материал, контраст и свет. Исправь общий параметр до массового производства. Сравни с [[Visual Research and Reference Gathering]] и [[Color Psychology and Palette Design]].
+Place three small frames side by side with the game title hidden. Note where visual kinship breaks down across detail scale, outline treatment, material finish, contrast, or lighting. Fix the shared parameter before scaling asset production. Cross-reference [[Visual Research and Reference Gathering]] and [[Color Psychology and Palette Design]].
 
-**Примеры XKoster** · [Доска с эстетикой](https://www.youtube.com/shorts/5e20sqP-94o) · [Детализация в Undertale](https://www.youtube.com/shorts/hO-hu5p6P6k) · [Работа над видом игры, 5:10](https://youtu.be/un09YfxH51Q?t=310)
+**XKoster Examples** · [Доска с эстетикой](https://www.youtube.com/shorts/5e20sqP-94o) · [Детализация в Undertale](https://www.youtube.com/shorts/hO-hu5p6P6k) · [Работа над видом игры, 5:10](https://youtu.be/un09YfxH51Q?t=310)
 
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+The workflow and checks above are adapted for UnityArtVault. Links point to author observations rather than Unity specifications.

@@ -5,58 +5,68 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Choose gameplay, animation, cutscene or time skip by the value of the next beat. Отделяй напряжённую паузу от пустого ожидания.
-- Перед блокировкой управления зафиксируй причину, точку возврата, пропуск и последствия. Проверь обычный просмотр и пропуск.
+- Pick free control, short animation, interactive staging, montage, or cutscene based on what changes in player intent, information, or emotion.
+- Separate tense anticipation from empty waiting, and route full playback and skip through one idempotent completion path.
 <!-- tldr:end -->
 
 # Gameplay Pacing, Dead Time and Cinematic Transitions
 
-## Выбор формы | Decision table
+## Choosing the Format | Decision table
 
-Разбей сцену по изменениям намерения игрока. Для каждого отрезка отметь новое решение, навык, информацию, эмоцию и доступное действие. Если ни один пункт не меняется, проверь короткую версию.
+Break each sequence wherever player intent shifts. For every beat check whether a new decision, skill check, clue, emotion, or available verb appears. If nothing changes, evaluate a tighter version.
 
-| Задача | Подход | Риск и проверка |
+| Beat Goal | Preferred Format | Risk and Check |
 | --- | --- | --- |
-| Игрок экспериментирует, выбирает или осматривается | Свободное управление | Автоматизация убирает открытие. Дай отменить и попробовать ещё раз |
-| Нужно показать физическое усилие | Короткая анимация действия с доступным обзором, где возможно | Повтор не должен задерживать управление без причины |
-| Нужно направить внимание на угрозу | Сначала звук, свет, движение в мире | Проверь взгляд в противоположную сторону и резервный сигнал |
-| Важны точный момент раскрытия, ракурс или действия вне поля зрения | Короткая постановочная катсцена | Определи, что потеряется в интерактивной версии, разреши паузу и продумай пропуск |
-| Важны смена места и течение времени | Монтаж ключевых кадров | Сохрани ориентацию, сократи повторы |
-| Переход не даёт информации и эмоции | Пропуск времени | Ясно покажи где и когда игрок продолжает |
+| Player experiments, chooses, or inspects | Free control | Automation kills discovery; allow cancel and retry |
+| Communicate physical effort or contact | Short action animation keeping camera look where viable | Repetition should not stall retries unnecessarily |
+| Draw attention to a threat or event | World audio, light, or motion first | Test looking the opposite way plus fallback cue |
+| Precise reveal angle or off-screen staging matters | Brief authored cutscene | Confirm what interactive staging loses; allow pause and skip |
+| Shift location or passage of time | Key-frame montage | Keep spatial orientation clear; trim duplicate beats |
+| Transition adds neither information nor mood | Time skip | Clearly communicate where and when play resumes |
 
-## Напряжение или простой | Dead time
+## Anticipation vs Dead Time | Dead time
 
-В тёмном коридоре игрок слышит, как звук приближается, проверяет двери и решает, идти ли дальше. Даже неподвижность здесь может быть осмысленной. Спроси после прохода, чего человек ожидал и что искал. Если в ответе только «ждал, пока вернут управление», попробуй вернуть обзор, передвинуть сигнал или сделать склейку.
+Holding still in a dark corridor while footsteps approach and the player decides whether to check doors is meaningful tension, not dead time. Ask playtesters what they expected and watched for. If the answer is purely "waiting for control back," restore camera look, advance the cue, or cut the beat tighter.
 
-Запиши время от последнего осмысленного действия до следующего, попытки ввода во время блокировки и разницу первого и повторного проходов. Сравни две версии на одном маршруте. Универсального лимита в секундах нет. Не заполняй тишину обязательными нажатиями ради статистики.
+Measure time from last meaningful action to next, player input attempts during control locks, and first-run vs retry duration. There is no universal second cap: never stuff purposeful silence with busywork prompts just to satisfy a timer.
 
-## Вход, выход и пропуск | Cutscene handoff
+## Entry, Exit, and Skip Handoff | Cutscene handoff
 
-1. Определи момент начала, разрешённые действия и конечное состояние мира. Запиши прежнюю камеру, фокус интерфейса и режим ввода.
-2. Общие последствия просмотра и пропуска примени через один переход с защитой от повторного вызова. Награда, время и флаги сюжета меняются один раз. Не привязывай обязательное событие только к кадру ролика.
-3. Верни управление в безопасной позиции с понятным направлением взгляда. Нажатие «пропустить» не должно одновременно активировать предмет или атаку.
-4. Проверь нормальный конец, пропуск сразу, пропуск на последнем кадре, паузу, перезагрузку и повтор. Сравни фактические состояния. После пропуска важную подсказку можно восстановить по миру или журналу.
+1. Define start trigger, permitted inputs, and final world state. Record prior camera, UI focus, and input Action Map.
+2. Apply completion effects (rewards, world time, story flags) through one idempotent transition shared by full playback and skip. Never tie mandatory progression exclusively to an animation frame event.
+3. Restore control in a safe position facing a readable sightline. Ensure pressing Skip never leaks through into an attack or interact command.
+4. Test normal completion, immediate skip, last-frame skip, pause, reload, and replay. Verify parity across resulting states and ensure skipped lore/hints remain recoverable in-world or in a journal.
 
-Для дороги см. [[Meaningful Traversal and Travel Compression]], для камеры см. [[Cinemachine 3 Camera Architecture and 2x Migration]].
+For travel stretches see [[Meaningful Traversal and Travel Compression]]; for camera blends see [[Cinemachine 3 Camera Architecture and 2x Migration]].
 
-## Игровая постановка и короткие катсцены | Interactive staging
+## Interactive Staging and Short Cutscenes | Interactive staging
 
-### Три способа удержать внимание
+### Three Attributed Attention Techniques
 
-**Общий план с переменой ролей.** [Scawy Game, двор, 43:55](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=2635s). Сначала девочка стоит, собака бегает. Они сближаются, задерживаются вместе. Затем собака остаётся на задних лапах, а девочка бежит на четвереньках. Шутка читается по силуэтам и повтору траектории. Для похожей сцены сначала установи привычный порядок. На переломе удержи обоих в одном плане. Проверь читаемость без субтитров. По видео нельзя уверенно определить, какие оси камеры здесь заблокированы.
+These observations describe visible footage timing in reference playthroughs (exact internal implementation of original titles cannot be verified from video alone):
 
-**Ответ партнёра за столом.** В [Woodbury Getaway, 50:02](https://www.youtube.com/watch?v=E9PE-h95ED0&t=3002s) брусок выделен, ракурс смещается вбок, видна рука Майка. Примерно [в 50:06](https://www.youtube.com/watch?v=E9PE-h95ED0&t=3006s) башня заваливается, Майк склоняет голову, закрывает лицо ладонью. Обломки остаются на скатерти. Затем появляется предложение ещё одного раунда. [После отказа, 50:10](https://www.youtube.com/watch?v=E9PE-h95ED0&t=3010s), видна команда встать, кадр темнеет, оба уже стоят. Разговор возвращает внимание к рыбе в духовке. Это наблюдаемый монтаж записи. Причину конкретной склейки по ней установить нельзя.
+- **Shared frame role reversal** ([Scawy Game, yard, 43:55](https://www.youtube.com/watch?v=2zg36zPj1Fk&t=2635s)): establishes normal silhouettes (person standing, dog running), pauses together, then reverses poses inside one continuous frame so the visual gag reads without subtitles.
+- **Partner reaction across a table** ([Woodbury Getaway, 50:02-50:10](https://www.youtube.com/watch?v=E9PE-h95ED0&t=3002s)): shifts angle slightly to show the partner's hand and posture, holds the collapse and head-drop reaction on the tabletop debris, then offers replay vs standing exit before returning focus to the next objective.
+- **Event inside a player tool** ([Ironbark Lookout, 1:15:00](https://www.youtube.com/watch?v=LRUYJoK9zkA&t=4500s)): a flash momentarily washes the clearing inside the viewfinder frame while keeping the tool outline legible, then returns to the tower view so the player can re-inspect the clearing with binoculars.
 
-**Событие внутри инструмента.** В [Ironbark Lookout, 1:15:00](https://www.youtube.com/watch?v=LRUYJoK9zkA&t=4500s) вспышка на мгновение выбеливает поляну, но рамка видоискателя остаётся различимой. Появляется прежний ракурс, затем вид с вышки. Игрок может снова посмотреть туда через бинокль. Для собственной сцены задай узнаваемый ориентир до смены масштаба. После события оставь доступным способ проверить его последствие.
+### Rehearsing a Mini-Scene in Unity
 
-### Репетиция мини-сцены в Unity
+1. **Before action**: assign one clear gaze target per beat (selected object -> outcome -> partner reaction). Test extreme camera angles and keep look freedom where useful.
+2. **Failure/break**: decide whether physics or authored staging owns the outcome (never fake physics if players expect genuine save-ability). Let only one motion source drive a prop at a time, preserving pose and velocity on handoff.
+3. **Reaction**: interrupt idle pose immediately on the first reliable trigger, shift gaze/body, and let the pose read before surfacing dialogue choices. Guard against repeat triggers from secondary collisions.
+4. **Exit**: separate Retry and Leave commands cleanly. Retry resets props and poses; Leave preserves outcomes and updates objectives. Route skip and normal end to one recovery point and check residual input/cursor state.
+5. **Check**: record from the live gameplay camera at normal speed and scrub contact moments slowly. Ask testers whose turn it was, what caused the result, and where they wanted to go next.
 
-1. **До действия.** Назначь одну главную цель взгляда для каждого момента. За столом сначала читается выбранная деталь, затем результат на столе, затем лицо партнёра. Проверь крайние положения камеры. Если игроку нужен обзор, оставь наклон или поворот.
-2. **Срыв.** Выбери источник исхода. В игре на равновесие его определяет устойчивость конструкции. В сюжетной сцене допустим поставленный обвал, если игра не обещала возможность спасти башню. Одну деталь одновременно ведёт только один источник движения. При передаче физике сохрани текущие позу и скорость.
-3. **Реакция.** По первому достоверному признаку срыва партнёр прерывает жест, взгляд идёт вниз, меняются корпус и руки. Дай прочитать позу перед появлением вариантов ответа. Останови повторное срабатывание реакции от каждого упавшего блока.
-4. **Выход.** Разведи команды повтора и выхода. Новый раунд восстанавливает опоры и позы. Уход сохраняет итог и следующую цель. При пропуске реакции и обычном завершении используй общую точку возврата. Проверь остаточный ввод, курсор и направление взгляда.
-5. **Проверка.** Запиши проход с игровой камеры в обычной скорости и посмотри замедленно место контакта. Спроси игрока, чья была очередь, что вызвало падение и куда он хотел идти дальше. Если ответ потерялся, сначала разведи по времени жест, реплику и подсказку. Сравни с вариантом без движения камеры.
+See [[Secondary Motion and Reactive Objects]], [[Interaction Depth and Systemic Object Design]], and [[UI Game Feel and Interaction Feedback]].
 
-См. [[Secondary Motion and Reactive Objects]], [[Interaction Depth and Systemic Object Design]] и [[UI Game Feel and Interaction Feedback]].
+## Adaptive Tension-Release and Decompression Cadence | Adaptive pacing
+
+Beyond cutscene formatting, sustain session energy across genres by modulating intensity frequency rather than leaving players stuck in flat dead air or relentless stress:
+
+- **Four-state adaptive pacing FSM (Michael Booth, Valve, *Left 4 Dead*, GDC 2009)**: cycle `Build Up -> Sustain Peak -> Peak Fade -> Relax` driven by active engagement intensity. Adjust event frequency rather than raw difficulty amplitude, and enforce `Peak Fade` so active combat finishes decaying *before* starting the 30-45 second `Relax` timer ([Valve GDC 2009 PDF](https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf)).
+- **Cognitive mode alternation (Valve, *Portal*, 2007)**: break slow analytical puzzles with brief, low-complexity timed actions so working memory resets without feeling like passive waiting ([Portal Developer Commentary](https://theportalwiki.com/wiki/Portal_developer_commentary)).
+- **Bounded work shifts and social decompression hubs**: 15-minute salvage shifts returning to a quiet Hab (*Hardspace: Shipbreaker*, [Game Developer, 2020](https://www.gamedeveloper.com/design/integrating-the-nobility-of-work-into-i-hardspace-shipbreaker-i-)), reactive run-ending hubs (*Hades*), and playful pre-mission lobbies (*Deep Rock Galactic* Space Rig, [GDC 2023 Vault](https://gdcvault.com/play/1029177/Independent-Games-Summit-Developing-a)) convert downtime into tactile recovery. *Genre boundary*: omit hard shift timers in cozy sandboxes (Blackbird later added Open Shift for relaxed play).
+
+Deep dives: [[Boredom Breakers, Tonal Contrast and Social Pacing]], [[Story Guidance, Player Pull and Non-Linear Discovery]], and [[Sustainable Content Stretching and Escalation Design]].
 
 **Related production guides** · [[Narrative Through Gameplay]] · [[Psychological Horror and Tension Design]]

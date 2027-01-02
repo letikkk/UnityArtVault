@@ -5,35 +5,35 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Create a visual asset sheet before production modeling. Для набора сделай общий лист, для ключевой модели покажи согласованные ракурсы, масштаб, материалы и подвижные части.
-- Список предметов задаёт объём. Силуэты, пропорции, конструкцию и вариации проверь по изображению до детализации в Blender.
+- Validate proportions, silhouettes, joins, and material groupings visually before detailed production modeling of hero assets, interactive mechanisms, or multi-asset environment kits.
+- Skip formal multi-view sheets for simple secondary props, jam prototypes, or quick blockouts; reserve turnaround sheets for pieces where silhouette, rigging, or fit across views matters.
 <!-- tldr:end -->
 
 # Concept Art, Asset Sheets and Reference-Driven Modeling
 
-## Состав листа | Asset sheet
+## Asset Sheet Contents and Scope
 
-Собери изображения по [[Visual Research and Reference Gathering]]. Зафиксируй эпоху, место, задачу, игровую камеру и дистанцию. Для полноценной новой серии подготовь читаемый визуальный лист в доступном графическом инструменте. Подойдёт утверждённый лист проекта, если он покрывает текущую задачу. Не требуй отдельного согласования каждой мелочи.
+Gather references following [[Visual Research and Reference Gathering]]. Record the era, location, gameplay role, camera type, and typical viewing distance. For a new hero asset, interactive mechanism, or multi-asset environment kit, build a readable visual asset sheet (or reuse an approved project sheet covering the same family). Keep lightweight workflows for minor filler props or rapid prototypes instead of requiring formal turnaround approval for every crate or pencil.
 
-- **Верхняя полоса**. Общий силуэт набора рядом с масштабным ориентиром. Проверь разницу высот, толщин, ритм прямых и кривых линий.
-- **Центр**. По одному подписанному изображению каждого типа в общем масштабе. Свяжи ID с именем будущего ассета. Покажи, где элементы соединяются, как стоят на полу и куда открываются.
-- **Нижняя полоса**. Образцы материалов, характерные стыки, следы использования и допустимые варианты. Пометь детали, которые будут видны только вблизи.
-- **Для ключевого объекта**. Добавь model sheet с видом спереди, сбоку, в три четверти и при необходимости сзади. Отметь размеры в метрах, оси движения, границу коллизии и положение руки. Если ракурсы противоречат друг другу, исправь конструкцию до моделирования.
+- **Top band (lineup silhouette)**: overall silhouette of the kit next to a scale reference (human/character height). Verify height steps, part thicknesses, and straight-vs-curved rhythm.
+- **Center (labeled scale views)**: one clear labeled drawing/render per asset type at shared scale. Tie each ID to the future asset filename. Show floor contact, attachment points, and moving clearances.
+- **Bottom band (materials and joints)**: surface swatches, typical fasteners/joints, wear patterns, and allowed variants. Mark micro-detail visible only in close-ups.
+- **Hero object turnaround**: add front, side, three-quarter, and rear views where needed. Note dimensions in meters, motion axes, collision bounds, and hand/grip contact points. Resolve conflicting view geometry before modeling.
 
-## Набор для класса | Classroom kit
+## Illustrative Example: Classroom Kit Brief
 
-Пример задания к визуальному листу. Для каждой строки нарисуй отличимый силуэт и вариант. В первую очередь проработай то, что игрок видит и трогает.
+An example brief for a school room asset sheet. Give each row a distinct silhouette and clear variant, prioritizing assets players see up close and touch directly:
 
-| Серия | Предметы и общий признак | Вариация и роль |
+| Series | Assets & Shared Trait | Variation & Storytelling Role |
 | --- | --- | --- |
-| DESK | Парта, стул, учительский стол. Гнутый трубчатый каркас и светлые торцы | Скол на ближней кромке, стул отодвинут, под столом место для ног |
-| TECH | Доска, проектор и компьютер. Общая окраска корпусов | Реальный ход кнопки, видимый путь кабеля к розетке |
-| ROOM | Радиатор, подоконник, розетка и выключатель | Кронштейны и зазоры, понятная высота взаимодействия |
-| SMALL | Пенал, тетрадь, ручка и мел | Группа по месту действия. Один открытый пенал рядом с записью |
-| STORY | Стенд, плакат, часы и растение | След переставленных часов или выцветшая полоса за плакатом |
+| DESK | Student desk, chair, teacher desk; bent tubular frame and bright edges | Chipped front edge, pulled-out chair, knee clearance underneath |
+| TECH | Board, projector, computer; shared casing paint | Real button travel, visible cable run to outlet |
+| ROOM | Radiator, windowsill, outlet, light switch | Brackets and wall gaps, readable interaction height |
+| SMALL | Pencil case, notebook, pen, chalk | Clustered near active spot; one open case beside notes |
+| STORY | Bulletin board, poster, clock, plant | Faded band behind poster or mark from a moved clock |
 
-## Переход в Blender | Modeling handoff
+## Modeling Handoff (Blender / Sculta / Sourcing)
 
-Сначала проверь готовые модели по разделу «Asset sourcing» в [[From Blockout to Production-Ready Assets]]. Если можно использовать или доработать найденную модель, сохрани её за основу. Для недостающего предмета сравни несколько силуэтов из игровой камеры. Для парты проверь вынос крышки над каркасом, место для коленей и форму опор. Сначала собери крупные массы внутри Blender, затем крепления и обработку кромок, затем материал. Проверь объект рядом со стулом и персонажем. Для фоновых вариантов переиспользуй согласованные узлы.
+Decide between reusing cleared existing assets and bespoke authoring per [[From Blockout to Production-Ready Assets]]. For new hero shapes, test multiple silhouettes from the gameplay camera before detailing. On a desk, confirm tabletop overhang, legroom, and foot geometry. Block major masses first, then joints and edge bevels, then materials. Check the piece next to a neighboring chair and character proxy, and reuse approved sub-parts for background variants.
 
-Если лист пока нельзя визуализировать, обозначь список как задание к листу и укажи, какие решения ещё не проверены. Не выдавай список за готовый визуальный лист. Продолжение в [[From Blockout to Production-Ready Assets]].
+If a visual sheet cannot be drawn yet, label the table clearly as an asset-sheet brief and list unresolved shape decisions rather than calling text a finished visual sheet. Continue to [[From Blockout to Production-Ready Assets]].

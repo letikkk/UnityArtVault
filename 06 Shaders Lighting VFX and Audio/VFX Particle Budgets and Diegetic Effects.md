@@ -96,9 +96,8 @@ Decal performance rules:
 - [ ] Transparent and decal overdraw verified in URP `Rendering Debugger` (`Overdraw Mode`).
 - [ ] `Max Particles` tightly capped and `Culling Mode` verified (`Pause and Catchup` + tight bounds on VFX Graph).
 - [ ] Shared URP Decal materials have **GPU Instancing** enabled and thin projection boxes with `Angle Fade`.
-- [ ] `Simulation Space = World` on player-attached weather emitters, with interior roof suppression active.
-- [ ] Raindrops use subtle slate alpha (`15-22%`), not harsh opaque white needles.
-- [ ] Diegetic bursts synced with real recorded SFX.
+- [ ] For weather/rain scenes: `Simulation Space = World` on player-attached emitters with interior roof suppression, and raindrops use subtle slate alpha (`15-22%`) rather than harsh opaque white needles.
+- [ ] Diegetic bursts synced with SFX (real recorded audio when project policy mandates it).
 
 ## Verified Primary References
 

@@ -15,13 +15,13 @@ Read relevant sections using `--read "Title" "heading"`. Use the following guide
 
 [[Persistent Project Memory]] · [[Living Game Design Documents]] · [[Systemic Content and Mechanics Matrices]]
 
-## New game
+## New game kickoff
 
-Before new game production, run the detailed GDD interview in [[Living Game Design Documents]] using the local GDD.ru.md template from the vault rules. Record the answers in project documents, confirm the scope and one primary Style ID, and keep source folders separate per [[Visual Identity and Aesthetic Boards]]. When resuming, ask only about relevant gaps and changes.
+Match discovery depth to project stage: start with a concise 5-8 question Core Brief in [[Living Game Design Documents]] (or start prototyping directly with stated assumptions when asked). Record the agreed **Visual Direction / Art Bible** per [[Visual Identity and Aesthetic Boards]] (honor `UNITY_STYLE_LIBRARY` only if explicitly provided). Keep the 93-question Russian `GDD.ru.md` template strictly optional for users who explicitly request a full Russian production GDD.
 
 ## Workflow
 
-1. Identify the target game root and repository instructions. Check current status, decision log and relevant existing project docs first. Verify against actual scenes, files, recent changes and project versions. Preserve unresolved differences between intent and implementation. Do not copy project facts to the shared vault.
-2. Reuse existing project conventions. For active implementation with no equivalent, create only the necessary pages. Read the Files section of [[Persistent Project Memory]]. Inspect without writing using `python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/project_memory.py "/path/to/game"`. Add `--create DevelopmentStatus` for a missing status page, or other relevant template names. Never scaffold for a question, review or connection check.
-3. GameVision uses the full GDD questionnaire. Other templates start with headings. Fill any new pages and maintain relevant entries yourself. Separate proposals, accepted decisions, built behavior and verified evidence. Keep human notes intact. Record dates, reasons, relative paths, blockers and next reproducible test. Never include secrets or raw conversations.
-4. Re-read changed pages after substantive edits. Check that the next session can resume without the original chat. Report any conflict or missing evidence. Do not claim automatic background syncing.
+1. Identify the target game root and repository instructions. Check current status, decision log, and relevant existing project docs first. Verify claims against actual scenes, files, recent changes, and project versions. Preserve unresolved differences between intent and implementation; do not copy project facts to the shared vault.
+2. Reuse existing project conventions. For active implementation with no equivalent, create only the necessary pages (read the Files section of [[Persistent Project Memory]]). Inspect without writing using `python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/project_memory.py "/path/to/game"`. Add `--create DevelopmentStatus` for a missing status page, or other needed template names. Never scaffold for a question, review, or connection check.
+3. Scale `GameVision` proportionally (from a 1-page Core Brief to a full living GDD). Separate proposals, accepted decisions, built behavior, and verified evidence. Keep human notes intact; record dates, reasons, relative paths, blockers, and the single next reproducible verification step. Never include secrets or raw conversations.
+4. Re-read changed pages after substantive edits. Check that a fresh session can resume and execute the next verification step without the original chat. Report any conflict or missing evidence; do not claim automatic background syncing.

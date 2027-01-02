@@ -5,31 +5,31 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Compare the reference, first Play Mode capture and corrected capture in equivalent conditions. Сначала оцени читаемость вслепую, затем соответствие замыслу.
-- Для каждого заметного расхождения укажи место, эффект, правку и результат повторного кадра. Не подтверждай поведение одним скриншотом.
+- Compare the reference, baseline Play Mode capture, and revised capture under identical conditions; evaluate blind readability first, then fidelity to intent.
+- Log location, impact, fix, and recapture result for every material discrepancy; never confirm interactive behavior from a single static screenshot.
 <!-- tldr:end -->
 
 # Visual Fidelity and Reference Comparison
 
-## Два прохода | Blind and reference review
+## Two Passes | Blind and Reference Review
 
-Сначала покажи игровой кадр без пояснений. Отметь первый объект внимания, понятность действия, потерянные силуэты и неверные ожидания. Сохрани этот вывод до открытия концепта. Затем сопоставь кадр с референсом и утверждёнными решениями. Это разные вопросы. Понятный интерфейс может промахнуться мимо стилистики, а похожий оказаться нечитаемым.
+Inspect the live gameplay frame first without captions or notes. Record the first focal point, action clarity, lost silhouettes, and misleading affordances before opening the reference. Only then compare against the reference and Art Bible. Readability and reference match are distinct checks: a clear UI can miss the style, and a faithful match can be unreadable.
 
-## Воспроизводимый кадр | Capture protocol
+## Reproducible Capture Protocol
 
-Запиши сцену, точку камеры, угол обзора, разрешение, масштаб UI, освещение, состояние устройства и режим доступности. Для движения используй одинаковую фазу или короткую последовательность. Сохрани оригиналы до и после. Для съёмки монитора сравни как сам экран, так и вид с места игрока. Если исходный ракурс неизвестен, пометь ограничение и сравни только устойчивые признаки.
+Record scene, camera transform, FOV, resolution, UI scale, lighting state, device state, and accessibility mode. For motion, match the exact phase or capture a short frame sequence. Save originals before and after. For in-world displays, inspect both the raw screen surface and the player's viewing distance. When the reference camera angle is unknown, note the limit and compare only angle-invariant traits.
 
-| Порядок | Что сопоставить | Чем проверить |
+| Order | What to Compare | How to Verify |
 | --- | --- | --- |
-| 1 | Силуэт, кадрирование, положение доминанты | Уменьшенная копия кадра, относительные размеры |
-| 2 | Светлота, контраст, цветовые акценты | Где пропала форма или отвлекает фон |
-| 3 | Пропорции узлов, плотность строк, шрифт и интервалы | Измерения относительно ширины панели и высоты строки |
-| 4 | Материал, контакт, текстурный масштаб, состояния | Ближний план и обычная дистанция, покой и действие |
+| 1 | Silhouette, framing, focal placement | Shrunk thumbnail, relative proportions |
+| 2 | Value key, contrast, color accents | Identify lost forms or distracting backgrounds |
+| 3 | Component ratios, row density, typography, spacing | Measure relative to panel width and row height |
+| 4 | Materials, contact, texel scale, states | Close-up and gameplay distance; idle and active |
 
-## Ведомость расхождений | Before and after
+## Discrepancy Ledger | Before and After
 
-Пример, а не результаты реального испытания. В референсе список занимает 60% полезной ширины экрана. В образце занимает 38%, имена обрезаны. Сократи боковую панель, измерь заново, проверь длинное имя и фокус с клавиатуры. Если увеличенный шрифт выбран ради доступности, зафиксируй его как осознанное отличие.
+Illustrative example (not a real test run): in the reference, the list spans 60% of usable screen width; in the build, it spans 38% and clips filenames. Narrow the sidebar, re-measure, and test both long filenames and keyboard focus. When larger type is chosen for accessibility, log it explicitly as an intentional deviation.
 
-Исправляй сначала дефекты, меняющие чтение сцены и доступ к действию. Повтори съёмку с теми же параметрами. Для каждого пункта отметь «исправлено», «осознанное отличие», «осталось» или «не проверено». Если Play Mode недоступен, отдельно опиши доступное превью. Для управления, пропуска и звука требуются соответствующие проверки процесса.
+Fix defects that hurt scene readability and task access first, then recapture with identical camera parameters. Mark each row `fixed`, `intentional deviation`, `open`, or `unverified`. If Play Mode is unavailable, document what preview was used instead. Controls, skip flows, and audio require runtime tests beyond screenshots.
 
-Для итоговой оценки используй [[Asset Quality Rubric and Blind Critique]]. Для UI см. [[UI Art Direction, Reference Analysis and Visual Fidelity]].
+For overall scoring, use [[Asset Quality Rubric and Blind Critique]]. For UI specifics, see [[UI Art Direction, Reference Analysis and Visual Fidelity]].

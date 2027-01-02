@@ -60,7 +60,7 @@ Verify `GC.Alloc = 0 B` across 300 steady-state frames in Unity Profiler Hierarc
 
 ## 4. Addressables 2.10 Memory Management and Bundle Hygiene
 
-Addressables (`com.unity.addressables@2.10`, latest `2.10.4` compatible with Unity 6.3 LTS and 6.7 LTS) replaces legacy `Resources/` loading with explicit asynchronous AssetBundle lifecycle control. Route C# loader API patterns to `_upstream` `tools-unity-addressables`; enforce these strict memory rules in architecture:
+Adopt Addressables (`com.unity.addressables@2.10`, latest `2.10.4` compatible with Unity 6.3 LTS and 6.7 LTS) when memory budgets, multi-level streaming, localization packs, DLC, mobile/console/WebGL limits, or build-size discipline require explicit AssetBundle lifecycle control (small desktop indie games under ~200-300 MB or jams can use direct scene/prefab references while still avoiding `Assets/Resources/` bloat). Route C# loader API patterns to `_upstream` `tools-unity-addressables`; enforce these memory rules when Addressables is in use:
 
 ### Reference Counting and Handle Leaks
 - Every `Addressables.LoadAssetAsync<T>` call returns an `AsyncOperationHandle<T>` and increments the asset's internal reference count by 1.

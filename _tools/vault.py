@@ -12,9 +12,11 @@ Usage:
   python3 _tools/vault.py "wet asphalt puddle shader"
   python3 _tools/vault.py --paths -k 6 "humanoid rig export"
   python3 _tools/vault.py --source native "trim sheet"
+  python3 _tools/vault.py --source native --focus "interaction depth" --focus "UI focus" -k 2
   python3 _tools/vault.py --json "psx fog"
   python3 _tools/vault.py --sections "PSX Rainy Night Lighting and Fog"
   python3 _tools/vault.py --read "PSX Rainy Night Lighting and Fog" "Fog"
+  python3 _tools/vault.py --read "Core Loops" "Loops" --read "UI Game Feel" "Motion"
 """
 from __future__ import annotations
 
@@ -105,6 +107,20 @@ RE_CPP = re.compile(r"(?<![A-Za-z0-9_])c\+\+(?![A-Za-z0-9_])", re.I)
 RE_DOTNET = re.compile(r"(?<![A-Za-z0-9_])\.net(?![A-Za-z0-9_])", re.I)
 RE_DOTTED_INITIALS = re.compile(r"\b(?:[A-Za-z]\.){2,}[A-Za-z]\b\.?")
 RE_CONTENT_WARNING = re.compile(r"\bcontent[ \t]+warning\b", re.I)
+
+# In design briefs "without combat" names a feature the player does not want.
+# Limit to explicit mechanics: a symptom like "audio without sound" must keep
+# its diagnostic nouns. Removing mentions here (not at indexing time) preserves
+# the meaning of mixed requests and of a later positive mention of the feature.
+_EN_MECHANIC = r"(?:(?:a|an|the)\s+)?(?:combat|enemies|timers?|jumpscares?)\b"
+_RU_MECHANIC = r"(?:боя|бо[её]в|врагов|противников|таймеров?|таймера|скримеров)\b"
+RE_OMITTED_MECHANIC = re.compile(
+    rf"\bwithout\s+{_EN_MECHANIC}(?:\s+(?:and|or)\s+{_EN_MECHANIC})*"
+    # A clause-ending design exclusion is not a diagnostic like "no enemies spawn".
+    rf"|\bno\s+{_EN_MECHANIC}(?:\s+(?:and|or)\s+(?:no\s+)?{_EN_MECHANIC})*(?=\s*(?:$|[.,;:!?]))"
+    rf"|\bбез\s+{_RU_MECHANIC}(?:\s+(?:и|или)\s+{_RU_MECHANIC})*",
+    re.I,
+)
 TOKEN_RE = re.compile(r"\d+\.\d+(?:\.\d+)?|\d+[A-Za-z]+|[A-Za-z][A-Za-z0-9]*|[А-Яа-я]+|\d+")
 CAMEL_SPLIT_RE = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 DIGIT_ALPHA_RE = re.compile(r"^(\d+)([A-Za-z]+)$")
@@ -243,6 +259,10 @@ STEM_OVERRIDES = {
 }
 
 SYNONYMS = {
+    "риск": ["risk"],
+    "награда": ["reward"],
+    "accessible": ["accessibility"],
+    "доступность": ["accessibility"],
     # Immersion, art direction, UI motion and project continuity.
     "страшный": ["horror", "suspense", "tension"],
     "страшно": ["horror", "suspense", "tension"],
@@ -251,6 +271,20 @@ SYNONYMS = {
     "оттенок": ["tint", "palette"],
     "плашки": ["fills", "borders"],
     "профилирование": ["profiling", "profiler"],
+    "профайлинг": ["profiling", "profiler"],
+    "профайлер": ["profiler", "profiling"],
+    "производительность": ["performance"],
+    "нагрузочный": ["load", "stress"],
+    "тестирование": ["testing", "tests"],
+    "сборка": ["build", "assembly"],
+    "колбэк": ["callback"],
+    "подписка": ["subscription", "subscribe"],
+    "асинхронный": ["async"],
+    "отмена": ["cancel", "cancellation"],
+    "прогулка": ["traversal", "walk"],
+    "прогулочный": ["traversal", "walk"],
+    "ориентир": ["landmark"],
+    "передышка": ["rest", "pacing"],
     "памяти": ["memory"],
     "заливает": ["fills", "заливка", "background"],
     "фоном": ["fills", "background"],
@@ -307,7 +341,7 @@ SYNONYMS = {
     "лифт": ["elevator", "agency", "embodiment", "buttons"],
     "elevator": ["лифт", "agency"],
     "lift": ["elevator", "agency"],
-    "бекрумс": ["elevator", "embodiment"],
+    "бекрумс": ["backrooms", "liminal", "horror", "tension", "suspense"],
     "интерактивность": ["interactivity", "agency", "affordance"],
     "субъектность": ["agency", "choice"],
     "кнопка": ["button", "interaction", "affordance"],
@@ -687,7 +721,7 @@ def tokenize(text: str) -> list[str]:
 
 
 def _expand_query_weighted(query: str) -> list[tuple[str, float]]:
-    base = tokenize(query)
+    base = tokenize(RE_OMITTED_MECHANIC.sub(" ", query))
     base_set = set(base)
     seen = set(base)
     weighted: list[tuple[str, float]] = [(tok, 1.0) for tok in base]
@@ -1310,12 +1344,16 @@ def matching_symptoms(idx: dict[str, Any], query: str, limit: int = 3) -> list[s
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Hybrid BM25F search router for UnityArtVault")
     parser.add_argument("query", nargs="*", help="Search query or note title")
+    parser.add_argument("--focus", action="append", metavar="QUERY", default=[],
+                        help="Rank this capability separately; repeat for a multi-domain task")
     parser.add_argument("-k", type=int, default=3, help="Number of results")
     parser.add_argument("--source", default=None, help="Filter source prefix (native, upstream, unity-official, lihfolk-local)")
     parser.add_argument("--paths", action="store_true", help="Print titles, sources, and paths only")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output")
-    parser.add_argument("--sections", metavar="TITLE", help="List ## headings for a note")
-    parser.add_argument("--read", nargs=2, metavar=("TITLE", "HEADING"), help="Print one ## section")
+    parser.add_argument("--sections", action="append", metavar="TITLE",
+                        help="List headings for a note; repeat to batch")
+    parser.add_argument("--read", action="append", nargs=2, metavar=("TITLE", "HEADING"),
+                        help="Print complete matched sections; repeat to batch")
     parser.add_argument("--vault-root", type=Path, default=DEFAULT_VAULT_ROOT)
     parser.add_argument("--unity-refs", type=Path, default=DEFAULT_UNITY_REFS)
     parser.add_argument("--no-unity-refs", action="store_true")
@@ -1323,6 +1361,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-lihfolk", action="store_true")
     parser.add_argument("--no-cache", action="store_true")
     args = parser.parse_args(argv)
+    if args.focus and (args.query or args.sections or args.read):
+        parser.error("--focus cannot be combined with a positional query, --sections or --read")
+    if any(not q.strip() for q in args.focus):
+        parser.error("--focus requires a nonempty query")
 
     unity_refs = None if args.no_unity_refs else args.unity_refs
     include_lihfolk = not args.no_lihfolk
@@ -1335,49 +1377,60 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if args.sections:
-        secs = list_sections(idx, args.sections)
-        print("\n".join(secs) if secs else f"No sections found for: {args.sections}")
+        for title in args.sections:
+            if len(args.sections) > 1:
+                print(f"## {title}")
+            secs = list_sections(idx, title)
+            print("\n".join(secs) if secs else f"No sections found for: {title}")
         return 0
 
     if args.read:
-        print(read_section(idx, args.read[0], args.read[1]))
+        for title, heading in args.read:
+            if len(args.read) > 1:
+                print(f"\n--- {title} / {heading} ---")
+            print(read_section(idx, title, heading))
         return 0
 
     query = " ".join(args.query).strip()
-    if not query:
+    queries = [q.strip() for q in args.focus] or ([query] if query else [])
+    if not queries:
         counts = Counter(d["source"] for d in idx["docs"])
         print("UnityArtVault index stats:")
         for src, cnt in sorted(counts.items()):
             print(f"  {src}: {cnt}")
         return 0
 
-    results = search(idx, query, k=args.k, source_filter=args.source)
-    syms = matching_symptoms(idx, query)
-
+    reports = [
+        {"query": q, "results": search(idx, q, k=args.k, source_filter=args.source),
+         "symptoms": matching_symptoms(idx, q)}
+        for q in queries
+    ]
     if args.as_json:
-        print(json.dumps({"query": query, "results": results, "symptoms": syms}, indent=2))
+        print(json.dumps({"focus": reports} if args.focus else reports[0], indent=2))
         return 0
 
-    if args.paths:
-        for r in results:
-            print(f"[{r['source']}] {r['title']} :: {r['path']}")
-        return 0
-
-    if not results:
-        print(f"No matching notes for: {query}")
-        return 0
-
-    for i, r in enumerate(results, 1):
-        print(f"{i}. [{r['source']}] {r['title']} (score {r['score']})")
-        print(f"   Path: {r['path']}")
-        for bullet in r["tldr"][:4]:
-            print(f"   - {bullet}")
-        if i == 1 and r["heads"]:
-            print(f"   Sections: {', '.join(r['heads'])}")
-    if syms:
-        print("Matching symptoms:")
-        for s in syms:
-            print(f"  * {s}")
+    for report in reports:
+        if args.focus:
+            print(f"Focus: {report['query']}")
+        results = report["results"]
+        if args.paths:
+            for r in results:
+                print(f"[{r['source']}] {r['title']} :: {r['path']}")
+            continue
+        if not results:
+            print(f"No matching notes for: {report['query']}")
+            continue
+        for i, r in enumerate(results, 1):
+            print(f"{i}. [{r['source']}] {r['title']} (score {r['score']})")
+            print(f"   Path: {r['path']}")
+            for bullet in r["tldr"][:4]:
+                print(f"   - {bullet}")
+            if i == 1 and r["heads"]:
+                print(f"   Sections: {', '.join(r['heads'])}")
+        if report["symptoms"]:
+            print("Matching symptoms:")
+            for symptom in report["symptoms"]:
+                print(f"  * {symptom}")
     return 0
 
 

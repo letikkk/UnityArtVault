@@ -5,99 +5,85 @@ status: local-guidance
 ---
 
 <!-- tldr:start -->
-- Свяжи сюжетный вопрос с действием, наблюдаемым следствием и новым решением. События привязывай к прогрессу там, где он важен.
-- Pirate Software, Scawy Game и Fears to Fathom. Дай игроку проверить догадку знакомым действием. Посмотри, что он сделает иначе после открытия.
-- Проверь необычный порядок прохождения, восстановление обязательной информации и отсутствие повторных раскрытий.
+- Tie narrative revelations to player hypotheses, verifiable actions, and changed next decisions rather than passive exposition dumps.
+- Separate world state, player observations, and NPC knowledge in save data, and guarantee recovery paths for mandatory story facts.
+- Attributed case studies from Pirate Software (*Heartbound*), *Scawy Game*, and *Fears to Fathom* show how familiar verbs carry twists even in linear games.
 <!-- tldr:end -->
 
 # Narrative Through Gameplay
 
-## Схема открытия | Narrative beats
+## Discovery Beat Schema | Narrative beats
 
-Для каждой важной сцены запиши, что игрок предполагает на входе, что делает, какую улику находит, как меняется его гипотеза и что он попробует дальше. Уточни, кто из персонажей мог знать этот факт. Определи, что должно оставаться загадкой.
+For each pivotal scene, map what the player assumes entering, what action they take, what clue surfaces, how their hypothesis shifts, and what they try next. Specify which NPCs could plausibly know that fact and what stays intentionally ambiguous.
 
-В видео о разработке XKoster связывает порции диалога с выполнением квоты. Вмешательство нового голоса предвосхищает дальнейшую встречу. В своей игре выбери подходящий носитель и не обрывай действие в опасный момент.
+**Boundary / Exception**: Linear thematic arcs, comedy vignettes, and systemic action games do not need branching dialogue trees or detective clue boards to tell strong playable stories; keep internal causality and pacing intact without inventing artificial forks.
 
-## Архив школы | Worked example
+## Worked Mystery Loop | Archive Cross-Check
 
-1. У входа игрок видит на часах время прихода. Сотрудник просит найти пропавшую запись.
-2. В архиве камер игрок сам выбирает нужный день. На кадре у лифта видит себя до прихода.
-3. Настенные часы и независимая отметка в журнале позволяют проверить версию о сбитом времени.
-4. Игрок может сохранить копию, расспросить охранника или посмотреть на место съёмки. Каждая ветка меняет доступную информацию.
+1. An entrance clock logs arrival time; staff ask for a missing recording.
+2. In the security archive, the player selects the date and sees themselves on camera *before* their recorded arrival.
+3. Wall clocks and a separate paper logbook let the player test whether timestamps drifted.
+4. Players can copy the clip, confront the guard, or inspect the filmed corridor - each shifts available information rather than changing cosmetic text alone.
 
-Раздели состояние мира, увиденное игроком и известное NPC. Не заставляй персонажа комментировать улику, которую он не мог видеть. Дай пропущенной реплике второй носитель. Для постановки оставь возможность прерывания там, где это допускает замысел.
+## *Pirate Software* (*Heartbound*) | Action-Driven Twists in Linear Stories
 
-## Pirate Software | Как подготовить сюжетный поворот действием
+Jason Thor Hall described *Heartbound*'s design choices across multiple interviews (table separates attributed remarks from UnityArtVault's linear-game adaptation):
 
-Джейсон Тор Холл описывал решения и замыслы *Heartbound* в разные годы. В таблице разделены его объяснения и способы применить их в небольшой линейной игре. Разборы других игр ниже принадлежат UnityArtVault.
-
-| Что рассказывал Холл | Как применить при одном финале |
+| Attributed *Heartbound* Design Note | Single-Ending / Linear Adaptation |
 | --- | --- |
-| В демо учитывались оставленный свет, плита, темп прохождения и пропущенные взаимодействия. Явное меню выбора вызывало у самого Холла желание перезагрузиться. [Интервью IndieDB](https://www.indiedb.com/news/thor-pirate-software-leaving-aaa-to-go-indie) | Сохрани конкретный поступок. Верни его след в момент, когда игрок сможет им воспользоваться. Медленное чтение или пауза сами по себе ничего не говорят о намерениях. |
-| Имеют значение предмет, порядок и число взаимодействий. Пройденный мир меняет героя и то, как он встретит следующие миры. [Интервью RPGamer](https://rpgamer.com/2019/10/heartbound-interview/) | Сравни «проверил до обещания» и «проверил после». В первом случае герой может сразу поймать собеседника на лжи, во втором ещё успевает отменить поручение. Сцена назначения общая. |
-| Цели мини-игр в бою могут меняться в зависимости от истории противника. Пройти его воспоминание после боя Холл тогда **планировал**. [Интервью GameSkinny](https://www.gameskinny.com/culture/pirate-software-talks-about-heartbounds-journey-of-emotion/) | Сохрани управление и поменяй цель. Сначала игрок обрезает нити, чтобы освободить куклу. Увидев, что она падает без опоры, он тем же инструментом срезает только путы, сохраняя подвес. Дай различить их по натяжению и реакции на пробный рывок. |
-| Находки заполняют спальню героя. Холл хотел, чтобы игроки могли сравнить пройденные пути по одному кадру комнаты. [Интервью GeekWire](https://www.geekwire.com/2019/director-funded-pax-10-game-heartbound-live-streaming-development-process/) | Привяжи след к месту, куда игрок вернётся. Пустой крючок в ряду ключей подсказывает, что проверить. В кооперативе такой след помогает объяснить другу, что произошло без него. |
-| Ветвление усложнило работу над сценарием. Холл описывает подготовку вероятных реакций и инструменты для управления маршрутами. [Интервью GameMaker](https://gamemaker.io/en/blog/pirate-software-indie-game-development-heartbound) | До производства выпиши три реакции на сцену. Если все ведут к одному и тому же действию с той же информацией, оставь одну. Сэкономленное время отдай реакции на сильную догадку игрока. |
+| Demo tracked lights left on, stove state, pacing, and skipped props; explicit choice menus felt reload-worthy ([IndieDB](https://www.indiedb.com/news/thor-pirate-software-leaving-aaa-to-go-indie)) | Persist one concrete physical act and echo it when useful (avoid judging reading speed as moral intent) |
+| Item, order, and repeat counts carry across worlds ([RPGamer](https://rpgamer.com/2019/10/heartbound-interview/)) | Distinguish "checked before promising" vs "checked after" inside one shared assignment scene |
+| Combat minigame objectives shift by enemy history; post-fight memory scenes were *planned* ([GameSkinny](https://www.gameskinny.com/culture/pirate-software-talks-about-heartbounds-journey-of-emotion/)) | Keep controls identical while flipping objective (e.g., cutting bindings instead of support strings once consequences show) |
+| Finds populate the protagonist's bedroom so players compare runs in one frame ([GeekWire](https://www.geekwire.com/2019/director-funded-pax-10-game-heartbound-live-streaming-development-process/)) | Anchor persistent traces to a hub players revisit (empty key hook prompting curiosity or co-op recap) |
+| Branching multiplied writing overhead ([GameMaker](https://gamemaker.io/en/blog/pirate-software-indie-game-development-heartbound)) | Draft 3 reactions before production; collapse identical outcomes into 1 and invest saved polish into strong player hypotheses |
 
-**Граница скрытого выбора.** Небольшую шутку можно спрятать полностью. Когда решение способно лишить игрока важной возможности, покажи свойство предмета, дай испытать его безопасно и обозначь момент, после которого отмена невозможна. См. [[Meaningful Choices and Consequences]].
+**Hidden-choice boundary**: Small gags may stay hidden; choices that permanently lock important options should telegraph prop traits safely and mark the point of no return (see [[Meaningful Choices and Consequences]]).
 
-## Scawy Game | Как уместить шутку в действие
+## *Scawy Game* | Comedy and Curiosity Inside Small Scope
 
-**Устройство игры.** Писатель приезжает в подозрительно знакомый дом. В течение четырёх дней и ночей ему приходится ежедневно кормить трёх котов. С паникой помогает справиться надувная курица. [Описание Swytapp Games](https://store.steampowered.com/app/4992660/Scawy_Game/)
+From the [Swytapp Games store page](https://store.steampowered.com/app/4992660/Scawy_Game/) and player [achievement guides](https://steamcommunity.com/sharedfiles/filedetails/?id=3843110468) (transfer effort estimated; original dev budget unknown):
 
-**Три разных приёма для малого бюджета.** Здесь оценивается объём работы при переносе приёма. Фактический бюджет разработки неизвестен.
+- **Chore anchors the loop**: repeated routines (feeding three cats) motivate re-checking familiar rooms; change *one* landmark after establishing the habit, and cut empty rooms that offer nothing new to inspect.
+- **Player-timed tension relief**: the rubber chicken lets players trigger comedy mid-dread with a familiar verb, keeping utility intact after the first laugh.
+- **Noticing broken rules**: distinct outcomes for edible vs inedible soup ingredients (or testing an invisible wall) reward player experiments. Mirror that reactivity in-world (a mug clinks against the ladle) even when achievements are disabled.
 
-- **Обязанность задаёт маршрут.** Поиск котов даёт повод заново осматривать знакомые комнаты. Для своей сцены сначала установи привычку, затем измени один ориентир. Например, в прачечной каждый вечер забирают три корзины. Сегодня третья возвращается по ленте с мокрой одеждой, хотя игрок только что сложил в неё сухую. Убери повторный обход комнат, в которых ничего нельзя заметить или сделать.
-- **Игрок сам выбирает момент шутки.** Чем тревожнее ситуация, тем нужнее нелепая курица. Снять напряжение можно своим действием. Для переноса достаточно уже знакомой операции и неожиданного отклика. Проверь, что после первого смешка инструмент по-прежнему полезен.
-- **Игра замечает попытку нарушить инструкцию.** Руководство игроков описывает разные достижения за суп из съедобных продуктов и из несъедобных предметов. Там же можно проверить подозрение о невидимой стене, когда открывается прыжок. [Условия достижений Chef, Not a Chef и A Tiny Invisible Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3843110468)
+## *Fears to Fathom* | Recontextualizing Familiar Spaces
 
-Последний случай особенно полезен для линейной игры. Задание одно, но игрок сам придумал эксперимент. В своей версии дай ответ в мире даже при отключённых достижениях. Если в кастрюлю бросили кружку, при разливе она звякнет о половник. Смешанный состав тоже должен получить понятный ответ. Это пример адаптации, в руководстве описаны условия достижений.
+*Spoilers for Home Alone and Ironbark Lookout (community guides and playthrough observations).*
 
-## Fears to Fathom | Когда знакомое место меняет смысл
+- ***Home Alone*** ([stairs sighting](https://steamcommunity.com/app/1671340/discussions/0/595145072449746931/), [photo text](https://steamcommunity.com/sharedfiles/filedetails/?id=2546177530), [door sequence](https://steamcommunity.com/sharedfiles/filedetails/?id=3018507801)): a peripheral figure appears at dinner, a later text shows someone at the door, and the upstairs door opens on return. Sharp viewers suspect an intruder inside; others still feel threatened. Risk: cautious players may hide indefinitely - give patient players a legible external cue (passing shadow under the door) to inform their exit timing.
+- ***Ironbark Lookout*** ([photo clip](https://www.youtube.com/watch?v=9NJmZ-xt37I), [tower escape](https://gameplay.tips/guides/fears-to-fathom-ironbark-lookout-100-full-achievement-guide.html)): taking evidence with the camera flash exposes the lookout tower, turning sightline advantage two-way. When staging demands discovery, avoid promising a "stealth no-flash" option; give immediate tactical agency right after the flash.
 
-**Спойлеры к Home Alone и Ironbark Lookout.** Детали прохождения взяты из описания видеозаписи, обсуждений и руководств игроков.
+## Prototype Twist Exercise | Night Baggage Counter
 
-**Home Alone.** За ужином на периферии кадра можно заметить фигуру на лестнице. Позже герой идёт на кухню за водой. Когда он возвращается, мать присылает фотографию человека у двери. Раздаётся дверной звонок. Стоит игроку выйти из комнаты, как у лестницы открывается дверь родительской спальни. Теперь важно понять, до какого места безопасно идти. [Наблюдение за ужином](https://steamcommunity.com/app/1671340/discussions/0/595145072449746931/), [сообщение с фото](https://steamcommunity.com/sharedfiles/filedetails/?id=2546177530), [последовательность у лестницы](https://steamcommunity.com/sharedfiles/filedetails/?id=3018507801)
+One room, one pager console, tagged bags, counter, and staff door:
+1. **Teach via routine**: caller claims receipt `#12`; ping `#12`, hear the beep (mirrored by directional indicator), detach tag manually.
+2. **Introduce contradiction**: phone asks for `#17` on the far shelf; the shelf is empty while `#17` stays active on the console (checkable before the call too).
+3. **Let players test**: pinging `#17` beeps behind the frosted staff door as a shadow carries it past.
+4. **Flip the decision**: keeping the ping active tracks the bag but risks tipping off the carrier; muting lets players watch quietly from cover. Detaching the tag reports the tag location honestly while the shadow keeps moving.
+5. **Converge cleanly**: both tactics reopen the route with different intelligence; muted mode preserves directional pulses; early checks never re-trigger the reveal twice.
 
-- Увидевший фигуру раньше подозревает, что в доме уже кто-то есть. Пропустивший её всё равно получает повод насторожиться. Фото подтверждает угрозу у входа, личность фигуры на лестнице остаётся открытым вопросом.
-- У такой постановки есть риск. Разумное решение оставаться под кроватью может задержать продвижение. В своём эпизоде подготовь ответ и для терпеливого игрока. Например, пусть он заметит под дверью тень человека, прошедшего мимо, и сам решит, пора ли выходить.
+## Unity 6 State Model, Failure Modes, and Test | State Model
 
-**Ironbark Lookout.** С вышки игрок ищет источник дыма в бинокль, замечает ритуал и фотографирует его для доказательства. Вспышка выдаёт наблюдателя. При повторном взгляде в сторону поляны видны приближающиеся огни. Игроку приходится прятаться и искать путь вниз. [Запись сцены с фотографией](https://www.youtube.com/watch?v=9NJmZ-xt37I), [побег с вышки](https://gameplay.tips/guides/fears-to-fathom-ironbark-lookout-100-full-achievement-guide.html)
+- Track three separate serializable containers: **world state** (door open, power routed), **player observations** (clues inspected), and **NPC knowledge** (what each character could plausibly see or hear).
+- Model story beats as precondition checks rather than brittle linear scene counters so unusual arrival orders still yield sensible responses.
+- Guarantee a recovery path (second physical prop, journal note, or repeat dialogue) for mandatory facts.
+- **Failure modes**: omniscient NPCs reacting to unwitnessed clues; duplicate reveals on trigger re-entry; forced modal text boxes halting chases or device actions.
+- **Verification**: test reverse arrival order, skipped dialogue, missed clues, muted audio, and reload after state shifts. Ask testers what felt suspicious and how they tested it rather than whether they remember the objective banner.
 
-Сильная деталь здесь в том, что дальность видимости работает в обе стороны. Игрок получает доказательство и одновременно обнаруживает уязвимость вышки. Это постановочный поворот. Не обещай альтернативу «снять без вспышки», если история требует обнаружения. Оставь пространство для решения сразу после снимка.
+See [[Meaningful Choices and Consequences]], [[Sensory Storytelling and Immersion]], and [[Core Loops Systems and Risk-Reward Tuning]].
 
-**Выбор масштаба.** В коротком эпизоде достаточно знакомого маршрута, который вдруг опасно закончить. Для более длинной истории сначала дай освоить профессию и поверить в преимущество инструмента. Затем покажи его цену. Если убрать начальную рабочую задачу и кульминация ничего не потеряет, эту подготовку можно сократить.
+## Cross-Genre Pull and Storylet Patterns | Cross-genre frameworks
 
-## Прототип поворота | Ночная камера хранения
+Match narrative-delivery structure to scope, team size, and genre instead of forcing one template across every game:
 
-Авторский эскиз UnityArtVault для одного помещения. Один пульт, несколько багажных бирок с пищалкой, стойка и служебная дверь. В конце смены нужно закрыть пункт и выйти через служебную дверь.
+- **Four-layer alignment (Thomas Grip, Frictional Games)**: align Gameplay, Narrative Goal, Narrative Background, and Mental Model per scene so ambiguous world cues recruit player imagination instead of exposition dumps ([4-Layers, 2014](https://frictionalgames.com/2014-04-4-layers-a-narrative-design-approach/); [SSM Framework, 2017](https://www.gamedeveloper.com/design/the-ssm-framework-of-game-design)). Best for horror, mystery, and atmospheric sims; omit heavy mystery inference in pure reflex arcade games.
+- **Conditional priority-queue storylets (Greg Kasavin and Darren Korb, *Hades*, GDC 2021)**: author dialogue as predicate-gated storylets with priority tiers, one-shot consumption, and run cooldowns so systemic play drives serialized character drama ([GDC 2021 Vault](https://www.gdcvault.com/play/1026975/Breathing-Life-into-Greek-Myth)). *Authoring-tax boundary*: *Hades*' 21,000+ fully voiced lines demand heavy writing/VO throughput; small teams should constrain reactive pools tightly or use text-first beats so barks do not repeat inside three runs.
+- **Fact-scored interruptible radio dialogue (William Armstrong and Patrick Ewing, *Firewatch*, GDC 2017)**: evaluate world facts and treat live timer expiry (silence) as a recorded choice, pausing and resuming smoothly across climbs or inspections ([GDC 2017 talk](https://www.youtube.com/watch?v=wj-2vbiyHnI)). Avoid placing timed dialogue wheels on top of lethal reflex combat.
+- **Non-inferential clue logs (Kelsey Beachum, *Outer Wilds*, GDC 2021)**: store only directly observed facts without auto-writing deduced solutions so memory load moves to UI while epiphany stays with the player ([GDC 2021 slides PDF](https://media.gdcvault.com/GDC+2021/beachum_gdc_2021(1).pdf)).
 
-1. **Обучи через работу.** У посетителя квитанция №12. Выбери номер на пульте, вызови сигнал, найди сумку. Сигнал повторяется до отмены. Его источник дублирует направленный индикатор. Перед выдачей сам отстегни бирку. Значок зажима гаснет, сама бирка пищит до отмены сигнала.
-2. **Дай заметить противоречие.** Перед закрытием по телефону просят приготовить №17 и уверяют, что сумка лежит на дальней полке. Там пусто. На пульте №17 активен. Игрок может проверить его ещё до звонка.
-3. **Дай проверить догадку.** Первое нажатие вызывает писк за служебной дверью. По матовому стеклу проходит тень. Следующий импульс слышен уже у самой двери. Кто-то несёт сумку к выходу сотрудника. Звонящий знает номер, его местонахождение пока неизвестно.
-4. **Измени решение.** Сначала выгодно держать сигнал включённым до находки. Теперь можно остановить его и проследить за тенью из-за стойки или продолжать отслеживать сумку, рискуя тем, что несущий заметит активную бирку и оставит её. После отделения бирки пульт честно показывает её положение, тень продолжает путь.
-5. **Сведи маршруты.** Когда проход освободился, оба пути ведут к одной двери. Различается информация о направлении движения человека. Если игрок так и не нажал кнопку, движение за стеклом предупреждает об опасности. При отключённом звуке индикатор показывает направление каждого импульса, при отделении бирки на пульте гаснет значок зажима, как при выдаче №12. При ранней проверке дай сообщить звонящему, что полка пуста. Не проигрывай первое обнаружение повторно.
+Deep dives: [[Story Guidance, Player Pull and Non-Linear Discovery]], [[Sustainable Content Stretching and Escalation Design]], and [[Boredom Breakers, Tonal Contrast and Social Pacing]].
 
-**Проверка прототипа.** Сравни с версией, где о движении сумки сообщает оператор. Спроси «Где сейчас сумка? Откуда ты это знаешь? Что сделаешь с пультом?». Зафиксируй первое действие после движения тени. Если игрок продолжает смотреть только на пульт даже после отделения бирки, проверь читаемость крепления и момента разрыва. Прогони раннюю проверку, отмену, ожидание, отключённый звук и загрузку после отделения. Сохраняй отдельно положение сумки, крепление бирки и факт, что игрок видел отделение.
+**Xkoster examples** · [Story and quota, 16:03](https://youtu.be/cQIXAOPGdV4?t=963) · [Co-designing story and mechanics, 1:02:04](https://youtu.be/89bhqEnBrFQ?t=3724)
 
-Для повторяющихся вылазок см. [[Core Loops Systems and Risk-Reward Tuning]]. Там последствия меняют уже план команды на следующий заход.
-
-## Реализация в Unity 6 | State Model
-
-- Веди три отдельных контейнера данных: **состояние мира** (дверь открыта, питание подано), **наблюдения игрока** (какую улику осмотрел) и **знания каждого NPC** (что персонаж реально мог видеть или услышать).
-- Проектируй сюжетные биты как граф предусловий, а не жёсткий линейный счётчик сцен, чтобы игрок мог зайти к лифту до архива и получить осмысленный отклик.
-- Предусматривай восстановление обязательной информации (второй физический носитель, запись в журнале или повторный диалог), если игрок пропустил сцену или загрузился.
-
-## Типовые ошибки | Failure Modes
-
-- Всезнающий NPC: персонаж реагирует на улику, найденную без него и не упомянутую игроком.
-- Повторные раскрытия: при перезаходе в триггер диалог или записка снова подаются как новое открытие.
-- Разрыв с опасной ситуацией: принудительное текстовое окно или катсцена перехватывают управление посреди погони или взаимодействия с механизмом.
-
-## Проверка без пересказа | Narrative test
-
-Проверь вход с другой стороны, позднее открытие архива, пропуск реплики, повторную загрузку и посещение лифта до разговора. Спроси участника, что стало подозрительным и как это можно проверить. Если он помнит только формулировку задания, усили связь действия с открытием. См. [[Meaningful Choices and Consequences]] и [[Sensory Storytelling and Immersion]].
-
-**Примеры XKoster** · [Сюжет и квота, 16:03](https://youtu.be/cQIXAOPGdV4?t=963) · [Совместная проработка истории и механик, 1:02:04](https://youtu.be/89bhqEnBrFQ?t=3724)
-
-Методика и проверки выше адаптированы для UnityArtVault. Ссылки ведут к наблюдениям автора, а не к спецификации Unity.
+Methodology and checks adapted for UnityArtVault; external links point to attributed observations rather than Unity specifications.

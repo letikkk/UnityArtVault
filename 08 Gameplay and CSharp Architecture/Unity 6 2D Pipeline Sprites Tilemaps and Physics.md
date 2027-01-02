@@ -41,7 +41,7 @@ Always use SpriteAtlas V2 with strict Editor vs runtime separation:
 | Runtime | `SpriteAtlas`, `SpriteAtlasManager` | Read-only sprite queries and dynamic loading callbacks |
 
 Key rules:
-- Automate atlas creation and updates with `IPreprocessBuildWithReport` instead of ad-hoc `[MenuItem]` scripts unless manual packing order is explicitly required.
+- Author static `.spriteatlasv2` assets directly in the Editor (they auto-pack on build); reach for `IPreprocessBuildWithReport` when build pipelines must programmatically generate or mutate atlas membership rather than ad-hoc `[MenuItem]` scripts.
 - Pack only sprites stored under `Assets/`; never add Unity built-in assets or read-only package assets to a `SpriteAtlas`.
 - Use master and variant atlases for resolution tiers, and keep UI sprites separate from world atlases so loading a menu never drags in level sheets.
 - Verify padding (`4 px` minimum for bilinear HD sprites; bleed-safe transparent borders for pixel art) to stop edge bleeding at non-integer camera scales.

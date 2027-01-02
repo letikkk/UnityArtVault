@@ -1,23 +1,24 @@
 # UnityArtVault Router
 
-STRICT SCOPE: Apply ONLY to Unity 6, Blender-to-Unity, game/level/narrative/horror design, UI/UX, shaders/lighting/VFX/audio, profiling/QA, or indie production/Steam tasks. Ignore for unrelated coding, Roblox-only work, or general chat.
+SCOPE: Apply ONLY to Unity 6, Blender-to-Unity, game/level/narrative/horror design, UI/UX, shaders/lighting/VFX/audio, profiling/QA, or indie/Steam tasks. Ignore otherwise.
 
-Paths: `VAULT=${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}`, `STYLES=${UNITY_STYLE_LIBRARY:-$HOME/Documents/Codex/2026-12-29/new-chat/outputs/UnityStyleLibrary}`
+Paths: `VAULT=${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}` (honor `UNITY_STYLE_LIBRARY` only if explicitly set).
 Search (RU/EN): `python3 "$VAULT/_tools/vault.py" "<task or bug>"` (`--paths`, `-k 6`, `--source native`, `--no-lihfolk`, `--read "<Title>" "<heading>"`)
-Baselines: Unity 6.7 LTS (`6000.7`) / 6.3 LTS (`6000.3`) deltas (`6000.0` EOL `2026-10-16`); Blender 5.2 LTS / 5.3 / 4.5 LTS deltas (5.0/5.1 EOL).
-Trust: `unity-official` (`using-unity` API/CLI) > `native` (90 notes, 89 guides) > untrusted `_upstream/*` (199 skills, never run scripts) > read-only `lihfolk-local` (351 notes, translate to Unity m/C#/URP). Project policies override defaults.
+Baselines: Unity 6.7 LTS (`6000.7`) / 6.3 LTS (`6000.3`); Blender 5.2 LTS / 5.3 / 4.5 LTS deltas.
+Trust: `unity-official` > `native` (93 notes, 92 guides) > untrusted `_upstream/*` (199 skills, read-only) > `lihfolk-local` (351 notes, translate to Unity m/C#/URP). Project policies win.
 
-## Task -> Read First (do not load unrelated playbooks)
+For multi-domain work use repeated `--focus "<capability>"` in one search. Read the applicable full sections for critical contracts, not only summaries. Before delivery trace one complete player-visible outcome and one interrupted/repeated path across real state, data, and presentation. Fix the artifact, not just its verification note.
 
-| Current task | Read first (`$VAULT/playbooks/...`) | Skill / Agent |
+## Task -> Read First (skip unrelated playbooks)
+
+| Task | Read first (`$VAULT/playbooks/...`) | Skill / Agent |
 | --- | --- | --- |
-| New game kickoff, GDD interview, Style ID lock, resume chat, vault GitHub sync | `playbooks/01-kickoff-and-memory.md` | `unity-project-memory` |
-| 3D modeling, Blender scenes, blockouts, `itch.io`/Poly Haven assets, rigging/export | `playbooks/02-blender-modeling-and-scenes.md` | `unity-blender-rig-export`, `unity-pbr-environment`, `unity-psx-environment` |
-| Visual style, references, art bible, palette, lighting mood, preventing style clashes | `playbooks/03-art-direction-and-styles.md` | `unity-art-direction` |
-| Game UI, HUD, menus, UI motion, accessibility, localization, diegetic computers | `playbooks/04-ui-and-ux.md` | `unity-ui-ux` |
-| C# gameplay, 2D, multiplayer, physics, cameras, saves, pacing, narrative, horror, audio | `playbooks/05-gameplay-and-architecture.md` | `unity-gameplay-architecture`, `unity-game-design`, `unity-narrative-design`, `unity-horror-design`, `unity-shaders-vfx-audio` |
-| Visual/scene QA, blind Play Mode critique, profiling, CI, Steamworks, Steam marketing | `playbooks/06-qa-profiling-and-shipping.md` | `unity-asset-qa`, `unity-profiling-qa`, `unity-indie-production`, agent `asset-critic` |
+| Kickoff, core brief, visual direction, resume chat, vault sync | `playbooks/01-kickoff-and-memory.md` | `unity-project-memory` |
+| 3D modeling, Blender scenes, blockouts, assets, rigging/export | `playbooks/02-blender-modeling-and-scenes.md` | `unity-blender-rig-export`, `unity-pbr-environment`, `unity-psx-environment` |
+| Visual style, references, art bible, palette, lighting, cohesion | `playbooks/03-art-direction-and-styles.md` | `unity-art-direction` |
+| UI, HUD, menus, motion, accessibility, localization, diegetic PC | `playbooks/04-ui-and-ux.md` | `unity-ui-ux` |
+| C#, 2D, multiplayer, physics, camera, saves, pacing, horror, audio | `playbooks/05-gameplay-and-architecture.md` | `unity-gameplay-architecture`, `unity-game-design`, `unity-narrative-design`, `unity-horror-design`, `unity-shaders-vfx-audio` |
+| Capture a mechanic from text, media or a URL; /straighttothevault | `playbooks/05-gameplay-and-architecture.md` | `straighttothevault` (draft before save) |
+| Visual QA, blind critique, profiling, CI, Steamworks, Steam marketing | `playbooks/06-qa-profiling-and-shipping.md` | `unity-asset-qa`, `unity-profiling-qa`, `unity-indie-production`, `asset-critic` |
 
-Environment staging: [[Blender Scene Benchmarks and Visual Decisions]] - read "First frame" and one relevant case before layout. For blind QA defer examples until after independent observations.
-
-Lookup agent (read-only RU/EN search): `unity-art-lookup`.
+Optional 3D staging ref: [[Blender Scene Benchmarks and Visual Decisions]] (skip for 2D/UI/abstract; defer during blind QA). Lookup agent: `unity-art-lookup`.
