@@ -270,6 +270,19 @@ SYNONYMS = {
     "цвета": ["color", "palette"],
     "оттенок": ["tint", "palette"],
     "плашки": ["fills", "borders"],
+    # Specialized art, authoring, and project execution terms in RU queries.
+    "геометрия": ["geometry", "mesh"],
+    "сетка": ["mesh", "topology"],
+    "силуэт": ["silhouette", "profile"],
+    "фаска": ["bevel"],
+    "окклюзия": ["occlusion", "obscured"],
+    "матт": ["matte", "mask"],
+    "префаб": ["prefab"],
+    "префабы": ["prefab"],
+    "авторинг": ["authoring", "editor"],
+    "достижимость": ["reachability", "reachable"],
+    "тупик": ["deadlock", "deadend"],
+    "рецепт": ["recipe", "procedure"],
     "профилирование": ["profiling", "profiler"],
     "профайлинг": ["profiling", "profiler"],
     "профайлер": ["profiler", "profiling"],
@@ -596,6 +609,11 @@ SYNONYMS = {
 }
 
 CONCEPT_RULES: tuple[tuple[tuple[frozenset[str], ...], tuple[str, ...], float], ...] = (
+    (
+        (frozenset({"окклюзи", "occlusion", "obscur"}), frozenset({"кадр", "силуэт", "matte", "silhouette", "reference", "видимост"})),
+        ("visual", "fidelity", "comparison", "matte", "visible", "solo"),
+        1.2,
+    ),
     (
         (frozenset({"розов", "pink", "маджент", "magenta"}), frozenset({"модель", "model", "mesh", "юнити", "unity", "urp", "материал", "material"})),
         ("magenta", "pink", "urp", "channel", "mask", "shader", "material"),

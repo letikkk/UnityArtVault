@@ -37,7 +37,56 @@ Partition actions by player context rather than scattering `if (isPaused) return
 Rules for clean Action Map ownership:
 1. Create a single `InputRouter` service (ScriptableObject or DI service) that owns the generated `GameInputActions` instance and switches maps atomically (`Disable()` old map before `Enable()` new map).
 2. Subscribe to `started` / `performed` / `canceled` callbacks in `OnEnable` and unsubscribe in `OnDisable`; never leave orphaned lambdas pointing at destroyed objects.
-3. Keep `Pause` in `Gameplay` and `Resume`/`Cancel` in `UI` on the same physical key (`Escape` / `Gamepad Start`) so pressing Escape toggles cleanly without re-triggering on the same frame.
+3. When two modes share a toggle, prefer one owner that stays active across the switch. Otherwise pass ownership only after the activating control is released. Sharing a binding or disabling a map does not, by itself, consume the input.
+
+### One-shot commands versus intentional repeat
+
+Decide the contract per command: **one commit per press**, **once on release/completion**, **continuous while held**, or **deliberate repeat**. Test the number of domain changes, not just whether a callback fired.
+
+| Source | Choose a single commit path |
+| --- | --- |
+| Input System | For a one-shot press, use a Button with press-only behavior and one `performed` subscriber, or poll `WasPressedThisFrame()` in one owner in the configured input update phase. The poll remains true for that input frame; reading it does not consume it. For hold/tap completion use the corresponding interaction's `performed`. Press And Release can perform twice. `canceled` can mean map disable, not physical release. |
+| IMGUI | `EventType.KeyDown` can auto-repeat. Track matching physical down/up transitions per shortcut. Ignore character-only, Layout and Repaint events. Observe the release even if command ownership changes; consume only keyboard events the control actually owns, never a text field's input. |
+| UI Toolkit | For a standard Button, handle `Button.clicked` as the sole activation path; the control already translates submit into click. For a custom focusable control, handle `NavigationSubmitEvent` when it owns focus, and stop propagation only when handled. Don't also route raw Enter, gameplay submit or an ancestor callback to the same command. Preserve navigation repeat and text editing. |
+
+An IMGUI adapter for the **one-shot** case only:
+
+```csharp
+using System;
+using UnityEngine;
+
+// One instance per physical IMGUI shortcut. Keep it across OnGUI calls.
+public sealed class ShortcutEdge
+{
+    readonly KeyCode binding;
+    bool active, down;
+    public ShortcutEdge(KeyCode binding)
+    {
+        if (binding == KeyCode.None) throw new ArgumentException("Expected a physical key");
+        this.binding = binding;
+    }
+
+    // Call once on attach/focus regain, not per event.
+    public void Attach(bool? heldNow) { active = true; down = heldNow ?? true; }
+    public void Detach() { active = false; down = true; }
+
+    public bool Observe(EventType type, KeyCode key, bool ownsShortcut)
+    {
+        if (!active || key != binding) return false;
+        if (type == EventType.KeyUp) { down = false; return false; }
+        if (type != EventType.KeyDown) return false;
+        bool first = !down;
+        down = true;
+        return first && ownsShortcut;
+    }
+}
+```
+
+At the owning input boundary, pass the physical key and event type before another handler consumes them. Commit only on `Observe(...) == true`; a control losing text focus halfway through a held key must not gain a new press. If releases can be missed, detach on focus loss/disable and attach once with the current physical held state on regain/re-enable. When the backend cannot sample, pass `null`: wait for a matching release (the first tap may intentionally be skipped). Input System initial-state checks can also see controls already actuated when a map enables; check the action type and `wantsInitialStateCheck`. Pair callback subscriptions/unsubscriptions on enable/disable or panel attach/detach.
+
+Verify: hold through keyboard repeat → one commit; release and tap immediately → second commit even within a cooldown-sized interval; switch owner or lose focus while held → no ghost commit; release/repress → works; a focused text field and a held navigation direction still repeat normally. Never put a time-based debounce on all input to fix a one-shot command.
+
+Unity references: [IMGUI KeyDown](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/EventType.KeyDown.html), [InputAction frame, enable and phase semantics](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/api/UnityEngine.InputSystem.InputAction.html), [Input System interactions](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/Interactions.html), [UI Toolkit navigation events](https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-Navigation-Events.html). Use the equivalent API documentation for the project's pinned package.
 
 ## 3. Runtime Interactive Rebinding and Persistence
 
@@ -171,7 +220,7 @@ See also [[Combat and Movement Tuning Frame Data and Jump Curves]], [[UI Toolkit
 - Forgetting `operation.Dispose()` on `RebindingOperation` (including inside `OnDestroy` if the player closes the menu mid-rebind): causes native memory leaks and Unity console warnings.
 - Starting `PerformInteractiveRebinding()` while the `InputAction` is still enabled: throws an `InvalidOperationException`.
 - Switching between keyboard and gamepad prompts on raw `Mouse.delta` or tiny analog stick noise (`< 0.15`): causes UI icons to flicker rapidly when a controller sits on a desk.
-- Reading `InputAction.WasPressedThisFrame()` inside `FixedUpdate()`: skips presses on frames where `FixedUpdate` does not run and double-fires when `FixedUpdate` steps twice. Capture presses in `Update` or via callbacks into an `InputBuffer`, then consume inside `FixedUpdate`.
+- Polling input in a loop that does not match the project's Input System update mode can miss or duplicate commands. Poll once in the matching update phase; if a different physics/render loop executes the command, enqueue the observed edge and consume it once.
 - Leaving `Active Input Handling` set to `Both` after migrating off legacy `Input`: keeps both input backends active every frame for no benefit.
 
 ## Checklist

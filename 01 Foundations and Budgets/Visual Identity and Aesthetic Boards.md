@@ -65,3 +65,20 @@ Place three small frames side by side with the game title hidden. Note where vis
 **XKoster Examples** · [Доска с эстетикой](https://www.youtube.com/shorts/5e20sqP-94o) · [Детализация в Undertale](https://www.youtube.com/shorts/hO-hu5p6P6k) · [Работа над видом игры, 5:10](https://youtu.be/un09YfxH51Q?t=310)
 
 The workflow and checks above are adapted for UnityArtVault. Links point to author observations rather than Unity specifications.
+
+## Reuse a Visual Decision, Not a Mood Adjective
+
+On a repeat task, consult **the project's own accepted examples first**, not the longest list of references. Search the local Art Bible or project ledger for the *failure plus context* ("illegible gauge on oblique approach"), not just a genre ("nautical"). Open only the closest approved capture and the counterexample it replaced. A high score or a nice thumbnail in a study folder is not a shipping approval. Separate examples authorized for reuse from private inspiration. Never publish or copy a private board into the shared Vault.
+
+Write a small visual recipe in project memory after a consequential accepted change:
+
+| Field | Example from the tide-gauge diagnostic |
+|---|---|
+| Reuse when | A functional object behind a shelter must read on two walking approaches. |
+| Evidence / cause | Beauty + visible/solo mattes: front sheet occluded the instrument in both views. |
+| Smallest intervention | Keep the landmark and original paint; turn the obstruction into overhead shelter. |
+| Preserve / reject | Preserve the supported roof and player route. An emissive outline would not fix the blocked face. |
+| Where it stops applying | A reveal intended to stay hidden, translucent fabric, or a required screen-space HUD occluder. |
+| Proof to retain | Project-relative captures, camera/state, approved scope, owner or review status, and a reminder to retest if the route changes. |
+
+Only promote the method into reusable *general* guidance if it also makes sense in a different setting. Keep the specific palette, prop shape and measured percentage with that project. If another scene arrives with the same symptom but the matte is already clear, do not replay the old fix: inspect lighting, grade or material instead.

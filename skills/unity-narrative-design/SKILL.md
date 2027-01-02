@@ -15,6 +15,10 @@ Read relevant sections using `--read "Title" "heading"`. Use the following guide
 
 [[Narrative Through Gameplay]] · [[Sensory Storytelling and Immersion]] · [[Curiosity, Secrets and Discovery]] · [[Meaningful Choices and Consequences]] · [[Invisible Tutorials and Adaptive Hints]] · [[Systemic Content and Mechanics Matrices]] · [[Story Guidance, Player Pull and Non-Linear Discovery]] · [[Sustainable Content Stretching and Escalation Design]] · [[Boredom Breakers, Tonal Contrast and Social Pacing]]
 
+## Fast test: would an unseen event change this line?
+
+Pick the one line, prop, or map change that is meant to pay off a choice. Make two saves immediately before it. Change only what the character could have learned, not what the designer knows. Try both routes without playing any optional exposition. If the reply is identical, either label this as an expressive choice or give the difference an observable consequence before the next decision. If the reply differs without a plausible witness, repair who could have seen/heard it; more exposition will not fix causality. For a hand-authored finite branch, replay both input traces with the **Playable branch lab** in [[Meaningful Choices and Consequences]]. Let deliberately unresolved mysteries remain unresolved.
+
 ## Workflow
 
 1. Identify what the player believes, does, notices, and can choose next. Ground storytelling in playable actions and consistent world/character knowledge; contrast playable beats with staged ones where appropriate.

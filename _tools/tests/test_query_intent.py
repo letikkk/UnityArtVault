@@ -76,6 +76,21 @@ class QueryIntentTests(unittest.TestCase):
                 hit = vault.search(self.index, phrase, 1, "native")[0]
                 self.assertTrue(hit["title"].startswith(prefix), hit["title"])
 
+    def test_specialist_workflow_retrieval_bilingual(self):
+        cases = (
+            ("blender profile mesh bevel gap", "Measured Blender Modeling"),
+            ("измерить геометрию модели blender", "Measured Blender Modeling"),
+            ("occlusion matte silhouette reference", "Visual Fidelity and Reference Comparison"),
+            ("разбор кадра окклюзия силуэт пропал", "Visual Fidelity and Reference Comparison"),
+            ("проверить префаб undo redo", "Unity Editor Scene and Prefab Authoring"),
+            ("game design choice path dead end", "Meaningful Choices and Consequences"),
+            ("повторить проверенный рецепт проекта", "Persistent Project Memory"),
+        )
+        for query, prefix in cases:
+            with self.subTest(query=query):
+                titles = [h["title"] for h in vault.search(self.index, query, 3, "native")]
+                self.assertTrue(any(t.startswith(prefix) for t in titles), titles)
+
     def test_batch_reads_share_one_index_and_preserve_complete_sections(self):
         requests = [
             ("AI Agent Execution Discipline", "Five-minute contract rehearsal"),

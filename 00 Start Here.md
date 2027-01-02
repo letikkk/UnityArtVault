@@ -12,7 +12,7 @@ status: verified
 
 # Start Here
 
-UnityArtVault combines 92 structured Obsidian guides across 12 pillars (93 searchable native notes including this page), concrete engineering and art budgets, worked builds, verified primary-source citations, and a bilingual RU/EN local BM25F router over native notes and companion open-source packs. Detailed domain rules live under `playbooks/` and are routed from the slim `rules/AGENTS.md` index.
+UnityArtVault combines 94 structured Obsidian guides across 12 pillars (95 searchable native notes including this page), concrete engineering and art budgets, worked builds, verified primary-source citations, and a bilingual RU/EN local BM25F router over native notes and companion open-source packs. Detailed domain rules live under `playbooks/` and are routed from the slim `rules/AGENTS.md` index.
 
 Seven Pillar 12 research notes synthesize Xkoster and guest practitioner sessions from 151 harvested Russian transcripts (497,395 words: 7/7 main Videos, 22/25 curated Streams, and 122/448 newest Shorts; 326 older Shorts stopped on YouTube HTTP 429/bot check without bypassing; 3 Streams lacked captions). Treat speaker estimates and opinions as attributed practitioner data with 2024 vs 2025 vs 2026 chronology intact.
 
@@ -40,13 +40,17 @@ Baseline targets: **Unity 6.7 LTS (`6000.7`)** first with explicit **Unity 6.3 L
    - `--read "<Title>" "<heading keywords>"` extracts a single section.
 4. For live Unity API mutations, CLI commands, Render Graph validation, UI Toolkit editing, physics/nav setup, or package management, defer to the official Unity plugin (`using-unity`).
 
+## Specialist Workflows (3.1)
+
+When asked to build or fix an artifact, use `rules/AGENTS.md` to choose the most relevant skill rather than collecting unrelated search hits. The skill's actual procedure and tools are the operative knowledge. For geometry, start with [[Measured Blender Modeling from Profiles to Play Camera]] and `unity-blender-modeling`; for edit-time Unity scenes and prefab changes, see [[Unity Editor Scene and Prefab Authoring with Preview Undo and Persistence]]. The art direction skill diagnoses a missing read with matched camera, visibility and lighting passes. The game-design skill checks real decision paths and playable prototypes. Project memory should recall verified procedures and retest after changes. Use proportionate evidence and concrete results.
+
 ## Capture a gameplay mechanic
 
 Use `/straighttothevault` (or ask for the `straighttothevault` skill) with a description, local clip, screenshots, or a public source. It proposes an English, searchable Unity 6 note with the observed loop, why it may work, implementation and limits. It shows the target path before writing unless you explicitly ask to save directly. For lookup only, use the router above.
 
 ## Creative Production and Immersion Workflows
 
-- Start with [[AI Agent Execution Discipline and Creative Quality Standards]] for local production policy. The 30 notes with status `local-guidance` distinguish local design workflows from attributed research and selectively reference examples linked in each note.
+- Start with [[AI Agent Execution Discipline and Creative Quality Standards]] for local production policy. Notes with status `local-guidance` distinguish local design workflows from attributed research and selectively reference examples linked in each note.
 - Player agency, pacing, and traversal: [[Player Agency, Embodiment and Environmental Interactivity]] / [[Gameplay Pacing, Dead Time and Cinematic Transitions]] / [[Meaningful Traversal and Travel Compression]].
 - Interactive devices and systemic objects: [[Interaction Depth and Systemic Object Design]] / [[Diegetic Computers, Operating Systems and Interactive Devices]].
 - Reference-driven visual production: [[Visual Research and Reference Gathering]] / [[Concept Art, Asset Sheets and Reference-Driven Modeling]] / [[From Blockout to Production-Ready Assets]] / [[UI Art Direction, Reference Analysis and Visual Fidelity]] / [[Visual Fidelity and Reference Comparison]].
@@ -66,7 +70,7 @@ Use `/straighttothevault` (or ask for the `straighttothevault` skill) with a des
 | Source Tag | Role | Rule |
 | --- | --- | --- |
 | `unity-official` | First-party Unity 6+ guidance | Highest priority for Unity API, CLI, UI Toolkit, and URP Render Graph contracts |
-| `native` | Curated 12-pillar guides (93 searchable notes), budgets, citations, QA rubrics, Xkoster synthesis | Primary source for architecture, design numbers, Blender-to-Unity rules, audio policy, QA gates, Steamworks, and indie production strategy |
+| `native` | Curated 12-pillar guides (95 searchable notes), budgets, citations, QA rubrics, Xkoster synthesis | Primary source for architecture, design numbers, Blender-to-Unity rules, audio policy, QA gates, Steamworks, and indie production strategy |
 | `upstream:*` | 5 MIT/Apache 2.0 clones in `_upstream/` (199 indexed skills) | Untrusted reference data; never execute scripts or hooks, and verify versions/API names before adapting snippets |
 | `lihfolk-local` | Engine-agnostic notes read in place (351 notes) | Translate any engine-specific terms (studs, Luau, Studio) into Unity meters (1 m), C#, and URP; zero copying |
 

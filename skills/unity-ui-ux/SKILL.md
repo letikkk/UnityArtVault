@@ -7,6 +7,12 @@ description: "Build accessible, maintainable Unity 6.7 LTS (and 6.3 LTS) interfa
 
 Use Pillar 10 guides in UnityArtVault before authoring menus, HUDs, settings screens, accessibility options, or tutorials.
 
+## Fast lane: turn one reference observation into a working interaction
+
+Start with the exact player task in one reference frame. Say separately **what the frame shows**, **what input behavior is unknown**, and **what the new screen will do**. Test that promise twice: first in its usual configuration, then after a disruptive change (longer text, narrow window, interrupted selection, or another input device). Body text fitting inside a panel does not prove that the *value* stays visible or the *same action* retains focus.
+
+For a small UI Toolkit settings control, inspect **Worked reference: one adjustable row** in [[UI Art Direction, Reference Analysis and Visual Fidelity]] and the original `assets/FerrySignalCard.cs.txt` next to this skill. It is an optional C# starting specimen, not an installed game component or universal skin. Instantiate one card inside an existing themed UIDocument; verify the focused button by identity after reflow and submit through the actual event. Return the before/after evidence and a single specific correction, not a list of hypothetical defects.
+
 ## Creative decisions
 
 Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its creative production rules at the requested stage.

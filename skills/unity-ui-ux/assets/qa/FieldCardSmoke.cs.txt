@@ -1,0 +1,54 @@
+using System;
+using System.Collections;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+public sealed class FieldCardSmoke : MonoBehaviour
+{
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Boot() { new GameObject("Card smoke").AddComponent<FieldCardSmoke>(); }
+    static void Check(bool ok,string tag) {
+        if (!ok) { Debug.LogError("CARD_FAIL " + tag); EditorApplication.Exit(2); throw new Exception(tag); }
+        Debug.Log("CARD_PASS " + tag);
+    }
+    static bool Within(Rect a, Rect outer) {
+        return a.width > 0 && a.height > 0 && a.xMin >= outer.xMin-1 && a.xMax <= outer.xMax+1 &&
+            a.yMin >= outer.yMin-1 && a.yMax <= outer.yMax+1;
+    }
+    static void Submit(Button target) {
+        using (var ev=NavigationSubmitEvent.GetPooled()) { ev.target=target; target.SendEvent(ev); }
+    }
+    IEnumerator Start() {
+        var obj=new GameObject("CardHost"); obj.SetActive(false);
+        var doc=obj.AddComponent<UIDocument>(); doc.panelSettings=Resources.Load<PanelSettings>("CardPanel");
+        obj.SetActive(true); yield return null;
+        var host=new VisualElement(); host.style.width=460; doc.rootVisualElement.Add(host);
+        var card=new FerrySignalCard(); int bells=0; card.BellRequested=()=>bells++; host.Add(card);
+        var button=card.Q<Button>("captions"); var label=card.Q<Label>("caption-label");
+        var val=card.Q<Label>("caption-value"); var ring=card.Q<Button>("ring");
+        var status=card.Q<Label>("readout");
+        for (int i=0;i<5;i++) yield return null;
+        Debug.Log("CARD_GEOMETRY wide " + card.worldBound + " " + label.worldBound + " " + val.worldBound);
+        Check(card.panel!=null && Mathf.Abs(card.worldBound.width-460)<1,"real panel at 460");
+        Check(button.resolvedStyle.flexDirection==FlexDirection.Row,"wide row layout");
+        Check(Within(label.worldBound,button.worldBound)&&Within(val.worldBound,button.worldBound),"wide label + value in bounds");
+        Check(label.worldBound.xMax<=val.worldBound.xMin+1,"wide separated columns");
+        button.Focus(); yield return null;
+        Check(card.panel.focusController.focusedElement==button,"toggle has focus");
+        Submit(button); Check(val.text=="Off","keyboard-equivalent submit toggles Off");
+        host.style.width=238;
+        label.text="Display a written description of each signal sent by the landing-stage bell";
+        for (int i=0;i<6;i++) yield return null;
+        Debug.Log("CARD_GEOMETRY narrow " + card.worldBound + " " + label.worldBound + " " + val.worldBound);
+        Check(Mathf.Abs(card.worldBound.width-238)<1 && button.resolvedStyle.flexDirection==FlexDirection.Column,"narrow reflow at 238");
+        Check(label.worldBound.yMax<=val.worldBound.yMin+1,"long text reflows above value");
+        Check(Within(label.worldBound,button.worldBound)&&Within(val.worldBound,button.worldBound),"narrow label + value in bounds");
+        Check(card.panel.focusController.focusedElement==button && val.text=="Off","focus and setting survive reflow");
+        ring.Focus(); Submit(ring); Check(bells==1 && status.text=="Signal desk ready.","muted caption does not suppress bell request");
+        Submit(button); Check(val.text=="On" && status.text=="Bell: two short rings.","caption reflects actual prior input");
+        host.style.width=440; for(int i=0;i<6;i++) yield return null;
+        Check(button.resolvedStyle.flexDirection==FlexDirection.Row && val.text=="On","wide round trip");
+        Debug.Log("CARD_COMPLETE "+Application.unityVersion+" playing="+Application.isPlaying);
+        EditorApplication.Exit(0);
+    }
+}

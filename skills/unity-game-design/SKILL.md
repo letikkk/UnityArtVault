@@ -7,6 +7,20 @@ description: "Design Unity 6 player decisions, self-paced sandboxes, rule puzzle
 
 Use Pillar 09 guides (and cross-reference Pillar 12 via `unity-indie-production`) when designing gameplay loops, progression systems, combat feel, movement controllers, blockouts, or combat arenas.
 
+## Fast lane: from an idea to something you can disprove
+
+If the user asks for an original mechanic, a replayable decision, or help with a softlock (развилка, софтлок), start with **one** contested moment, not a GDD. Name what the player can observe without developer knowledge. Try two genuinely different ways to act on it: replace the information source, the affected object, or when the player commits. A new skin or damage multiplier is not a second design. For each, play the next two decisions on paper; keep the version that creates the requested experience and name one cheap observation that could overturn it.
+
+For a short deterministic branch, run the bundled text greybox, then replace it with a small model of the user's actual slice:
+
+```bash
+R="${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}"
+python3 -B "$R/skills/unity-game-design/scripts/choice_probe.py"
+python3 -B "$R/skills/unity-game-design/scripts/choice_probe.py" --replay bell back tow lash hand
+```
+
+Try `--compare at_bell at_skiff`: the same next action, `lash`, exposes different opportunities. Use this on two proposed variants to catch different labels hiding the same future play. The same `scripts/` folder is beside this installed skill. Use `--play` for direct input. See **Playable branch lab** in [[Meaningful Choices and Consequences]] for the JSON format, a minimal failure trace, and how to transfer the result to Unity. For a kinetic toy, skip the graph: build one controllable verb and observe its response at play speed instead. For a balance question pick competing player policies, not just average rewards: compare both on identical inputs/seeds and report sensitivity to one changed assumption. Never infer that a graph, expected value or prototype approval proves player enjoyment.
+
 ## Creative decisions
 
 Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its routing rules at the requested stage.

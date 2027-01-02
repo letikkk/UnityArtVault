@@ -1,6 +1,6 @@
 ---
 name: unity-project-memory
-description: "Resume Unity work across chats, reconcile design decisions, maintain a living GDD, mechanics matrix, verification status, art bible and project documentation. Use for память проекта, передача контекста, диздок, новый чат."
+description: "Resume Unity work across chats, reconcile design decisions, maintain a living GDD, mechanics matrix, verification status, art bible and project documentation, or recall a tested procedure in the current project. Use for память проекта, передача контекста, диздок, новый чат, запомни как делать, прошлый рабочий способ."
 ---
 
 # Unity Project Memory
@@ -14,6 +14,17 @@ python3 ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py --sour
 Read relevant sections using `--read "Title" "heading"`. Use the following guides as needed.
 
 [[Persistent Project Memory]] · [[Living Game Design Documents]] · [[Systemic Content and Mechanics Matrices]]
+
+## Recall before rediscovering
+
+When a person says "this worked last time", search the **target game**, not the shared vault or the entire machine. Run the read-only lookup below using a distinctive noun from the feature. At most three local matches return; no setup, writes or automatic command execution on recall.
+
+```bash
+VAULT="${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}"
+python3 "$VAULT/_tools/fieldbook.py" recall --project "$GAME" "lamp"
+```
+
+A prior pass is historical, not a fresh run or a visual endorsement. A changed input, missing artifact or later failed attempt blocks reuse as verified. Re-run the named test if current behavior matters. When a repeatable fix is worth remembering, open only **Recall a Tested Procedure** in [[Persistent Project Memory]]. For a visual fix that has actually been reviewed, use `fieldbook.py compare` with matched before/after PNGs; mark the adjustment kept or rejected. A visual card is always an observer judgment, never an NUnit PASS. If neither form fits, keep one observation and a manual recheck in the existing status note. Do not copy the game's fieldbook into the public skill.
 
 ## New game kickoff
 

@@ -15,6 +15,10 @@ Read relevant sections using `--read "Title" "heading"`. Use the following guide
 
 [[Psychological Horror and Tension Design]] · [[Environmental Audio and Soundscapes]] · [[Silence and Emotional Sound Design]] · [[Sensory Storytelling and Immersion]] · [[Character Presence and Microanimations]]
 
+## Diagnose before increasing fear
+
+At the same doorway/state, compare listening and advancing with stopping and backing away. Write down what the threat can know after each input. A cue that plays from the same world location after retreat can build anticipation; a sting that follows the camera through a closed door might instead reveal a trigger volume. Reproduce the disputed moment with the existing ambient mix, then omit only that cue. Can a player still find the exit when sound is unavailable? Can they explain why they were caught without learning the safe route by rote? Keep ambiguity around the threat if intended; remove ambiguity around the controls. This is a contrast test, not a mandate for hunting AI or jump scares.
+
 ## Workflow
 
 1. Match horror structure to the sub-genre: for liminal/anomaly horror, define the ordinary rule of the space, the breach, and a safe way to investigate; for survival, stealth/chase, cosmic, or gothic horror, plan resource pressure, vulnerability, sightlines, anticipation, escalation, and release. Separate fear of what waits behind a door from confusion about how to open it.

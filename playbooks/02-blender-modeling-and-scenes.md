@@ -2,6 +2,9 @@
 
 Read this playbook before sourcing 3D assets, authoring blockouts or props, assembling scenes, rigging, or exporting to Unity 6. Load matching skills (`unity-blender-rig-export`, `unity-pbr-environment`, or `unity-psx-environment`) as needed.
 
+
+For actual prop/mesh construction or geometry correction, start with `skills/unity-blender-modeling/SKILL.md`. Its specification, staged modeling and measured geometry checks complement this scene-assembly and export playbook; skip the specialist when only choosing an existing asset or reviewing art direction.
+
 ## Before scene layout
 
 For environments, read "First frame" in [[Blender Scene Benchmarks and Visual Decisions]] and optionally open one matching comparative pair (`C` stairs/passages, `B` approaches/entrances, `W` workstations/storage). Example: `python3 "$VAULT/_tools/vault.py" --read "Blender Scene Benchmarks" "W03"`. Keep one visual strength, identify a likely failure mode and its visible test, and preserve the current brief and references. In a blind evaluation, read cases only after the independent pass.

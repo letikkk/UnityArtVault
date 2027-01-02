@@ -1,17 +1,17 @@
 ---
 name: unity-art-vault
-description: "Search UnityArtVault across 93 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (92 guides across 12 pillars plus Start Here), 199 indexed open-source Unity/Blender skills (5 MIT/Apache 2.0 packs), 33 official Unity plugin references, and 351 optional read-only local LihFolk notes (676 total indexed docs). Supports bilingual RU/EN queries for Unity gameplay, 2D, multiplayer, localization, UI, design, profiling, shaders, audio, QA, Blender assets, Steamworks SDK, indie production, Steam marketing, playtesting, and AI craft. Use for player agency, minigames, first-person interactions, cutscenes, travel compression, asset sheets, diegetic devices and reference-driven UI. Includes art direction, psychological horror, narrative and cross-chat project memory."
+description: "Search UnityArtVault across 95 curated Unity 6.7 LTS / 6.3 LTS, Blender 5.2 LTS / 5.3, and indie production notes (94 guides across 12 pillars plus Start Here), 199 indexed open-source Unity/Blender skills (5 MIT/Apache 2.0 packs), 33 official Unity plugin references, and 351 optional read-only local LihFolk notes (678 total indexed docs). Supports bilingual RU/EN queries for Unity gameplay, 2D, multiplayer, localization, UI, design, profiling, shaders, audio, QA, Blender assets, Steamworks SDK, indie production, Steam marketing, playtesting, and AI craft. Use for player agency, minigames, first-person interactions, cutscenes, travel compression, asset sheets, diegetic devices and reference-driven UI. Includes art direction, psychological horror, narrative and cross-chat project memory."
 ---
 
 # UnityArtVault Router
 
-Query the local bilingual RU/EN hybrid BM25F vault before authoring or fixing Unity 6 gameplay systems, C# architecture, UI Toolkit/UX/accessibility, game/level design, shaders, lighting, VFX, recorded audio, profiling/testing, Blender assets, or indie production, Steam marketing, playtesting, and AI-craft plans.
+Route by the requested artifact and query the local bilingual RU/EN hybrid BM25F vault before authoring or fixing Unity 6 gameplay systems, C# architecture, UI Toolkit/UX/accessibility, game/level design, shaders, lighting, VFX, recorded audio, profiling/testing, Blender assets, or indie production, Steam marketing, playtesting, and AI-craft plans.
 
 Use `straighttothevault` to capture a described or observed gameplay mechanic in an English Vault note. It accepts text, local media or a public source and asks before saving unless explicitly told to save directly. For ordinary lookup, continue below.
 
 ## Creative decisions
 
-Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its routing rules at the requested stage.
+Read `${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/rules/AGENTS.md` before substantive work. Apply its specialist artifact routing, including its linked skills, at the requested stage. A retrieved note is background; the selected skill provides the executable workflow. Choose the most relevant skill and a second one only for a separate consequential contract. Do not stop at recommendations when the user requested a build or fix.
 
 For substantial creative work route by the player's actual task, even if the request only names a place or object:
 - Interactive devices and controls: preserve meaningful inputs, feedback, refusal, cancellation, and return. Look up `player agency`, `interaction depth`, or `diegetic computer`.
@@ -19,6 +19,7 @@ For substantial creative work route by the player's actual task, even if the req
 - Traversal or cutscene pacing: justify loss of control, compress empty repetition, and keep purposeful suspense. Look up `traversal` or `cutscene pacing`.
 - 3D environment staging: optionally read "First frame" in [[Blender Scene Benchmarks and Visual Decisions]] and inspect one matching pair before layout (skip for 2D/UI/abstract spaces). Record focal action, one strength to keep, and a visible failure test. For blind review defer examples until observations are locked.
 - Named visual direction: open real references proactively, extract observable traits, and compare a Play Mode capture. Track visible placeholders through replacement.
+- Model creation, mesh revision, real part fit and UV work: start with `unity-blender-modeling`; for rigging/export, use `unity-blender-rig-export`. Use actual Blender measurements and multiple camera views as applicable, not just a hero render.
 - 3D models, textures, rigs, and animations: pick sourcing by project goal, cohesion, license hygiene, and budget. Reuse project kits first, then choose deliberately between bespoke modeling (Blender, Sculta, or Unity) for hero/style-defining assets vs vetted free/CC0/paid packs (such as Poly Haven, Kenney, Quaternius, AmbientCG, or itch.io) adapted to unified palette, texel density, and shading. Follow [[From Blockout to Production-Ready Assets]] under `Asset sourcing`.
 - Compare viable alternatives before committing. Never silently trade requested quality for token savings. Fix and retest, then run the checks proportional to task size (full nine-row audit for formal creative reviews):
 

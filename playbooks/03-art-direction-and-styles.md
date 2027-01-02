@@ -2,6 +2,9 @@
 
 Read this playbook when analyzing named games/references, writing an Art Bible, choosing lighting mood, or preventing accidental cross-style mixing. Pair with skill `unity-art-direction`.
 
+
+For a real reference-match or look-development repair, use `skills/unity-art-direction/SKILL.md` for matched-view evidence and localized diagnosis of lighting versus occlusion before changing both. Do not treat a pleasing render alone as proof of the requested match.
+
 ## 1. Reference Inspection and Separating Style from Room Decor
 
 - When a visual reference or game is named, inspect supplied images and proactively find and open real screenshots if available. Never claim a style match from search snippets or memory alone.

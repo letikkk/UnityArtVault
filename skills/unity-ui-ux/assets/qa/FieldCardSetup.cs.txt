@@ -1,0 +1,14 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UIElements;
+public static class FieldCardSetup {
+ public static void Begin() {
+  var theme=AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>("Assets/Resources/CardTheme.tss");
+  if(theme==null){Debug.LogError("CARD_FAIL missing theme"); EditorApplication.Exit(3);return;}
+  var panel=ScriptableObject.CreateInstance<PanelSettings>(); panel.themeStyleSheet=theme;
+  AssetDatabase.CreateAsset(panel,"Assets/Resources/CardPanel.asset"); AssetDatabase.SaveAssets();
+  EditorSceneManager.SaveScene(EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects),"Assets/Signal.unity");
+  EditorApplication.EnterPlaymode();
+ }
+}

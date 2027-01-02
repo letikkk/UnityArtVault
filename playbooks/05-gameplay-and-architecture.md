@@ -2,6 +2,9 @@
 
 Read this playbook when designing or implementing C# gameplay systems, 2D or multiplayer mechanics, physics, cameras, saves, levels, narrative beats, horror pacing, shaders/VFX, or audio. Pair with `unity-gameplay-architecture`, `unity-game-design`, `unity-narrative-design`, `unity-horror-design`, or `unity-shaders-vfx-audio`.
 
+
+If the requested result is a working playable system rather than a design answer, select `unity-game-design` for choices and meaningful feedback, and `unity-gameplay-architecture` for actual Unity authoring and state integration. Test the narrowest real scene or prototype proving the player promise; do not substitute a planned test for an executed result.
+
 ## 1. Design Decisions, Player Agency, and Pacing
 
 Start with one playable situation rather than a list of systems. What does the player notice before acting? If they try two plausible moves from that state, what visibly changes, and why might someone prefer the other move? For example, in a shadow theatre, moving a puppet toward the lamp enlarges its shadow but hides the smaller puppet behind it. The player can trade scale for a readable two-character scene using the same cast. That is a design proposal, not a feature of a cited game. In a toy, a storyteller might love the overlap; in a silhouette puzzle it might prevent a solution. Let the brief decide. Use only the sections below that help deliver it.

@@ -1,6 +1,6 @@
 ---
 name: unity-gameplay-architecture
-description: "Design and implement Unity 6.7 LTS (and 6.3 LTS) gameplay systems in C#: assembly definitions, ScriptableObject events, DI vs Service Locator, Gameplay Sequencer async flow, Awaitable (WebGL-safe), Domain Reload OFF ([AutoStaticsCleanup]), Input System rebinding/buffering, 2D sprites/tilemaps/physics, multiplayer netcode authority, MonoBehaviour vs ECS CharacterController, Cinemachine 3.x, AI Navigation 2.x, and atomic versioned saves."
+description: "Author Unity scenes and prefab overrides with preview, Undo/Redo, batch and Play Mode verification. Design and implement Unity 6 gameplay systems on the project's pinned Editor: assembly definitions, ScriptableObject events, DI vs Service Locator, Gameplay Sequencer async flow, Awaitable (WebGL-safe), Domain Reload OFF ([AutoStaticsCleanup]), Input System rebinding/buffering, 2D sprites/tilemaps/physics, multiplayer netcode authority, MonoBehaviour vs ECS CharacterController, Cinemachine 3.x, AI Navigation 2.x, and atomic versioned saves."
 ---
 
 # Unity Gameplay and C# Architecture
@@ -19,11 +19,18 @@ For interconnected mechanics, model guarded state transitions explicitly (using 
 
 [[Systemic Content and Mechanics Matrices]] · [[Meaningful Choices and Consequences]]
 
+If holding a key repeats a toggle or an action fires twice, follow [[Unity 6 Input System Action Maps Rebinding Prompts and Buffering#One-shot commands versus intentional repeat]]. Separate raw key repeat, semantic submit, and intentional navigation repeat before changing timing.
+
+## Author the asset when a script alone will not finish the job
+
+Use this path for scene wiring, prefab instances or variants, Inspector changes, Editor menus and bulk authoring. First state which object should change, which source or sibling must not, and what the player will observe after reload. Read [[Unity Editor Scene and Prefab Authoring with Preview Undo and Persistence]]. Use the installed skill's `examples/Editor/SceneRangePlan.cs` and `SceneAuthoringProbe.cs` as a tested template, not as dependencies for every project. Run probes only in a dedicated empty marked batch project. For a live bug, trace one action from the active instance through the serialized reference to a visible state change; compilation alone cannot establish that the scene is wired.
+
 ## Workflow
 
 1. Query relevant guides:
    `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --source native "<topic>"`
-   All 8 Pillar 08 core notes:
+   Pillar 08 entry points:
+   - `Unity Editor Scene and Prefab Authoring with Preview Undo and Persistence`
    - `Unity 6 CSharp Architecture Assembly Definitions ScriptableObjects DI and Awaitable`
    - `Unity 6 Input System Action Maps Rebinding Prompts and Buffering`
    - `Unity 6 3D Gameplay Physics CharacterController Rigidbody Interpolation and Sweeps`
@@ -32,7 +39,7 @@ For interconnected mechanics, model guarded state transitions explicitly (using 
    - `Production Save Systems Versioned Schemas Atomic Writes and Cloud Sync`
    - `Unity 6 2D Pipeline Sprites Tilemaps and Physics`
    - `Unity 6 Multiplayer Netcode Authority and Replication`
-2. Target Unity 6.7 LTS (`6000.7`) first:
+2. Inspect the project's pinned Editor and package lock before choosing APIs. For a new project the Vault covers Unity 6.7 and 6.3 LTS; never upgrade an existing project merely to fit a sample:
    - Core packages include `Input System`, `Cinemachine`, built-in `Localization` runtime, and core ECS `Character Controller` (`com.unity.charactercontroller`); MonoBehaviour `UnityEngine.CharacterController` stays built-in in `UnityEngine.PhysicsModule` on both 6.3 and 6.7 LTS.
    - Domain Reload OFF by default: use `[AutoStaticsCleanup]` / `[NoAutoStaticsCleanup]` (`Unity.Scripting.LifecycleManagement`, diagnostics `UAL0010`/`UAL0013`) and reset runtime `ScriptableObject` event delegates via a `SubsystemRegistration` static registry (do not rely on `SO.OnDisable()`).
    - Note `Object.GetEntityId()` public replacement (`6000.5+`), `Dictionary` serialization, and Unity 6.3 LTS (`6000.3`) compatibility deltas.

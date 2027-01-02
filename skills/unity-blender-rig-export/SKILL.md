@@ -37,3 +37,5 @@ Plan gaze limits, anchors, weight transfer, and secondary motion with the intend
    - Export `Only Deform Bones = ON`, `Add Leaf Bones = OFF`, `Apply Transform = OFF`. Warning for Rigify: do NOT rely blindly on `Only Deform Bones` on raw Rigify rigs because `DEF-*` bones parent to `ORG-*`/`MCH-*` bones; reparent the `DEF` chain cleanly (including `DEF-spine.004` -> `DEF-spine.005` upper neck -> `DEF-spine.006` head so head is never orphaned) or bake to a clean deform armature first.
    - Choose `Humanoid` for retargeted bipeds and `Generic` for non-bipeds or precision first-person hand viewmodels.
    - Verify green Loop Match dots, appropriate `Bake Into Pose`, `Keyframe Reduction` (`0.5` error) baseline default or `Optimal` (`Generic`/`Humanoid` only, not `Legacy`) for large clip libraries, Blend Trees, cached `Animator.StringToHash`, and Animation Event footsteps.
+
+For new or visibly inaccurate mesh shapes, begin with [[Measured Blender Modeling from Profiles to Play Camera]] and the `unity-blender-modeling` skill; return here for export or deformation.

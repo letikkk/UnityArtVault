@@ -31,6 +31,7 @@ Map everyday visual, import, rigging, shader, audio, gameplay, design, UI, acces
 - Multi-tile UDIM textures fail to display properly in Unity 6 URP Lit | [[UV Unwrapping SLIM Packing and UDIMs vs Atlases]]
 
 ## Blender to Unity Export and Foliage
+- Model reads as stacked primitives, wrong profile silhouette, floating or intersecting parts, missing clearance / геометрия, фаски, зазоры, силуэт | [[Measured Blender Modeling from Profiles to Play Camera]]
 - Exported mesh imports rotated 90 degrees sideways or lying on its back | [[Blender Scene Setup Scale Axis and Pivots]]
 - Exported mesh imports 100x too big or scale reads 100 in Unity Inspector | [[Blender Scene Setup Scale Axis and Pivots]]
 - Door or chest rotates around the world center instead of its hinge | [[Blender Scene Setup Scale Axis and Pivots]]
@@ -171,3 +172,8 @@ Map everyday visual, import, rigging, shader, audio, gameplay, design, UI, acces
 - Empty room center, uniform confetti scatter, cloned crates, or raw XYZ floating props / пустой центр комнаты, равномерно раскиданный хлам, однотипные ящики, плавающие пропсы | [[Environment Set Dressing Cluttering and Relational Scene Layout]]
 - Flat 1:1 lighting, competing lamps, pitch-black doorway cutout, or blown-out AgX albedo / плоский свет 1:1, конкурирующие лампы, чёрный прямоугольник дверного проёма, пересвеченный AgX альбедо | [[URP Atmospheric Lighting Post-Processing and Readability]]
 - Overstuffed shelves ignoring work-zone logic and clear door-swing paths / полки забиты коробками без логики рабочей зоны и свободных проходов | [[Environment Set Dressing Cluttering and Relational Scene Layout]]
+
+## Specialist Execution
+- Scene changes disappear after reopen, prefab source accidentally changed, Undo affects other editor actions / префаб, авторинг, сохранение сцены | [[Unity Editor Scene and Prefab Authoring with Preview Undo and Persistence]]
+- Main subject disappears behind nearby geometry or blends into background / окклюзия, матт, силуэт | [[Visual Fidelity and Reference Comparison]]
+- Repeat a proven fix in a later chat; previous evidence might be stale / проверенный рецепт проекта | [[Persistent Project Memory]]

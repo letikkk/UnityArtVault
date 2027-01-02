@@ -1,6 +1,6 @@
 ---
 title: Boredom Breakers, Tonal Contrast and Social Pacing
-tags: [boredom-breakers, pacing, self-paced, sandbox, creative-toy, turn-based-puzzle, песочница, головоломка, свободный-темп, tonal-contrast, tension-release, social-pacing, ai-director, proximity-voice, decompression-hub, left-4-dead, valve, portal, half-life-2, hades, breath-of-the-wild, outer-wilds, balatro, hollow-knight, hitman, slay-the-spire, amnesia, soma, alien-isolation, edith-finch, firewatch, inscryption, iron-lung, papers-please, dredge, hardspace-shipbreaker, powerwash-simulator, lethal-company, deep-rock-galactic, phasmophobia, content-warning, overcooked, unity6, скука, анти-скука, пейсинг, тональный-контраст, социальный-пейсинг, разрядка, кооператив]
+tags: [boredom-breakers, pacing, self-paced, sandbox, creative-toy, turn-based-puzzle, песочница, головоломка, свободный-темп, tonal-contrast, tension-release, social-pacing, ai-director, proximity-voice, decompression-hub, left-4-dead, valve, portal, half-life-2, hades, breath-of-the-wild, outer-wilds, balatro, hollow-knight, hitman, slay-the-spire, amnesia, soma, alien-isolation, edith-finch, firewatch, inscryption, iron-lung, papers-please, dredge, hardspace-shipbreaker, powerwash-simulator, lethal-company, deep-rock-galactic, phasmophobia, content-warning, overcooked, unity6, скука, анти-скука, пейсинг, тональный-контраст, социальный-пейсинг, разрядка, передышка, кооператив]
 status: verified
 ---
 

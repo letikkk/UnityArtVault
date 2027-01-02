@@ -1,0 +1,67 @@
+// Original responsive UI Toolkit specimen. Instantiate it inside your existing UIDocument.
+// The theme supplies button/focus styling; this class does not replace the project theme.
+using System;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public sealed class FerrySignalCard : VisualElement
+{
+    readonly Button toggle;
+    readonly Label captionName;
+    readonly Label value;
+    readonly Label readout;
+    readonly Button signal;
+    bool captions = true;
+    bool rang;
+    public Action BellRequested; // Bind to the actual in-world bell in your slice.
+
+    public FerrySignalCard()
+    {
+        name = "ferry-card";
+        style.width = Length.Percent(100);
+        style.maxWidth = 470;
+        style.alignSelf = Align.Center;
+        style.flexShrink = 0;
+        var title = new Label("Signal desk") { name = "title" };
+        Add(title);
+        toggle = new Button(() => { captions = !captions; Refresh(); }) { name = "captions" };
+        toggle.style.height = StyleKeyword.Auto;
+        toggle.style.minHeight = 42;
+        toggle.style.alignItems = Align.Center;
+        toggle.style.justifyContent = Justify.SpaceBetween;
+        captionName = new Label("Show a written description of the pier bell") { name = "caption-label" };
+        captionName.pickingMode = PickingMode.Ignore;
+        captionName.style.flexShrink = 1;
+        captionName.style.minWidth = 0;
+        captionName.style.whiteSpace = WhiteSpace.Normal;
+        value = new Label { name = "caption-value", pickingMode = PickingMode.Ignore };
+        value.style.flexShrink = 0;
+        toggle.Add(captionName);
+        toggle.Add(value);
+        Add(toggle);
+        signal = new Button(() => { rang = true; BellRequested?.Invoke(); Refresh(); })
+            { name = "ring", text = "Ring the pier bell" };
+        Add(signal);
+        readout = new Label { name = "readout" };
+        readout.style.whiteSpace = WhiteSpace.Normal;
+        Add(readout);
+        // Change the layout of an existing row; replacing it would lose keyboard focus.
+        RegisterCallback<GeometryChangedEvent>(e => Reflow(e.newRect.width));
+        Reflow(0);
+        Refresh();
+    }
+
+    void Reflow(float width)
+    {
+        // This is a starting breakpoint for this string/theme, not a Unity or WCAG limit.
+        bool narrow = width < 360;
+        toggle.style.flexDirection = narrow ? FlexDirection.Column : FlexDirection.Row;
+        toggle.style.alignItems = narrow ? Align.FlexStart : Align.Center;
+    }
+
+    void Refresh()
+    {
+        value.text = captions ? "On" : "Off";
+        readout.text = rang && captions ? "Bell: two short rings." : "Signal desk ready.";
+    }
+}

@@ -58,6 +58,22 @@ Fill four fields per visual token: what is visible in the screenshot, how it was
 | Display FX | Glow, noise, scanlines, perspective, bezel | Effects enabled and disabled (when applicable) |
 | Navigation | Back stack, nesting, modality | Cancel, focus restoration, repeat entry |
 
+## Worked reference: one adjustable row | Responsive layout, фокус
+
+[Microsoft's XAG 112](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112) includes an [actual Minecraft Dungeons first-launch settings capture](https://learn.microsoft.com/en-us/xbox/images/gaming-accessibility/minecraft-dungeons-acc.png). On its 1000 x 563 image the four settings form one stack near the center, roughly x=290..710. A row pairs a left label with a right value. The outlined first row is distinct from the separate Continue control at the foot of the screen. **Not observable from this still:** focus restoration, animation time, behavior when text expands, or a hardware binding. Do not copy the logo, type treatment, or pixel art. Borrow only a relationship that serves the new task.
+
+Original transfer: the ferry operator's *Signal desk* pairs a bell-caption setting with its value and has a separate action that rings the bell. In `skills/unity-ui-ux/assets/FerrySignalCard.cs.txt` the toggle and signal are distinct Buttons; the label and value are children of the **same** toggle so the label does not become an extra tab stop. On a constrained row the value moves below the label. The code changes layout in place, rather than deleting the focused element and hoping `tabIndex` happens to recover the same object. The callback reports an actual requested signal; disabling captions does not silence the signal itself. This shows structure and interaction, not production localization or narration.
+
+To try the specimen: use a disposable Unity scene with a themed UIDocument and active EventSystem/input configured for the project's UI pipeline. Copy the text into `FerrySignalCard.cs` and mount it once from the view's OnEnable after obtaining its root; remove that instance and clear its callback on OnDisable. No third-party art or packages are required for the card itself.
+
+```csharp
+var card = new FerrySignalCard();
+document.rootVisualElement.Add(card);
+card.BellRequested = RingWorldBell; // A project method, not implemented by the card.
+```
+
+**Exercise**: at a 460-panel-unit container focus the setting and turn it Off. Shrink the available width to 238 units and replace its label with a longer translation while it remains focused. Wait for layout. Read `label.worldBound`, `value.worldBound` and `button.worldBound` in the same coordinate system: both children should lie in the button; wide columns should not overlap horizontally, and narrow stacked contents should not overlap vertically. Confirm focus still identifies the original toggle and the current value is Off. Activate the bell, then re-enable captions. Re-expand and check the same setting again. These widths exercise one specimen; the correct project breakpoints depend on glyphs, font scale, safe area and input. Record the observed failure before changing the template. For a reproducible engine-only trial, run `python3 -B skills/unity-ui-ux/scripts/check_ferry_card.py --editor /path/to/Unity` from the Vault checkout with a licensed local Unity 6000.6.12f1 install. This opens a new temporary project, exercises 13 assertions in headless Play Mode, then discards the project; no open game is edited. Follow with real gamepad, touch, accessible-name, motion and screenshot review on the target build; geometry measurements cannot certify them.
+
 ## Vertical Slice
 
 Build one original key screen first (for example, an archive window with title, populated list, selected row, primary action, and error state). Drive text, spacing, borders, and states from shared tokens. Validate the clean layout over real gameplay backgrounds before adding optional CRT, noise, or glow FX, and expose OFF toggles for any retro screen-space effects.

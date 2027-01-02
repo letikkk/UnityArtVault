@@ -4,7 +4,7 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 
 ## What Is Inside
 
-1. Native curated vault (92 guides across 12 pillars plus `00 Start Here.md`, 93 searchable native notes):
+1. Native curated vault (94 guides across 12 pillars plus `00 Start Here.md`, 95 searchable native notes):
    - 01 Foundations and Budgets (6)
    - 02 PSX and Retro Low-Poly (4)
    - 03 PBR Realistic and Semi-Realistic (5)
@@ -26,7 +26,7 @@ A shared Obsidian vault for Codex and Antigravity covering Unity 6.7 LTS (with U
 3. In-place read-only integration with the official installed Unity Antigravity plugin (`using-unity`, 33 reference skills with nested non-SECURITY headings folded into search).
 4. Optional in-place read-only lookup into engine-agnostic folders of a local LihFolk Vault V2 installation (351 notes; zero files copied; strictly respects LihFolk's license; pass `--no-lihfolk` to disable).
 
-Total indexed documents across all four sources: **676**.
+Total indexed documents across all four sources: **678**.
 
 Seven Pillar 12 research guides are grounded in 151 harvested Russian transcripts (497,395 words: 7/7 main Videos, 22/25 curated Streams, and 122/448 newest Shorts; 326 older Shorts stopped on YouTube HTTP 429/bot check without bypassing; 3 Streams lacked captions).
 
@@ -63,9 +63,9 @@ python3 -m unittest discover -s ${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault
 - [Scene decisions from all 18 pairs (RU)](07%20Quality%20Scoring%20and%20Multi-Genre%20QA/Blender%20Scene%20Benchmarks%20and%20Visual%20Decisions.md) - first-frame checks, case-specific fixes and retest plan. Retrieve one case with `python3 _tools/vault.py --read "Blender Scene Benchmarks" "W03"`.
 - [36-Scene Visual A/B Comparison (Full HD EEVEE)](benchmarks/AB_BLENDER_36_SCENES.md) - Side-by-side visual gallery of 36 scenes (18 without UnityArtVault vs 18 with UnityArtVault across cellar, field-by-barn, and abandoned workshop in all 6 styles), without AI scoring.
 
-## Codex Standalone Installation (3.0.0)
+## Codex Standalone Installation (3.1.2)
 
-The Codex plugin package `unity-art-vault@local-vaults` uses `.codex-plugin/plugin.json` and the 16 portable skills under `skills/` with zero personal absolute paths. Install or refresh it anywhere with:
+The Codex plugin package `unity-art-vault@local-vaults` uses `.codex-plugin/plugin.json` and the 17 portable skills under `skills/` with zero personal absolute paths. Install or refresh it anywhere with:
 
 ```bash
 git clone https://github.com/letikkk/UnityArtVault.git
@@ -88,6 +88,18 @@ python3 _tools/vault.py "cutscene pacing travel compression"
 python3 _tools/vault.py "concept art asset sheet turnaround"
 ```
 
+## Procedural Skills (3.1.x)
+
+- **Blender model construction:** `unity-blender-modeling` selects shape strategy using reference proportions, tests mesh measurements and contact constraints, captures relevant views and verifies export when requested.
+- **Visual diagnosis:** `unity-art-direction` separates occluded geometry from lighting/readability using matched beauty and matte views; document transfer limits rather than a universal score.
+- **Playable design:** `unity-game-design` includes a runnable choice-path audit to catch reachable dead ends and mechanically identical alternatives. `unity-ui-ux` connects reference analysis to a working example.
+- **Unity authoring:** `unity-gameplay-architecture` includes tested editor recipes for scoped preview/apply, Undo/Redo, prefab ownership, scene reload and Play Mode checks.
+- **Project knowledge:** `unity-project-memory` uses project-local verified recipes to resume actual work rather than treating an old plan or test result as current evidence.
+
+Version 3.1.2 adds local reference-versus-render measurements for contour anchors, material value and detail, light falloff and shadow position/softness. Use `shot_delta.py` with the original authored shot contract; it ranks discrepancies rather than giving a quality grade. Version 3.1.1 additionally corrects input edge semantics (one-shot versus intentionally repeating commands) with an adapter verified under Unity Mono; device and Editor event dispatch remain project-level checks.
+
+The Codex install includes authored skill resources (scripts, examples, references, assets and optional agent metadata) and verifies installed bytes against sources. Source Vault access is still required for the native note router and shared project tools. The plugin is a workflow aid, not a model-weight update. Use only relevant skills; distinguish unit tests, actual Blender/Unity execution, and independent quality evals. See [Agent Skills](https://agentskills.io/home) and [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills) for the modular and measurable approach; no external skill scripts are executed automatically.
+
 ## Capture a mechanic
 
 Ask for `/straighttothevault` (or `$straighttothevault` in a Codex client with skill mentions): `Analyze a lever that charges while held and refunds half on cancel. Draft only.` Text, authorized local images/video and public URLs are supported when the source can actually be inspected. It proposes an English note with a player loop, Unity 6 implementation and tests, its destination and RU/EN search terms. Confirm to save; to skip the confirmation, explicitly say e.g. `Save directly to the Vault.`
@@ -95,10 +107,10 @@ Ask for `/straighttothevault` (or `$straighttothevault` in a Codex client with s
 ## Antigravity Plugin Wiring
 
 Symlinked into `~/.gemini/config/plugins/unity-art-vault/` with:
-- `plugin.json` (v3.0.0, symlinked)
+- `plugin.json` (v3.1.2, symlinked)
 - `rules/AGENTS.md` (pure task-routing index `< 2,600` chars; `AGENTS.md` inside `rules/` is symlinked)
 - `playbooks/` (6 focused domain rulebooks loaded on demand per task; NOT auto-injected into every chat)
-- `skills/` (16 focused skills, including `unity-indie-production` and `straighttothevault`)
+- `skills/` (17 focused skills, including `unity-indie-production` and `straighttothevault`)
 - `agents/` (2 read-only specialist agents: `unity-art-lookup` and `asset-critic`)
 
 ## Attribution and Licenses

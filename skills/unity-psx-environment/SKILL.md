@@ -23,9 +23,9 @@ Keep the reference-driven palette distinct from habitual tinting. Match lighting
 
 1. Pull the reference guide (swap query for daylight/stylized PS1 notes as needed):
    `python3 "${UNITY_ART_VAULT:-$HOME/Documents/UnityArtVault}/_tools/vault.py" --read "PSX Architecture and Tessellation Rules" "Vertex-Color"`
-2. Enforce universal PSX technical quality gates:
+2. Pick the technical profile that fits the reference and renderer. These example budgets are not style requirements:
    - Consistent metric scale (`1 BU = 1 m`); hero buildings `400-1,800 tris`, shells `40-250 tris`, street props `30-300 tris` (starting heuristics). Use `COL_` collision proxies (never Unreal `UCX_`).
-   - Subdivide long flat walls, retaining walls, and road strips every `3.0-4.0 m` to prevent severe affine tearing and broken per-vertex lighting.
+   - If affine mapping or sparse vertex lighting visibly stretches a wall, try subdividing the affected span (e.g. every `3.0-4.0 m` in the urban profile). Compare during motion. Do not add cuts when perspective-correct UVs and the intended vertex lighting already read.
    - Paint biome-matched grounding, alcove AO, and tint gradients into Blender `Col` vertex colors (`sRGB` byte color for albedo multiply vs `Linear` for shader masks).
    - Remove conflicting baked sun shadows before downscaling photos when dynamic lights drive mood (bright/unlit PS1 games may preserve vibrant saturation and gentle ambient gradients). Target POT sizes (`64/128/256 px` square defaults, plus non-square POT trim strips such as `256x64`, `128x64`, `128x256`) with optional Bayer 4x4 dithering (`o4x4,4` for 64 colors or `o4x4,4,4,2` for 32 colors). Use `Point` + uncompressed (or `Bilinear` + mipmaps `512` only for distant shimmering panel packs), and restrain over-pixelation when it hurts gameplay readability (*KLETKA* lesson).
    - Keep `_AffineBlend = 0.0` on horizontal ground roads and `0.25-0.40` on architecture.
@@ -34,3 +34,8 @@ Keep the reference-driven palette distinct from habitual tinting. Match lighting
    - Capillary plinth dampness `(0.38, 0.42, 0.38)` and cold alcove AO `(0.45, 0.48, 0.55)` in `Col`; `Exp2` fog `#090e18` (`density ~0.045`), Far Clip `75 m`; cool LED (`5500K`) vs warm sodium (`2200K`) vs flickering tungsten focal bulb; player-box rain particles; recorded spatial audio.
    - Daylight/colorful PS1 alternative: warm-top/cool-base `Col` gradients, blue/pastel distance haze matching bright skybox, directional sun key + hemisphere fill.
 4. Also query `_upstream/blender-skills` when exploring extra retro look-dev cues, and verify with `unity-asset-qa`.
+
+
+## Resolve a retro reference mismatch
+
+Lock the gameplay camera; inspect the actual low-resolution render *before* upscale and UI composition. If a silhouette feature falls below one internal pixel and winks out as the camera moves, spend screen area on that feature or change its placement before painting more texels. If the outline stays put while the pattern crawls, test one material's filtering/mips and UV projection independently of the shape. If the whole frame pulses, isolate quantization/dither from camera jitter or exposure. Compare an actual short pan at target resolution; a still cannot validate temporal stability. A crunchy shimmer can be intentional: retain it on incidental scenery only when the brief allows it and the required symbol still reads. Use [[Visual Fidelity and Reference Comparison]] to tell camera blockage from grade.

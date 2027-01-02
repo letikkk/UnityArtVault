@@ -57,6 +57,8 @@ public static class RuntimeBus
 
 Use the built-in **Project Auditor** static-cleanup analyzer (`6000.6+`) and Roslyn diagnostics **`UAL0010` / `UAL0013`** alongside **`[AutoStaticsCleanup]`** (on `partial` classes/structs) or explicit **`[NoAutoStaticsCleanup]`** from `Unity.Scripting.LifecycleManagement` to catch forgotten mutable `static` fields before they cause Play-Mode-only bugs.
 
+For changes that must persist in a scene or prefab rather than a runtime object, use [[Unity Editor Scene and Prefab Authoring with Preview Undo and Persistence]]. Its negative control is a second instance of the same source, not a second assertion about the first instance.
+
 ## 2. Assembly Definition (.asmdef) Layering
 
 Once a project moves beyond a throwaway prototype or 48h game jam into multi-scene production or automated test suites, split code out of the default `Assembly-CSharp` and mirror the folder hierarchy documented in [[Naming Folders and Import Conventions]] with acyclic `.asmdef` layers (small jams or single-scene utilities may stay in `Assembly-CSharp` or a minimal 1-2 assembly split):

@@ -1,0 +1,83 @@
+{
+  "start": "quay",
+  "scenes": {
+    "quay": {
+      "read": "Last ferry. One loose rope. The bell over the fogbound pier has lost its pull; the skiff carrying a basket of seedlings has no tow. You can try the fit before the ferry casts off.",
+      "moves": {
+        "bell": [
+          "Loop the line through the bell eye, without knotting.",
+          "at_bell"
+        ],
+        "tow": [
+          "Thread the loose end through the skiff's bow, without knotting.",
+          "at_skiff"
+        ],
+        "ask": [
+          "Ask the ferryman when the line becomes taut.",
+          "briefing"
+        ]
+      }
+    },
+    "briefing": {
+      "read": "\"Until I cast off, both ends are yours.\" He puts a boot against the gangplank. Whoever waits on the far pier cannot see the little skiff in this fog.",
+      "moves": {
+        "back": [
+          "Step back to the loose rope.",
+          "quay"
+        ]
+      }
+    },
+    "at_bell": {
+      "read": "Your fingers shake the clapper once; someone waiting across the fog waves a lantern. The little skiff bumps against the pier, still unhitched.",
+      "moves": {
+        "back": [
+          "Slip the rope free.",
+          "quay"
+        ],
+        "lash": [
+          "Knot the bell pull and cast off.",
+          "cross_bell"
+        ]
+      }
+    },
+    "at_skiff": {
+      "read": "The bow lifts to meet the ferry. A seedling bends but the basket stays upright. Across the fog a lantern swings, waiting for the bell.",
+      "moves": {
+        "back": [
+          "Slide the rope out of the bow.",
+          "quay"
+        ],
+        "lash": [
+          "Fasten the skiff and cast off.",
+          "cross_tow"
+        ]
+      }
+    },
+    "cross_bell": {
+      "read": "From the far side comes a line of answering lanterns. Your bell rope runs into the cabin. The little skiff has stayed at the first pier.",
+      "moves": {
+        "ring": [
+          "Give the waiting pier a second ring.",
+          "bell_arrival"
+        ]
+      }
+    },
+    "cross_tow": {
+      "read": "The towline hums. The seedlings are almost level with the far pier; no lanterns have gathered there.",
+      "moves": {
+        "hand": [
+          "Guide the skiff alongside the empty pier.",
+          "tow_arrival"
+        ]
+      }
+    },
+    "bell_arrival": {
+      "read": "Passengers step from the fog onto the ferry. They ask whether the seedlings came. Behind you, across the water, the skiff is still at its mooring.",
+      "end": "passengers_met"
+    },
+    "tow_arrival": {
+      "read": "The nursery keeper takes the seedlings from your hands. Across the landing, a passenger folds an unlit lantern and walks home.",
+      "end": "seedlings_delivered"
+    }
+  }
+}

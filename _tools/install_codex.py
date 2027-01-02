@@ -1,6 +1,6 @@
 """Portable stdlib-only installer for the UnityArtVault Codex local marketplace plugin.
 
-Installs `.codex-plugin/plugin.json` and `skills/*/SKILL.md` into:
+Installs `.codex-plugin/plugin.json`, skill entrypoints, and their bundled resources into:
   <codex-home>/local-marketplace/plugins/unity-art-vault/
 and registers the entry non-destructively in:
   <codex-home>/local-marketplace/.agents/plugins/marketplace.json
@@ -30,33 +30,49 @@ def _default_codex_home() -> Path:
     return Path.home() / ".codex"
 
 
-def _copy_plugin_tree(vault_root: Path, dest_dir: Path, dry_run: bool = False) -> list[str]:
+def _source_plugin_files(vault_root: Path) -> dict[str, Path]:
+    """Only authored plugin files; never follow links or package local caches."""
     manifest_src = vault_root / ".codex-plugin" / "plugin.json"
     skills_src = vault_root / "skills"
-    if not manifest_src.is_file():
-        raise FileNotFoundError(f"Missing Codex manifest: {manifest_src}")
-    if not skills_src.is_dir():
-        raise FileNotFoundError(f"Missing skills directory: {skills_src}")
-
-    copied: list[str] = []
-    if not dry_run:
-        if dest_dir.exists():
-            shutil.rmtree(dest_dir)
-        (dest_dir / ".codex-plugin").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(manifest_src, dest_dir / ".codex-plugin" / "plugin.json")
-    copied.append(".codex-plugin/plugin.json")
-
+    if not manifest_src.is_file() or manifest_src.is_symlink():
+        raise FileNotFoundError(f"Missing regular Codex manifest: {manifest_src}")
+    if not skills_src.is_dir() or skills_src.is_symlink():
+        raise FileNotFoundError(f"Missing regular skills directory: {skills_src}")
+    files = {".codex-plugin/plugin.json": manifest_src}
     for skill_dir in sorted(p for p in skills_src.iterdir() if p.is_dir() and not p.name.startswith(".")):
         skill_md = skill_dir / "SKILL.md"
         if not skill_md.is_file():
             continue
-        rel = f"skills/{skill_dir.name}/SKILL.md"
-        if not dry_run:
-            target_dir = dest_dir / "skills" / skill_dir.name
-            target_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(skill_md, target_dir / "SKILL.md")
-        copied.append(rel)
-    return copied
+        if skill_dir.is_symlink() or skill_md.is_symlink():
+            raise ValueError(f"Symlink in skill package: {skill_dir}")
+        files[skill_md.relative_to(vault_root).as_posix()] = skill_md
+        for folder in ("scripts", "references", "assets", "agents", "examples"):
+            resource = skill_dir / folder
+            if not resource.exists() and not resource.is_symlink():
+                continue
+            if resource.is_symlink() or not resource.is_dir():
+                raise ValueError(f"Invalid skill resource directory: {resource}")
+            for path in sorted(resource.rglob("*")):
+                relative = path.relative_to(resource)
+                if any(part.startswith(".") or part == "__pycache__" for part in relative.parts):
+                    continue
+                if path.is_symlink():
+                    raise ValueError(f"Symlink in skill package: {path}")
+                if path.is_file() and path.suffix not in (".pyc", ".pyo", ".swp", ".swo"):
+                    files[path.relative_to(vault_root).as_posix()] = path
+    return files
+
+
+def _copy_plugin_tree(vault_root: Path, dest_dir: Path, dry_run: bool = False) -> list[str]:
+    files = _source_plugin_files(vault_root)
+    if not dry_run:
+        if dest_dir.exists():
+            shutil.rmtree(dest_dir)
+        for rel, src in files.items():
+            dst = dest_dir / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+    return list(files)
 
 
 def _update_marketplace_json(mp_path: Path, dry_run: bool = False) -> None:
@@ -104,7 +120,8 @@ def _sync_plugin_cache(vault_root: Path, codex_home: Path, version: str, dry_run
     return target
 
 
-def verify_install(codex_home: Path, expected_version: str, expected_skills: list[str], check_cache: bool = False) -> list[str]:
+def verify_install(codex_home: Path, expected_version: str, expected_skills: list[str], check_cache: bool = False,
+                   source_files: dict[str, Path] | None = None) -> list[str]:
     issues: list[str] = []
     installed_root = codex_home / "local-marketplace" / "plugins" / PLUGIN_NAME
     roots = [installed_root]
@@ -127,8 +144,15 @@ def verify_install(codex_home: Path, expected_version: str, expected_skills: lis
         found_skills = sorted(p.parent.name for p in (base / "skills").glob("*/SKILL.md"))
         if found_skills != expected_skills:
             issues.append(f"skills-mismatch: {base} has {found_skills}, expected {expected_skills}")
+        if source_files is not None:
+            for rel, source in source_files.items():
+                installed = base / rel
+                if not installed.is_file() or installed.is_symlink():
+                    issues.append(f"missing-resource: {installed}")
+                elif installed.read_bytes() != source.read_bytes():
+                    issues.append(f"resource-mismatch: {installed}")
         for fpath in sorted(base.rglob("*")):
-            if fpath.is_file() and fpath.suffix in (".md", ".json"):
+            if fpath.is_file() and fpath.suffix in (".md", ".json", ".py", ".yaml", ".yml", ".sh"):
                 text = fpath.read_text(encoding="utf-8", errors="replace")
                 if HOME_PATH_RE.search(text):
                     issues.append(f"hardcoded-home-path: {fpath}")
@@ -142,7 +166,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sync-cache", action="store_true", help="Also refresh ~/.codex/plugins/cache/local-vaults/unity-art-vault/<version> and prune older versions")
     parser.add_argument("--verify", action="store_true", help="Verify installed files, versions, skills, and absence of /home/<user>/ leaks")
     parser.add_argument("--dry-run", action="store_true", help="Print planned actions without writing files")
-    args = parser.parse_args(argv)
+    effective_argv = list(sys.argv[1:] if argv is None else argv)
+    args = parser.parse_args(effective_argv)
 
     vault_root = args.vault_root.resolve()
     codex_home = args.codex_home.resolve()
@@ -154,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Dry run skipped verification write checks.")
         return 0
 
-    if not (args.verify and not args.sync_cache and (codex_home / "local-marketplace" / "plugins" / PLUGIN_NAME / ".codex-plugin" / "plugin.json").is_file() and len(argv or []) == 1):
+    if not (args.verify and not args.sync_cache and (codex_home / "local-marketplace" / "plugins" / PLUGIN_NAME / ".codex-plugin" / "plugin.json").is_file() and effective_argv == ["--verify"]):
         installed_dir = codex_home / "local-marketplace" / "plugins" / PLUGIN_NAME
         copied = _copy_plugin_tree(vault_root, installed_dir, dry_run=args.dry_run)
         mp_path = codex_home / "local-marketplace" / ".agents" / "plugins" / "marketplace.json"
@@ -166,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{action} cache copy at {cache_target}")
 
     if args.verify:
-        issues = verify_install(codex_home, version, expected_skills, check_cache=args.sync_cache or (codex_home / "plugins" / "cache" / MARKETPLACE_NAME / PLUGIN_NAME).is_dir())
+        issues = verify_install(codex_home, version, expected_skills, check_cache=args.sync_cache or (codex_home / "plugins" / "cache" / MARKETPLACE_NAME / PLUGIN_NAME).is_dir(), source_files=_source_plugin_files(vault_root))
         if issues:
             print(f"Codex verification failed with {len(issues)} issue(s):", file=sys.stderr)
             for item in issues:

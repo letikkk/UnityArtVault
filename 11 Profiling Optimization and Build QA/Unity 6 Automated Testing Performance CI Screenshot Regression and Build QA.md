@@ -172,3 +172,18 @@ Measure what actually ships in a clean empty output folder before every mileston
 - Unity Test Framework 1.4 Custom Constraints (`Is.Not.AllocatingGCMemory`): https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/reference-custom-constraints.html
 - Unity 6000.0 `ProfilerRecorder` & Profiler counters reference: https://docs.unity.com/en-us/engine/6000.0/script-reference/unity/profiling/profilerrecorder and https://docs.unity.com/en-us/engine/6000.0/manual/analysis/profiler/counters-reference
 - Unity CLI Headless Verification Loop Reference (MIT License): https://github.com/hatayama/unity-cli-loop
+
+## Claim, Probe and Failure Control
+
+For each material change, complete the smallest row that can **distinguish success from a plausible false positive**. Lock the target, trigger and expected observation before adjusting the implementation. A passing count without test identity does not show that the feature ran.
+
+| Claim | Decisive observation | Negative control or gap |
+| --- | --- | --- |
+| Input submits exactly one action after reopening a panel | Submit through the real action binding twice across open/close; observe two world changes, not two label updates. | In a disposable test copy, duplicate the subscription; the count should fail. A synthetic event does not establish hardware support. |
+| Geometry read clearly after material changes | Compare the same camera and light with only the target parameter changed. Mark the occluded region and inspect a second angle. | Temporarily obscure the silhouette in a test capture. If the review still passes, the view or criterion cannot catch this failure. NUnit logic alone does not assess appearance. |
+| A frame-time improvement survives on target | Compare matched Player builds on the same device, quality and scene path. Report median/p95 frame time in milliseconds, sample count and variability across runs. | If only the Editor is available, label it a triage measurement. No device claim or made-up gain. |
+| A repaired behavior can be picked up by the next agent | Run only the named checks on the target files with the fieldbook, then recall by feature noun in a new process. | Change a declared input in a disposable copy. The old passed receipt must become stale instead of being reported as current. |
+
+**Machine check:** See the exact CLI in [[Persistent Project Memory]], section **Recall a Tested Procedure**. Its gate requires a successful Editor exit, a new XML document for this attempt, the expected EditMode/PlayMode platform, matching case fullnames with passing counters, and stable declared inputs. A clean compile, old screenshot, empty suite or wrong assembly is not a substitute. `-nographics` is the default for behavioral checks; using `--graphics` enables a graphics-capable Editor but still does not create screenshot evidence.
+
+**References:** [Unity 6000.6 Test Framework command line](https://docs.unity3d.com/6000.6/Documentation/Manual/test-framework/reference-command-line.html) documents the filter, platform and result file; [NUnit's result format](https://docs.nunit.org/articles/nunit/technical-notes/usage/Test-Result-XML-Format.html) distinguishes the run, suite, case, counters and timestamps. The [MIT Unity Test Framework skill](https://github.com/tjboudreaux/cc-plugin-unity-gamedev/blob/3c7670af7abbec82763d3ae33309e8674031d6e0/skills/tools-unity-test-framework/SKILL.md) is a secondary implementation reference. The installed package version and actual report take precedence.

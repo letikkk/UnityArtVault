@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "capture": "Original synthetic calibration board. Matched 160x100 full-frame camera, display-sRGB export, opaque, no resize. Point placements assume the same pose.",
+  "probes": [
+    {
+      "name": "peg/right-tip",
+      "kind": "landmark",
+      "xy": [
+        0.251572,
+        0.878788
+      ],
+      "tolerance": {
+        "xy": 0.015
+      }
+    },
+    {
+      "name": "enamel",
+      "kind": "patch",
+      "rect": [
+        0.5,
+        0.62,
+        0.94,
+        0.88
+      ],
+      "tolerance": {
+        "value": 0.04,
+        "spread": 0.075,
+        "rgb": 13,
+        "grain1": 0.025,
+        "grain4": 0.025
+      }
+    },
+    {
+      "name": "light-pool",
+      "kind": "falloff",
+      "points": [
+        [
+          0.12,
+          0.41
+        ],
+        [
+          0.47,
+          0.41
+        ],
+        [
+          0.82,
+          0.41
+        ]
+      ],
+      "tolerance": {
+        "levels": 0.09
+      }
+    },
+    {
+      "name": "cast-shadow",
+      "kind": "shadow",
+      "points": [
+        [
+          0.07,
+          0.15
+        ],
+        [
+          0.94,
+          0.15
+        ]
+      ],
+      "tolerance": {
+        "edge": 0.03,
+        "width": 0.025
+      }
+    }
+  ]
+}
